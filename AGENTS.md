@@ -1,5 +1,14 @@
 # esp32-agent — Agent Instructions
 
+## Repo scope (strict)
+
+- Only **modify and commit files inside this repository** (`esp32-agent`).
+- Do **not** modify or commit sibling repos (`ESP32-AI-Agent-Skill`,
+  `esp32-agent-skills`, `esp32-claude-workbench`) unless the user explicitly
+  asks for that repo in that turn.
+- The installed skill at `~/.config/opencode/skills/esp32` is outside git; leave
+  it alone unless explicitly requested.
+
 ## Mandatory execution report
 
 For any task that **generates code, validates, builds, flashes, or tests firmware**
