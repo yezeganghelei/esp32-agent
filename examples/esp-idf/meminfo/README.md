@@ -19,7 +19,7 @@ Prints:
 . C:\Espressif\frameworks\esp-idf-v5.x\export.ps1
 
 # 2. Target and build
-cd D:\09.WorkSpace\esp-skills\esp32-agent\examples\idf-meminfo
+cd D:\09.WorkSpace\esp-skills\esp32-agent\examples\esp-idf\meminfo
 idf.py set-target esp32s3
 idf.py build
 
@@ -37,11 +37,11 @@ Or use the helper script:
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\idf-meminfo\project.json
-esp32-agent build examples\idf-meminfo --framework espidf
+esp32-agent validate examples\esp-idf\meminfo\project.json
+esp32-agent build examples\esp-idf\meminfo --framework espidf
 esp32-agent device detect
-esp32-agent flash examples\idf-meminfo --framework espidf --port COM7 --yes
-esp32-agent monitor --port COM7 --framework espidf --path examples\idf-meminfo
+esp32-agent flash examples\esp-idf\meminfo --framework espidf --port COM7 --yes
+esp32-agent monitor --port COM7 --framework espidf --path examples\esp-idf\meminfo
 ```
 
 `esp32-agent flash` needs either `idf.py` in `PATH`, or a built

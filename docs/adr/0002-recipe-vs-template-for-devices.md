@@ -42,4 +42,4 @@
 ## Evidence
 
 - 模板：`generators/st7789.py`、`ssd1306.py`、`bme280.py`、`ili9341.py`（专用）、`sh1106.py`（专用）、`bmp280.py`（专用）、`camera.py`（骨架）、`touch.py`
-- 配方/示例：`examples/idf-camera-bringup`、`examples/idf-webcamera`、`examples/idf-wifi-softap`
+- 配方/示例：`examples/esp-idf/camera-bringup`、`examples/esp-idf/webcamera`、`examples/esp-idf/wifi-softap`

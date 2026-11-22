@@ -91,7 +91,7 @@
       ],
       "commands": [
         ". C:\\Espressif\\frameworks\\esp-idf-v5.x\\export.ps1",
-        "esp32-agent build examples\\idf-meminfo --framework espidf --docker"
+        "esp32-agent build examples\\esp-idf\\meminfo --framework espidf --docker"
       ]
     },
     {

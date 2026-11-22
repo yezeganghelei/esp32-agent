@@ -1,0 +1,24 @@
+{
+  "name": "i2c_demo",
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "espidf",
+  "pins": [
+    {
+      "gpio": 8,
+      "function": "SDA",
+      "protocol_bus": "i2c",
+      "device": "I2C",
+      "direction": "inout",
+      "pull": "external_up"
+    },
+    {
+      "gpio": 9,
+      "function": "SCL",
+      "protocol_bus": "i2c",
+      "device": "I2C",
+      "direction": "output",
+      "pull": "external_up"
+    }
+  ]
+}

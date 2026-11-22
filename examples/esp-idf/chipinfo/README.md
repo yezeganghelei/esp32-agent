@@ -1,4 +1,4 @@
-# idf-chipinfo
+# chipinfo
 
 ESP32-S3 example that dumps comprehensive chip information at boot:
 
@@ -18,8 +18,8 @@ Target board: **YD-ESP32-S3-COREBOARD V1.4** (ESP32-S3-WROOM-1-N16R8:
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\idf-chipinfo\project.json
-docker run --rm -v "${PWD}\examples\idf-chipinfo:/project" -w /project `
+esp32-agent validate examples\esp-idf\chipinfo\project.json
+docker run --rm -v "${PWD}\examples\esp-idf\chipinfo:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
@@ -28,8 +28,8 @@ docker run --rm -v "${PWD}\examples\idf-chipinfo:/project" -w /project `
 Use the board's **`COM`/`UART`** USB-C port (CH343 bridge).
 
 ```powershell
-esp32-agent flash examples\idf-chipinfo --framework espidf --port COM5 --yes
-esp32-agent monitor --port COM5 --framework espidf --path examples\idf-chipinfo
+esp32-agent flash examples\esp-idf\chipinfo --framework espidf --port COM5 --yes
+esp32-agent monitor --port COM5 --framework espidf --path examples\esp-idf\chipinfo
 ```
 
 ## Expected output (abridged)

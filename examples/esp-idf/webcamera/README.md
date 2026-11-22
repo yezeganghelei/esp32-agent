@@ -1,4 +1,4 @@
-# idf-webcamera
+# webcamera
 
 ESP32-S3 webcam: **OV2640 + SoftAP + MJPEG HTTP stream** on
 `esp32s3-camera-coreboard-v1.0` (ESP32-S3-WROOM-1-N16R8).
@@ -17,11 +17,11 @@ The board creates its own hotspot; a phone connects and opens the camera page.
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\idf-webcamera\project.json
-docker run --rm -v "${PWD}\examples\idf-webcamera:/project" -w /project `
+esp32-agent validate examples\esp-idf\webcamera\project.json
+docker run --rm -v "${PWD}\examples\esp-idf\webcamera:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
-esp32-agent flash examples\idf-webcamera --framework espidf --port COM6 --yes
-esp32-agent monitor --port COM6 --framework espidf --path examples\idf-webcamera --reset
+esp32-agent flash examples\esp-idf\webcamera --framework espidf --port COM6 --yes
+esp32-agent monitor --port COM6 --framework espidf --path examples\esp-idf\webcamera --reset
 ```
 
 ## Expected serial output

@@ -1,0 +1,18 @@
+{
+  "name": "touch_demo",
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "espidf",
+  "devices": [
+    {
+      "kind": "touch",
+      "params": {
+        "channels": [
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

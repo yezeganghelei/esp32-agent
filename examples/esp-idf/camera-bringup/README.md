@@ -1,4 +1,4 @@
-# idf-camera-bringup
+# camera-bringup
 
 Bring-up project for the on-board DVP camera on
 **esp32s3-camera-coreboard-v1.0** (ESP32-S3-WROOM-1-N16R8).
@@ -24,11 +24,11 @@ PWDN/RESET are not connected to GPIOs on this board (set to -1).
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\idf-camera-bringup\project.json
-docker run --rm -v "${PWD}\examples\idf-camera-bringup:/project" -w /project `
+esp32-agent validate examples\esp-idf\camera-bringup\project.json
+docker run --rm -v "${PWD}\examples\esp-idf\camera-bringup:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
-esp32-agent flash examples\idf-camera-bringup --framework espidf --port COM5 --yes
-esp32-agent monitor --port COM5 --framework espidf --path examples\idf-camera-bringup
+esp32-agent flash examples\esp-idf\camera-bringup --framework espidf --port COM5 --yes
+esp32-agent monitor --port COM5 --framework espidf --path examples\esp-idf\camera-bringup
 ```
 
 The managed component `espressif/esp32-camera` is fetched during the build.

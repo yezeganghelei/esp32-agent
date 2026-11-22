@@ -18,8 +18,8 @@ examples/generated/
 sdkconfig
 sdkconfig.old
 managed_components/
-examples/*/build/
-examples/*/managed_components/
+examples/**/build/
+examples/**/managed_components/
 
 # Logs and OS files
 *.log

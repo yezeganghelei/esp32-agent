@@ -154,7 +154,7 @@ README.md
 Arduino：
 
 ```
-arduino_ws2812_orange.ino
+ws2812-orange.ino
 project.json
 README.md
 ```
@@ -162,8 +162,8 @@ README.md
 ### 3.5 静态校验
 
 ```powershell
-esp32-agent validate examples\ws2812-orange\project.json
-esp32-agent validate examples\arduino_ws2812_orange\project.json
+esp32-agent validate examples\esp-idf\ws2812-orange\project.json
+esp32-agent validate examples\arduino\ws2812-orange\project.json
 ```
 
 结果：`VALID`，0 errors / 0 warnings。
@@ -173,7 +173,7 @@ esp32-agent validate examples\arduino_ws2812_orange\project.json
 ESP-IDF（Docker）：
 
 ```powershell
-docker run --rm -v "${PWD}\examples\ws2812-orange:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\ws2812-orange:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
@@ -181,7 +181,7 @@ Arduino：
 
 ```powershell
 $fqbn = "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=default,UploadSpeed=921600"
-& "C:\Program Files\Arduino CLI\arduino-cli.EXE" compile --upload -p COM4 --fqbn $fqbn examples\arduino_ws2812_orange
+& "C:\Program Files\Arduino CLI\arduino-cli.EXE" compile --upload -p COM4 --fqbn $fqbn examples\arduino\ws2812-orange
 ```
 
 ### 3.7 烧录
@@ -189,20 +189,20 @@ $fqbn = "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc
 ESP-IDF：
 
 ```powershell
-esp32-agent flash examples\ws2812-orange --framework espidf --port COM4 --yes
+esp32-agent flash examples\esp-idf\ws2812-orange --framework espidf --port COM4 --yes
 ```
 
 Arduino：
 
 ```powershell
-arduino-cli compile --upload -p COM4 --fqbn $fqbn examples\arduino_ws2812_orange
+arduino-cli compile --upload -p COM4 --fqbn $fqbn examples\arduino\ws2812-orange
 ```
 
 ### 3.8 测试
 
 ```powershell
 esp32-agent device info --port COM4
-esp32-agent monitor --port COM4 --framework espidf --path examples\ws2812-orange
+esp32-agent monitor --port COM4 --framework espidf --path examples\esp-idf\ws2812-orange
 ```
 
 期望：
@@ -236,7 +236,7 @@ LED=orange RGB(255,165,0) uptime=2s
 
 | 项目 | ESP-IDF | Arduino |
 |------|---------|---------|
-| 工程 | `examples/ws2812-orange` | `examples/arduino_ws2812_orange` |
+| 工程 | `examples/esp-idf/ws2812-orange` | `examples/arduino/ws2812-orange` |
 | 颜色 | `RGB(255,165,0)` | `RGB(255,165,0)` |
 | 框架 | ESP-IDF 5.3.6（Docker） | esp32:esp32 3.3.10 |
 | 组件/库 | `espressif/led_strip` | 自带 `neopixelWrite` |

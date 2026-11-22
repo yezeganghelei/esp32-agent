@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-22
-- Related: `examples/idf-wifi-softap`, `examples/idf-webcamera`
+- Related: `examples/esp-idf/wifi-softap`, `examples/esp-idf/webcamera`
 
 ## Context
 
@@ -33,6 +33,6 @@
 
 ## Evidence
 
-- `examples/idf-wifi-softap`（AP + HTTP）
-- `examples/idf-webcamera`（OV2640 + SoftAP + MJPEG）
+- `examples/esp-idf/wifi-softap`（AP + HTTP）
+- `examples/esp-idf/webcamera`（OV2640 + SoftAP + MJPEG）
 - 串口证据：`SoftAP ... IP: 192.168.4.1`、DHCP started。

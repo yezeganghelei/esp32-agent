@@ -46,7 +46,7 @@ python scripts/verify_knowledge.py --rag
 esp32-agent doctor
 esp32-agent doctor --json
 esp32-agent doctor --serial --port COM4
-esp32-agent doctor --build --project examples\idf-meminfo --target esp32s3
+esp32-agent doctor --build --project examples\esp-idf\meminfo --target esp32s3
 esp32-agent troubleshoot --text "Failed to connect: No serial data received" --stage flash
 esp32-agent skills list --limit 10
 esp32-agent skills search "flash failure"
@@ -74,14 +74,14 @@ esp32-agent build out --framework espidf
 Docker is an explicit fallback, not the default:
 
 ```powershell
-esp32-agent build examples\idf-meminfo --framework espidf --docker
-esp32-agent build examples\idf-meminfo --framework espidf --docker --image espressif/idf:release-v5.3 --timeout 1800
+esp32-agent build examples\esp-idf\meminfo --framework espidf --docker
+esp32-agent build examples\esp-idf\meminfo --framework espidf --docker --image espressif/idf:release-v5.3 --timeout 1800
 ```
 
 Equivalent raw command:
 
 ```powershell
-docker run --rm -v "${PWD}\examples\idf-meminfo:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\meminfo:/project" -w /project `
   espressif/idf:release-v5.3 idf.py build
 ```
 

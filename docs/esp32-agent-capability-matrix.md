@@ -79,13 +79,13 @@
 
 | 示例 | 框架 | 验证 |
 |------|------|------|
-| `examples/idf-meminfo` | ESP-IDF | 编译 + 真机运行 |
-| `examples/ws2812-orange` | ESP-IDF | 编译 + 真机运行 |
-| `examples/arduino_ws2812_orange` | Arduino | 编译 + 真机运行 |
-| `examples/idf-ble-gatt` | ESP-IDF NimBLE | 编译 + 真机广播 |
-| `examples/ble-gatt-s3.json` | Codegen spec | 生成 Arduino/IDF BLE 工程 |
+| `examples/esp-idf/meminfo` | ESP-IDF | 编译 + 真机运行 |
+| `examples/esp-idf/ws2812-orange` | ESP-IDF | 编译 + 真机运行 |
+| `examples/arduino/ws2812-orange` | Arduino | 编译 + 真机运行 |
+| `examples/esp-idf/ble-gatt` | ESP-IDF NimBLE | 编译 + 真机广播 |
+| `examples/specs/ble-gatt-s3.json` | Codegen spec | 生成 Arduino/IDF BLE 工程 |
 
-> BLE 已接入 `codegen`（`ble_gatt`）；`examples/idf-ble-gatt` 保留为手写参考示例。
+> BLE 已接入 `codegen`（`ble_gatt`）；`examples/esp-idf/ble-gatt` 保留为手写参考示例。
 
 ---
 
@@ -277,6 +277,6 @@
 |------|------|
 | 2026-11-21 | 初版：模块/平台、Skill 类型、功能列表、验证状态 |
 | 2026-11-21 | 知识库整合：17 篇本地知识、local/auto/rag 检索、RAG 导出脚本；测试 102 |
-| 2026-11-22 | 新增 ESP-IDF NimBLE GATT 示例 `examples/idf-ble-gatt`（ESP32-S3-BLE，手机可搜索/连接） |
+| 2026-11-22 | 新增 ESP-IDF NimBLE GATT 示例 `examples/esp-idf/ble-gatt`（ESP32-S3-BLE，手机可搜索/连接） |
 | 2026-11-22 | BLE GATT 接入 codegen（Arduino + IDF，`ble_gatt`）；测试 125；S3 真机广播验证 |
 | 2026-11-22 | 新增《执行报告规范》`docs/esp32-agent-execution-report-spec.md` |

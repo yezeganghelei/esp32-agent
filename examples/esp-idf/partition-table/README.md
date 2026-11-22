@@ -1,4 +1,4 @@
-# idf-partition-table
+# partition-table
 
 ESP32-S3 example that **lists the flash partition table at runtime** and prints
 the running app partition. Uses the iterator API `esp_partition_find()` /
@@ -38,8 +38,8 @@ I (xxx) partitions: done
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\idf-partition-table\project.json
-docker run --rm -v "${PWD}\examples\idf-partition-table:/project" -w /project `
+esp32-agent validate examples\esp-idf\partition-table\project.json
+docker run --rm -v "${PWD}\examples\esp-idf\partition-table:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
@@ -49,8 +49,8 @@ Use the board's **`COM`/`UART`** USB port (stable; the `USB`/USB-JTAG port is
 DTR/RTS-sensitive). Adjust the port to your machine.
 
 ```powershell
-esp32-agent flash examples\idf-partition-table --framework espidf --port COM5 --yes
-esp32-agent monitor --port COM5 --framework espidf --path examples\idf-partition-table
+esp32-agent flash examples\esp-idf\partition-table --framework espidf --port COM5 --yes
+esp32-agent monitor --port COM5 --framework espidf --path examples\esp-idf\partition-table
 ```
 
 ## Notes

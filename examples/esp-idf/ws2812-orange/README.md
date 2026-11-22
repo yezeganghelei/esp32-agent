@@ -9,10 +9,10 @@ ESP32-S3 DevKitC-1 on-board WS2812 on **GPIO48**, set to orange
 cd D:\09.WorkSpace\esp-skills\esp32-agent
 
 # optional: validate the pin first
-esp32-agent validate examples\ws2812-orange\project.json
+esp32-agent validate examples\esp-idf\ws2812-orange\project.json
 
 # build (Docker ESP-IDF 5.3)
-docker run --rm -v "${PWD}\examples\ws2812-orange:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\ws2812-orange:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
@@ -21,8 +21,8 @@ The managed component `espressif/led_strip` is fetched during the build.
 ## Flash and test
 
 ```powershell
-esp32-agent flash examples\ws2812-orange --framework espidf --port COM4 --yes
-esp32-agent monitor --port COM4 --framework espidf --path examples\ws2812-orange
+esp32-agent flash examples\esp-idf\ws2812-orange --framework espidf --port COM4 --yes
+esp32-agent monitor --port COM4 --framework espidf --path examples\esp-idf\ws2812-orange
 ```
 
 Expected serial line:

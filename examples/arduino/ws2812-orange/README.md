@@ -1,4 +1,4 @@
-# arduino_ws2812_orange
+# ws2812-orange
 
 Arduino-ESP32 version of the on-board WS2812 test on **GPIO48**, orange
 (`RGB(255,165,0)`).
@@ -12,7 +12,7 @@ Arduino-ESP32 version of the on-board WS2812 test on **GPIO48**, orange
 
 ```powershell
 cd D:\09.WorkSpace\esp-skills\esp32-agent
-esp32-agent validate examples\arduino_ws2812_orange\project.json
+esp32-agent validate examples\arduino\ws2812-orange\project.json
 ```
 
 ## Compile and upload
@@ -20,13 +20,13 @@ esp32-agent validate examples\arduino_ws2812_orange\project.json
 ```powershell
 $fqbn = "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=default,UploadSpeed=921600"
 
-& "C:\Program Files\Arduino CLI\arduino-cli.EXE" compile --upload -p COM4 --fqbn $fqbn examples\arduino_ws2812_orange
+& "C:\Program Files\Arduino CLI\arduino-cli.EXE" compile --upload -p COM4 --fqbn $fqbn examples\arduino\ws2812-orange
 ```
 
 ## Test
 
 ```powershell
-esp32-agent monitor --port COM4 --framework arduino --path examples\arduino_ws2812_orange
+esp32-agent monitor --port COM4 --framework arduino --path examples\arduino\ws2812-orange
 ```
 
 Expected:
@@ -41,7 +41,7 @@ The on-board RGB LED should stay orange.
 
 ## Color
 
-In `arduino_ws2812_orange.ino`:
+In `ws2812-orange.ino`:
 
 ```cpp
 #define ORANGE_R 255

@@ -1,4 +1,4 @@
-# idf-wifi-softap
+# wifi-softap
 
 ESP32-S3 **Wi-Fi SoftAP** example: the chip creates a 2.4 GHz hotspot that a
 phone can join. It hands out DHCP leases (`192.168.4.x`) and serves a small web
@@ -33,18 +33,18 @@ I (xxx) wifi_softap: client disconnected: xx:xx:xx:xx:xx:xx
 cd D:\09.WorkSpace\esp-skills\esp32-agent
 
 # pin check (no pins used)
-esp32-agent validate examples\idf-wifi-softap\project.json
+esp32-agent validate examples\esp-idf\wifi-softap\project.json
 
 # build with Docker ESP-IDF 5.3
-docker run --rm -v "${PWD}\examples\idf-wifi-softap:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\wifi-softap:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
 ## Flash
 
 ```powershell
-esp32-agent flash examples\idf-wifi-softap --framework espidf --port COM4 --yes
-esp32-agent monitor --port COM4 --framework espidf --path examples\idf-wifi-softap
+esp32-agent flash examples\esp-idf\wifi-softap --framework espidf --port COM4 --yes
+esp32-agent monitor --port COM4 --framework espidf --path examples\esp-idf\wifi-softap
 ```
 
 ## Notes

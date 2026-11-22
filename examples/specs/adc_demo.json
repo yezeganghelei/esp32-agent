@@ -1,0 +1,16 @@
+{
+  "name": "adc_demo",
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "espidf",
+  "pins": [
+    {
+      "gpio": 1,
+      "function": "ADC",
+      "protocol_bus": "adc",
+      "device": "ADC",
+      "direction": "input",
+      "pull": "none"
+    }
+  ]
+}

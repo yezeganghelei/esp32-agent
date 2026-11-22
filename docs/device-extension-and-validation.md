@@ -106,7 +106,7 @@ chip facts ── board profile ── validate ── codegen/recipe ── hin
 - **validator**：板卡一致性、SD 冲突、PSRAM 需求、引脚红线。
 - **generator**：ESP-IDF，生成 `esp_camera_init` + 抓帧测试，托管组件 `espressif/esp32-camera`。
 - **hints/skill**：`CAMERA_PROBE_FAILED` → `esp32-camera-sccb-probe-failure`；另有 `esp32-camera-pipeline`。
-- **example**：`examples/idf-camera-bringup`（含 SCCB 探测）。
+- **example**：`examples/esp-idf/camera-bringup`（含 SCCB 探测）。
 
 ### 9.1 LCD（本次）
 

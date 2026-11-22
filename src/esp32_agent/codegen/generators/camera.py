@@ -213,7 +213,7 @@ class CameraGenerator(DeviceGenerator):
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         raise ValueError(
             "camera codegen currently supports ESP-IDF only; "
-            "see examples/idf-camera-bringup"
+            "see examples/esp-idf/camera-bringup"
         )
 
     def references(self) -> List[str]:

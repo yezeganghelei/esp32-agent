@@ -1,4 +1,4 @@
-# idf-ble-gatt
+# ble-gatt
 
 ESP32-S3 BLE GATT server using **NimBLE**.
 
@@ -32,18 +32,18 @@ I (xxx) BLE_GATT: phone disconnected; advertising again
 cd D:\09.WorkSpace\esp-skills\esp32-agent
 
 # optional: pin check (no pins)
-esp32-agent validate examples\idf-ble-gatt\project.json
+esp32-agent validate examples\esp-idf\ble-gatt\project.json
 
 # build with Docker ESP-IDF 5.3
-docker run --rm -v "${PWD}\examples\idf-ble-gatt:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\ble-gatt:/project" -w /project `
   espressif/idf:release-v5.3 idf.py set-target esp32s3 build
 ```
 
 ## Flash
 
 ```powershell
-esp32-agent flash examples\idf-ble-gatt --framework espidf --port COM4 --yes
-esp32-agent monitor --port COM4 --framework espidf --path examples\idf-ble-gatt
+esp32-agent flash examples\esp-idf\ble-gatt --framework espidf --port COM4 --yes
+esp32-agent monitor --port COM4 --framework espidf --path examples\esp-idf\ble-gatt
 ```
 
 ## Codegen equivalent

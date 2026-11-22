@@ -163,7 +163,7 @@ platformio.ini
 
 - **模板生成器**：边界清晰、可在多块板上复用的器件（GPIO、I2C 传感器、SPI LCD、WS2812、电容触摸、BLE）。
 - **配方/示例**（不自研模板）：复杂组合或强时序/大依赖的器件，如
-  `examples/idf-camera-bringup`、`examples/idf-webcamera`、`examples/idf-wifi-softap`。
+  `examples/esp-idf/camera-bringup`、`examples/esp-idf/webcamera`、`examples/esp-idf/wifi-softap`。
   框架只在 board/校验/hints/skills 层接入。
 
 判断标准：如果"模板化"会变成重写驱动或复制大段初始化序列，就改用**厂商组件 + 示例**。

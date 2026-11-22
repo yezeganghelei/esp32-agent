@@ -288,12 +288,16 @@ esp32-agent/
 │   ├── esp32-agent-execution-report-spec.md
 │   └── anlysis_notes.md
 ├── examples/
-│   ├── ssd1306-s3.json
-│   ├── ble-gatt-s3.json           # BLE GATT codegen spec
-│   ├── idf-meminfo/               # ESP-IDF 内存/Flash 自检
-│   ├── ws2812-orange/             # ESP-IDF WS2812
-│   ├── arduino_ws2812_orange/     # Arduino WS2812
-│   └── idf-ble-gatt/              # ESP-IDF NimBLE GATT
+│   ├── specs/
+│   │   ├── ssd1306-s3.json
+│   │   └── ble-gatt-s3.json        # BLE GATT codegen spec
+│   ├── esp-idf/
+│   │   ├── meminfo/                # ESP-IDF 内存/Flash 自检
+│   │   ├── ws2812-orange/          # ESP-IDF WS2812
+│   │   └── ble-gatt/               # ESP-IDF NimBLE GATT
+│   ├── arduino/
+│   │   └── ws2812-orange/          # Arduino WS2812
+│   └── generated/                  # 本地生成（gitignored）
 ├── src/esp32_agent/
 │   ├── cli.py
 │   ├── models.py
@@ -374,7 +378,7 @@ Orchestrator
 
 // FlashResult
 {"ok": true, "command": "esptool ... write_flash @flash_args",
- "cwd": "examples/idf-meminfo/build", "returncode": 0}
+ "cwd": "examples/esp-idf/meminfo/build", "returncode": 0}
 
 // HilEvidence
 {"suite": "smoke", "board": "esp32s3-devkitc-1", "ok": true,
@@ -415,7 +419,7 @@ esp32-agent validate spec.json --json
 esp32-agent generate spec.json -o out --framework arduino
 esp32-agent generate spec.json -o out --allow-unsupported
 esp32-agent build out --framework arduino
-esp32-agent build examples\idf-meminfo --framework espidf --docker
+esp32-agent build examples\esp-idf\meminfo --framework espidf --docker
 esp32-agent tools
 esp32-agent device detect
 esp32-agent device detect --probe --port COM4
@@ -434,7 +438,7 @@ esp32-agent skills show esp32-build-fix --full
 esp32-agent explain FLASH_NO_PRESENT_PORT
 esp32-agent doctor
 esp32-agent doctor --json
-esp32-agent doctor --build --project examples\idf-meminfo --target esp32s3
+esp32-agent doctor --build --project examples\esp-idf\meminfo --target esp32s3
 esp32-agent troubleshoot --log flash.log --stage flash
 esp32-agent troubleshoot --text "Failed to connect" --stage flash
 
@@ -675,10 +679,10 @@ esp32-agent plan "ESP32-S3 I2C SSD1306 with WiFi"
 ### 16.3 校验与生成
 
 ```powershell
-esp32-agent validate examples\ssd1306-s3.json
-esp32-agent validate examples\ssd1306-s3.json --json
-esp32-agent generate examples\ssd1306-s3.json -o examples\generated\arduino --force
-esp32-agent generate examples\ssd1306-s3.json -o examples\generated\espidf --framework espidf --force
+esp32-agent validate examples\specs\ssd1306-s3.json
+esp32-agent validate examples\specs\ssd1306-s3.json --json
+esp32-agent generate examples\specs\ssd1306-s3.json -o examples\generated\arduino --force
+esp32-agent generate examples\specs\ssd1306-s3.json -o examples\generated\espidf --framework espidf --force
 ```
 
 生成前强制校验：有 ERROR 时拒绝生成并列出原因。
@@ -692,10 +696,10 @@ esp32-agent build examples\generated\arduino --framework arduino
 esp32-agent build examples\generated\espidf --framework espidf
 
 # 没有本地 IDF 时，用 Docker 官方镜像编译
-esp32-agent build examples\idf-meminfo --framework espidf --docker
+esp32-agent build examples\esp-idf\meminfo --framework espidf --docker
 
 # 等价的原始 Docker 命令
-docker run --rm -v "${PWD}\examples\idf-meminfo:/project" -w /project `
+docker run --rm -v "${PWD}\examples\esp-idf\meminfo:/project" -w /project `
   espressif/idf:release-v5.3 idf.py build
 ```
 
@@ -709,9 +713,9 @@ esp32-agent device detect --json
 esp32-agent device detect --probe --port COM4
 esp32-agent device info --port COM4
 esp32-agent device info --port COM4 --probe
-esp32-agent flash examples\idf-meminfo --framework espidf --port COM4 --dry-run
-esp32-agent flash examples\idf-meminfo --framework espidf --port COM4 --yes
-esp32-agent monitor --port COM4 --framework espidf --path examples\idf-meminfo
+esp32-agent flash examples\esp-idf\meminfo --framework espidf --port COM4 --dry-run
+esp32-agent flash examples\esp-idf\meminfo --framework espidf --port COM4 --yes
+esp32-agent monitor --port COM4 --framework espidf --path examples\esp-idf\meminfo
 ```
 
 行为说明：
@@ -748,9 +752,9 @@ esp32-agent skills show esp32-build-fix --full
 esp32-agent explain FLASH_NO_PRESENT_PORT
 esp32-agent explain esp32-no-serial-port-enumeration-triage
 esp32-agent doctor
-esp32-agent doctor --json --project examples\idf-meminfo --port COM4
+esp32-agent doctor --json --project examples\esp-idf\meminfo --port COM4
 esp32-agent doctor --serial --port COM4
-esp32-agent doctor --build --project examples\idf-meminfo --target esp32s3
+esp32-agent doctor --build --project examples\esp-idf\meminfo --target esp32s3
 esp32-agent troubleshoot --log flash.log --stage flash
 esp32-agent troubleshoot --text "invalid header: 0xffffffff" --stage boot
 ```
@@ -805,7 +809,7 @@ monitor           串口观察
 | 烧录后启动循环 | 检查 Flash 容量、board 映射、分区表 |
 | monitor 端口占用 | 关闭其他串口工具；`Ctrl+C` 退出 |
 
-### 16.11 已验证示例（idf-meminfo）
+### 16.11 已验证示例（meminfo）
 
 - 板卡：ESP32-S3（QFN56）v0.1，16MB Flash，8MB Octal PSRAM。
 - 工具链：ESP-IDF v5.3.6（Docker `espressif/idf:release-v5.3`），esptool 5.4.0。
@@ -937,10 +941,10 @@ esp32-agent/
 │   ├── esp32-agent-execution-report-spec.md
 │   └── anlysis_notes.md
 ├── examples/
-│   ├── ssd1306-s3.json
-│   ├── idf-meminfo/
-│   ├── ws2812-orange/
-│   └── arduino_ws2812_orange/
+│   ├── specs/
+│   ├── esp-idf/
+│   ├── arduino/
+│   └── generated/                  # 本地生成（gitignored）
 ├── src/esp32_agent/
 │   ├── cli.py
 │   ├── models.py
