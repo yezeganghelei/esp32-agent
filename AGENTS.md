@@ -46,6 +46,21 @@ detected**, section 5 must not stop at `未验证`. It must:
 If the port is held (`access denied` / `拒绝访问`), first tell the user to close
 the process occupying `COMx` (e.g. a leftover `*-agent monitor`), then retry.
 
+## Device acceptance gate (required)
+
+A device/feature is **not done** until it passes
+[`docs/device-acceptance-gate.md`](docs/device-acceptance-gate.md):
+
+- G1 compile, G2 flash/boot, **G3 hardware functional evidence**, G4 failure modes,
+  G5 docs.
+- `编译通过` is not `已验证`; no hardware evidence => `未验证`, not done.
+- Use [`docs/hardware-verification-checklist.md`](docs/hardware-verification-checklist.md)
+  for power / XCLK / PWDN-RESET / bus scan.
+- Record the acceptance template in the device README or
+  `docs/acceptance/<device>-<board>.md`.
+
+Architecture decisions live in [`docs/adr/`](docs/adr/).
+
 ## Repro commands
 
 Prefer the repo conventions: `esp32-agent validate|build|flash|monitor`,

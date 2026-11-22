@@ -150,3 +150,4 @@ chip facts ── board profile ── validate ── codegen/recipe ── hin
 - [ ] 生成器/配方可编译（或明确标注未验证）
 - [ ] tests：生成内容 + 校验结果
 - [ ] 重建 registry；跑 `check_skill_coverage.py` 与 `pytest`
+- [ ] 通过 [`device-acceptance-gate.md`](device-acceptance-gate.md)（G1–G5）

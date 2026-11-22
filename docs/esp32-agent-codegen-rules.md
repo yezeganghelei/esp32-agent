@@ -177,6 +177,7 @@ platformio.ini
 - 技能：`tests/test_skills_registry.py`（registry 覆盖 corpus、新技能已注册）。
 - 覆盖率守卫：`scripts/check_skill_coverage.py`。
 - 复杂器件：用 Docker `espressif/idf:release-v5.3` 实际编译生成工程。
+- 器件完成度按 [`device-acceptance-gate.md`](device-acceptance-gate.md) 的 G1–G5 验收；**编译通过不算完成**。
 
 ## 十一、新增器件检查清单
 
@@ -190,6 +191,7 @@ platformio.ini
 - [ ] 测试（生成 + 校验），必要时编译验证
 - [ ] 重建 skill registry（若新增技能）；跑 `check_skill_coverage.py` 与 `pytest`
 - [ ] 生成工程 README 带板卡型号与 references
+- [ ] 通过验收门 G1–G5（真机证据 + 失败模式 + 文档）
 
 ## 十二、已知限制
 
