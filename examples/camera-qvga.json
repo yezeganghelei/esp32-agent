@@ -1,0 +1,15 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "board": "esp32s3-camera-coreboard-v1.0",
+  "name": "camera_qvga",
+  "devices": [
+    {
+      "kind": "camera",
+      "params": {
+        "frame_size": "QVGA",
+        "pixel_format": "JPEG"
+      }
+    }
+  ]
+}
