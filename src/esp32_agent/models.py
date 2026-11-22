@@ -241,6 +241,7 @@ class ProjectSpec:
     supply_mv: int = 3300
     pins: List[PinAssignment] = field(default_factory=list)
     devices: List[DeviceSpec] = field(default_factory=list)
+    sdkconfig: List[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ProjectSpec":
@@ -252,6 +253,11 @@ class ProjectSpec:
         devices_data = data.get("devices", [])
         if not isinstance(devices_data, list):
             raise ValueError("'devices' must be a list")
+        sdkconfig_data = data.get("sdkconfig", [])
+        if sdkconfig_data is None:
+            sdkconfig_data = []
+        if not isinstance(sdkconfig_data, list):
+            raise ValueError("'sdkconfig' must be a list of strings")
         return cls(
             target=normalize_target(data.get("target", "esp32")),
             board=(str(data["board"]) if data.get("board") else None),
@@ -262,6 +268,7 @@ class ProjectSpec:
             supply_mv=_as_int(data.get("supply_mv", 3300), "supply_mv"),
             pins=[PinAssignment.from_dict(p) for p in pins_data],
             devices=[DeviceSpec.from_dict(d) for d in devices_data],
+            sdkconfig=[str(line) for line in sdkconfig_data],
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -275,4 +282,5 @@ class ProjectSpec:
             "supply_mv": self.supply_mv,
             "pins": [p.to_dict() for p in self.pins],
             "devices": [d.to_dict() for d in self.devices],
+            "sdkconfig": self.sdkconfig,
         }

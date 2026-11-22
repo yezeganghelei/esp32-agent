@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
+from ..facts.loader import load_board
 from ..models import Chip, PinAssignment, ProjectSpec
 from . import common
 from .fragment import CodeFragment, GenerationContext
@@ -16,6 +17,83 @@ def _adc_info(chip: Chip, gpio: int) -> Optional[tuple]:
     if gpio in chip.adc2:
         return ("ADC_UNIT_2", chip.adc2[gpio])
     return None
+
+
+_CHOICE_PREFIXES = (
+    "CONFIG_ESPTOOLPY_FLASHSIZE_",
+    "CONFIG_ESPTOOLPY_FLASHMODE_",
+    "CONFIG_ESPTOOLPY_FLASHFREQ_",
+    "CONFIG_SPIRAM_MODE_",
+    "CONFIG_SPIRAM_SPEED_",
+)
+
+
+def _board_sdkconfig(board: Optional[Dict]) -> List[str]:
+    """Map structured board fields to ESP-IDF Kconfig lines."""
+    if not board:
+        return []
+    lines: List[str] = []
+    size = board.get("flash_size_mb")
+    if size:
+        lines.append(f"CONFIG_ESPTOOLPY_FLASHSIZE_{int(size)}MB=y")
+    mode = board.get("flash_mode")
+    if mode:
+        lines.append(f"CONFIG_ESPTOOLPY_FLASHMODE_{str(mode).strip().upper()}=y")
+    freq = board.get("flash_freq")
+    if freq:
+        lines.append(f"CONFIG_ESPTOOLPY_FLASHFREQ_{str(freq).strip().upper()}=y")
+    psram_mb = board.get("psram_mb")
+    if psram_mb and int(psram_mb) > 0:
+        lines.append("CONFIG_SPIRAM=y")
+        psram_mode = board.get("psram_mode")
+        if psram_mode:
+            lines.append(
+                f"CONFIG_SPIRAM_MODE_{str(psram_mode).strip().upper()}=y"
+            )
+        psram_speed = board.get("psram_speed")
+        if psram_speed:
+            lines.append(
+                f"CONFIG_SPIRAM_SPEED_{str(psram_speed).strip().upper()}=y"
+            )
+    lines.extend(str(line) for line in (board.get("sdkconfig_defaults") or []))
+    return lines
+
+
+def _choice_group(line: str) -> Optional[str]:
+    symbol = line.split("=", 1)[0].strip()
+    for prefix in _CHOICE_PREFIXES:
+        if symbol.startswith(prefix):
+            return prefix
+    return None
+
+
+def _merge_sdkconfig(lines: List[str]) -> List[str]:
+    """Merge sdkconfig lines so later entries override earlier ones.
+
+    Kconfig choice symbols such as ``CONFIG_ESPTOOLPY_FLASHSIZE_*`` share a
+    group even though the symbol name differs, so a later choice replaces the
+    earlier one instead of emitting two conflicting assignments.
+    """
+    merged: List[str] = []
+    positions: Dict[str, int] = {}
+    choices: Dict[str, int] = {}
+    for raw in lines:
+        line = str(raw).strip()
+        if not line or line.startswith("#"):
+            continue
+        symbol = line.split("=", 1)[0].strip()
+        group = _choice_group(line)
+        if group is not None and group in choices:
+            merged[choices[group]] = line
+            continue
+        if symbol in positions:
+            merged[positions[symbol]] = line
+            continue
+        if group is not None:
+            choices[group] = len(merged)
+        positions[symbol] = len(merged)
+        merged.append(line)
+    return merged
 
 
 def _pull_macro(pull: str) -> str:
@@ -291,11 +369,16 @@ def generate(spec: ProjectSpec, chip: Chip) -> Dict[str, str]:
             "",
         ]
     )
-    sdkconfig_lines = [
-        f'CONFIG_IDF_TARGET="{spec.target}"',
-        "# Adjust flash size, PSRAM and partition table for your module.",
-    ]
-    sdkconfig_lines.extend(fragment.sdkconfig)
+    board = load_board(spec.board) if spec.board else None
+    merged = _merge_sdkconfig(
+        _board_sdkconfig(board) + list(fragment.sdkconfig) + list(spec.sdkconfig)
+    )
+    sdkconfig_lines = [f'CONFIG_IDF_TARGET="{spec.target}"']
+    if board:
+        sdkconfig_lines.append(
+            f"# Board: {board.get('name', spec.board)} ({spec.board})"
+        )
+    sdkconfig_lines.extend(merged)
     sdkconfig = "\n".join(sdkconfig_lines) + "\n"
 
     files = {

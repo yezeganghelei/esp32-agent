@@ -2,7 +2,13 @@
   "board": "yd-esp32s3-coreboard-v1.4",
   "name": "YD-ESP32-S3-COREBOARD V1.4",
   "target": "esp32s3",
-  "module": "ESP32-S3-WROOM-1",
+  "module": "ESP32-S3-WROOM-1-N16R8",
+  "flash_size_mb": 16,
+  "flash_mode": "dio",
+  "flash_freq": "80m",
+  "psram_mb": 8,
+  "psram_mode": "oct",
+  "psram_speed": "80m",
   "reserved": {
     "48": {
       "reason": "the on-board WS2812 RGB LED data line (U1 XL-5050RGBC-WS2812B)",
