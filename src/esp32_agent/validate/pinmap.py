@@ -183,30 +183,30 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
 
         current_ma += _pin_current_ma(pin)
 
-    if spec.board:
-        board = load_board(spec.board)
-        if board:
-            board_name = board.get("name", spec.board)
-            for raw_gpio, entry in (board.get("reserved") or {}).items():
-                try:
-                    gpio = int(raw_gpio)
-                except (TypeError, ValueError):
+    board = load_board(spec.board) if spec.board else None
+    board_name = None
+    if board:
+        board_name = board.get("name", spec.board)
+        for raw_gpio, entry in (board.get("reserved") or {}).items():
+            try:
+                gpio = int(raw_gpio)
+            except (TypeError, ValueError):
+                continue
+            pin = seen.get(gpio)
+            if pin is None:
+                continue
+            if isinstance(entry, dict):
+                if _board_entry_matches(pin, entry):
                     continue
-                pin = seen.get(gpio)
-                if pin is None:
-                    continue
-                if isinstance(entry, dict):
-                    if _board_entry_matches(pin, entry):
-                        continue
-                    reason = entry.get("reason", "an on-board function")
-                else:
-                    reason = str(entry)
-                out.warn(
-                    gpio,
-                    "BOARD_RESERVED",
-                    f"GPIO{gpio} is wired to {reason} on {board_name}; "
-                    f"using it as {_describe_pin(pin)} may conflict.",
-                )
+                reason = entry.get("reason", "an on-board function")
+            else:
+                reason = str(entry)
+            out.warn(
+                gpio,
+                "BOARD_RESERVED",
+                f"GPIO{gpio} is wired to {reason} on {board_name}; "
+                f"using it as {_describe_pin(pin)} may conflict.",
+            )
 
     if current_ma > _MAX_CURRENT_MA:
         out.warn(
@@ -226,6 +226,9 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
             "current_draw_ma": round(current_ma, 1),
         },
     )
+    if board:
+        report.summary["board"] = board_name
+        report.summary["board_id"] = board.get("board", spec.board)
     return report
 
 
@@ -237,6 +240,11 @@ def format_report(report: ValidationReport, chip: Optional[Chip] = None) -> str:
     if chip is not None:
         header += f" ({chip.name})"
     lines.append(header)
+    board = report.summary.get("board")
+    if board:
+        board_id = report.summary.get("board_id")
+        suffix = f" ({board_id})" if board_id else ""
+        lines.append(f"Board: {board}{suffix}")
     if report.errors:
         lines.append(f"Errors ({len(report.errors)}):")
         for issue in report.errors:

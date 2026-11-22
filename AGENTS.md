@@ -24,6 +24,10 @@ Rules:
 - Only include commands, sizes, ports, MACs and logs that were actually executed
   or observed. Mark everything else `未执行` / `未验证`.
 - Do not fabricate hardware evidence. "已广播" is not "已连接".
+- Always state the **board model** in section 1 and in the top summary line of
+  the report (board name + id from `spec.board` /
+  `facts/boards/<id>/board.json`). If the board is unknown, write `未指定`.
+  The `validate` output and generated `README.md` also show a `Board:` line.
 
 ## Section 5 — flash/download interaction (required)
 
