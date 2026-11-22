@@ -32,7 +32,15 @@ from .knowledge import (
 )
 from .models import Chip, ProjectSpec
 from .orchestrator import plan_from_text
-from .skills import get_skill, list_skills, read_skill, search_skills, skill_path
+from .skills import (
+    get_skill,
+    has_spec,
+    list_skills,
+    read_skill,
+    search_skills,
+    skill_path,
+    spec_skill_id,
+)
 from .validate import format_report, validate_pinmap
 
 
@@ -61,6 +69,9 @@ def _format_chip(chip: Chip) -> str:
         )
     if chip.strapping:
         lines.append("Strapping: " + _pins_text(sorted(chip.strapping, key=int)))
+    if has_spec(chip.target):
+        ref = spec_skill_id(chip.target)
+        lines.append(f"Spec: {ref} (esp32-agent skills show {ref} --full)")
     return "\n".join(lines)
 
 
