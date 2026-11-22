@@ -1,7 +1,7 @@
 # ESP32-Agent Codegen 扩展方案
 
-> 版本：v0.1（方案稿）  
-> 日期：2026-11-21  
+> 版本：v0.2（方案稿）  
+> 日期：2026-11-22  
 > 范围：扩展 `src/esp32_agent/codegen/`，支持更多外设/设备，并修复“未知协议静默降级为 GPIO”的问题。  
 > 原则：保持确定性生成；未知需求必须显式拒绝或回退，不能生成看似正确但实际错误的代码。
 
@@ -530,15 +530,60 @@ ESP-IDF 编译验证（IDF 5.3 Docker）：
   - MPU6050 Arduino/IDF
   - 未知设备拒绝
 
-### 15.4 当前限制
+### 15.4 BLE GATT（P2.5）
+
+实现：
+
+- `codegen/generators/ble_gatt.py`
+- `kind`：`ble_gatt`，别名 `ble` / `ble_server`
+- `CodeFragment.idf_requires`：按设备追加 CMake `REQUIRES`，BLE 使用 `bt nvs_flash`
+- Arduino 使用 `BLEDevice` / `BLEServer` / `BLECharacteristic` / `BLE2902`
+- ESP-IDF 使用 NimBLE `ble_gatts_*` + `nimble_port_freertos_init`
+
+参数：
+
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| `device_name` | `ESP32-S3-BLE` | 广播名称，≤ 20 字符 |
+| `service_uuid16` | `0xFFE0` | 16-bit Service UUID |
+| `char_uuid16` | `0xFFE1` | 16-bit Characteristic UUID |
+| `initial_value` | `Hello from ESP32-S3` | 初始值，≤ 63 字符 |
+
+生成行为：
+
+- Service/Characteristic 支持 Read/Write/Notify 标志。
+- 手机写入后串口打印 `phone wrote: ...`。
+- 断开后自动重新广播。
+- IDF `sdkconfig.defaults` 自动启用 NimBLE Peripheral/Broadcaster。
+
+验证：
+
+| 项目 | 结果 |
+|------|------|
+| Arduino CLI（esp32:esp32:esp32s3） | 567,668 bytes（43%），通过 |
+| ESP-IDF 5.3 Docker | `ble_gatt_demo.bin` `0x7c0d0`（52% free），通过 |
+| ESP32-S3 真机 | 烧录成功，串口 `advertising as "ESP32-S3-BLE"` |
+
+测试：
+
+- `tests/test_codegen_ble.py`
+  - Arduino/IDF 生成内容
+  - 自定义设备名/UUID/初始值
+  - `ble` 别名
+  - 非 16-bit UUID / 过长名称拒绝
+
+> 手机连接、读写和通知仍属于人工验证项；当前只确认广告广播。
+
+### 15.5 当前限制
 
 1. **P2 未做硬件验证**：只验证编译，没有连接 SSD1306/ST7789/BME280/MPU6050。
 2. **多 I2C 设备可能冲突**：BME280 使用 `i2c_bus`，MPU6050 使用 legacy `i2c_driver_install`；同一工程同时使用多个 I2C 设备时可能重复初始化。
 3. **显示内容不完全一致**：Arduino 会绘制文字/填充颜色；IDF 只初始化并打开面板，尚未生成文本/位图绘制代码。
 4. **Arduino 生成物是 `platformio.ini + src/main.cpp`**：Arduino CLI 编译时需要转换成 `.ino` sketch 或使用 PlatformIO。
-5. **P3/P4 未开始**：CAN/DAC/Touch/深睡/LVGL/摄像头/音频尚未接入。
+5. **BLE 手机连接未验证**：只确认广播，手机连接/读写/通知需人工确认。
+6. **P3/P4 未开始**：CAN/DAC/Touch/深睡/LVGL/摄像头/音频尚未接入。
 
-### 15.5 本轮改动文件
+### 15.6 本轮改动文件
 
 ```
 src/esp32_agent/models.py                    # DeviceSpec + ProjectSpec.devices
@@ -553,12 +598,13 @@ src/esp32_agent/codegen/generators/*         # P1/P2
 src/esp32_agent/cli.py                       # --allow-unsupported
 tests/test_codegen_capabilities.py           # P0/P1
 tests/test_codegen_p2.py                     # P2
+tests/test_codegen_ble.py                    # BLE GATT
 tests/test_cli.py                            # 未知协议/脚手架
 ```
 
-测试总数：**95 passed**。
+本次新增测试：**125 passed**。
 
-### 15.6 下一步
+### 15.7 下一步
 
 1. 多设备片段去重与 I2C 总线复用（BME280 i2c_bus 与 MPU6050 legacy I2C 的统一）。
 2. 为 IDF 显示生成文本/位图绘制代码，与 Arduino 内容保持一致。

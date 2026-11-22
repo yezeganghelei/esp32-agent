@@ -12,6 +12,7 @@ DEVICE_KINDS = {
     "bme280",
     "bmp280",
     "mpu6050",
+    "ble_gatt",
 }
 
 ALIASES = {
@@ -19,6 +20,8 @@ ALIASES = {
     "sh1106": "ssd1306",
     "ili9341": "st7789",
     "bmp280": "bme280",
+    "ble": "ble_gatt",
+    "ble_server": "ble_gatt",
 }
 
 

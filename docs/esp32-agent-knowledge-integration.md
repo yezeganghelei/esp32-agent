@@ -115,7 +115,7 @@ hardware.md                            # 1 篇（实测板记录）
 | RAG 在线检索 | 已实测 | `--source auto` 对 `brownout` 返回 RAG 结果 |
 | RAG 导出脚本 | 已实现，未执行 | 需手动运行 |
 | 知识验证脚本 | 已完成 | `scripts/verify_knowledge.py`，18/18 查询通过 |
-| 测试 | **120 passed** | `pytest` |
+| 测试 | **125 passed** | `pytest` |
 
 ---
 

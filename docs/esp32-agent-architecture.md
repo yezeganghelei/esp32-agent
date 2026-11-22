@@ -1,8 +1,8 @@
 ﻿# ESP32-Agent 统一智能体架构方案
 
-> 版本：v0.4（方案 + P0/P1/P2-烧录 + Skill 整合 + Codegen P0–P2 + 知识库整合）  
-> 日期：2026-11-21  
-> 实现状态：P0 统一底座、P1 生成/校验/编译、P2 烧录、S1–S4 Skill 整合、Codegen P0–P2、知识库本地索引/auto 回退已完成；HIL 与真机回归待做。  
+> 版本：v0.5（方案 + P0/P1/P2-烧录 + Skill 整合 + Codegen P0–P2.5/BLE + 知识库整合 + 执行报告规范）  
+> 日期：2026-11-22  
+> 实现状态：P0 统一底座、P1 生成/校验/编译、P2 烧录、S1–S4 Skill 整合、Codegen P0–P2.5（含 BLE GATT）、知识库本地索引/auto 回退、执行报告规范已完成；HIL 与真机回归待做。  
 > 范围：把 `esp-rag` 知识库与三个 ESP32 技能工程结合，构建"自然语言 → 代码生成 → 引脚校验 → 编译验证 → 烧录 → HIL → 真机回归"的闭环智能体。  
 > 说明：用户所述的 `../esp32-rag` 实际目录为 `D:\09.WorkSpace\esp-rag`，本文简称 `esp-rag`。
 
@@ -285,12 +285,15 @@ esp32-agent/
 │   ├── esp32-agent-codegen-workflow.md
 │   ├── esp32-agent-knowledge-integration.md
 │   ├── esp32-agent-skills-integration.md
+│   ├── esp32-agent-execution-report-spec.md
 │   └── anlysis_notes.md
 ├── examples/
 │   ├── ssd1306-s3.json
+│   ├── ble-gatt-s3.json           # BLE GATT codegen spec
 │   ├── idf-meminfo/               # ESP-IDF 内存/Flash 自检
 │   ├── ws2812-orange/             # ESP-IDF WS2812
-│   └── arduino_ws2812_orange/     # Arduino WS2812
+│   ├── arduino_ws2812_orange/     # Arduino WS2812
+│   └── idf-ble-gatt/              # ESP-IDF NimBLE GATT
 ├── src/esp32_agent/
 │   ├── cli.py
 │   ├── models.py
@@ -307,7 +310,7 @@ esp32-agent/
 │   │   ├── kinds.py
 │   │   ├── arduino.py
 │   │   ├── espidf.py
-│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050}.py
+│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050,ble_gatt}.py
 │   ├── knowledge/
 │   │   ├── rag_client.py
 │   │   ├── local.py
@@ -322,7 +325,7 @@ esp32-agent/
 │   │   ├── data/registry.json     # 731 条（674 技能 + 57 参考）
 │   │   └── corpus/                # vendored + 自研 skill
 │   └── orchestrator/planner.py
-└── tests/                         # 120 个 pytest 用例
+└── tests/                         # 125 个 pytest 用例
 ```
 
 ### 6.3 编排器内部
@@ -880,14 +883,14 @@ registry 条目示例：
 ### 17.5 测试
 
 - `tests/test_facts.py`、`test_validate.py`、`test_planner.py`：facts/校验/规划。
-- `tests/test_codegen.py`、`test_codegen_capabilities.py`、`test_codegen_p2.py`：生成器、能力边界、P2 设备。
+- `tests/test_codegen.py`、`test_codegen_capabilities.py`、`test_codegen_p2.py`、`test_codegen_ble.py`：生成器、能力边界、P2 设备、BLE GATT。
 - `tests/test_build.py`、`test_build_env.py`：编译封装、构建环境。
 - `tests/test_device.py`、`test_serial_info.py`：探测、串口健康、boot mode。
 - `tests/test_doctor.py`、`test_hints.py`：doctor、hints。
 - `tests/test_skills_registry.py`：技能 registry。
 - `tests/test_knowledge_local.py`、`test_knowledge_questions.py`：本地知识库、18 条查询回归。
 - `tests/test_cli.py`：CLI 端到端。
-- 全量 **120 个 pytest 用例通过**。
+- 全量 **125 个 pytest 用例通过**。
 
 ### 17.6 后续（S5）
 
@@ -896,6 +899,14 @@ registry 条目示例：
 - 更多 T1 检查器（partition/power/stack/sdkconfig）接入 hard gate。
 - esp-rag 增量导出与 CI 知识回归。
 - Codegen P3/P4：CAN/DAC/Touch/深睡/LVGL/摄像头/音频。
+
+### 17.7 执行报告规范
+
+生成代码、编译、烧录/下载、测试完成后，按 `docs/esp32-agent-execution-report-spec.md` 输出：
+
+- 工程/变更、生成结果、静态校验、编译、烧录、测试证据、复现命令、限制/未验证。
+- 编译通过不等于真机验证；未执行项必须明确标注。
+- 报告模板和检查清单见规范文件。
 - Codegen 扩展方案：`esp32-agent-codegen-extension.md`（capability guard、生成器接口、WS2812 等）。
 - 当前代码生成流程：`esp32-agent-codegen-workflow.md`。
 - 能力矩阵（模块/平台/Skill 类型/功能/验证状态）：`esp32-agent-capability-matrix.md`。
@@ -923,6 +934,7 @@ esp32-agent/
 │   ├── esp32-agent-codegen-workflow.md
 │   ├── esp32-agent-knowledge-integration.md
 │   ├── esp32-agent-skills-integration.md
+│   ├── esp32-agent-execution-report-spec.md
 │   └── anlysis_notes.md
 ├── examples/
 │   ├── ssd1306-s3.json
@@ -945,7 +957,7 @@ esp32-agent/
 │   │   ├── kinds.py
 │   │   ├── arduino.py
 │   │   ├── espidf.py
-│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050}.py
+│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050,ble_gatt}.py
 │   ├── knowledge/
 │   │   ├── rag_client.py
 │   │   ├── local.py
@@ -960,7 +972,7 @@ esp32-agent/
 │   │   ├── data/registry.json
 │   │   └── corpus/
 │   └── orchestrator/planner.py
-└── tests/                         # 120 个 pytest 用例
+└── tests/                         # 125 个 pytest 用例
 ```
 
 ## 附录 B：外部依赖

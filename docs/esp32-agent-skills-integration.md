@@ -144,6 +144,6 @@ registry.json  ──┬── checks/       A 类：可执行检查（hard gate
   - `esp32-local-build-environment-readiness`（IDF/PIO/Arduino/target/cache/磁盘/路径预检）。
   - `esp32-serial-port-health-check`（VID/PID、可打开性、probe、boot mode、端口占用）。
 - 配套命令：`device info`、`doctor --serial`、`doctor --build`。
-- 测试：120 个 pytest 用例通过。
+- 测试：125 个 pytest 用例通过。
 
 后续：把更多 T1 检查接入 hard gate，补 MCP 工具与 CI drift。

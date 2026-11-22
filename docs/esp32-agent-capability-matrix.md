@@ -1,7 +1,7 @@
 # ESP32-Agent 能力矩阵
 
 > 版本：v1.0  
-> 最后更新：2026-11-21  
+> 最后更新：2026-11-22  
 > 维护规则：**以后新增模块、平台、功能或验证结果，直接更新本文件的对应表格，并更新“最后更新”日期。**
 >
 > 验证标记：
@@ -41,6 +41,7 @@
 | ST7789 / ILI9341 | `st7789` / `ili9341` | 完整初始化 | 完整初始化 | Arduino Adafruit_ST7789；IDF `esp_lcd_panel_st7789` | **CA + CI** | 未接真实 TFT |
 | BME280 / BMP280 | `bme280` / `bmp280` | 初始化 + 读数 | 初始化 + 读数 | Arduino Adafruit_BME280；IDF `espressif/bme280` + `i2c_bus` | **CA + CI** | 未接真实传感器 |
 | MPU6050 | `mpu6050` | 初始化 + 读数 | 初始化 + 读数 | Arduino Adafruit_MPU6050；IDF 原生 I2C | **CA + CI** | 未接真实 IMU |
+| BLE GATT Server | `ble_gatt` / `ble` / `ble_server` | 完整 | 完整 | Arduino `BLEDevice`；IDF NimBLE（`bt` + `nvs_flash`） | **CA + CI + H + V** | 设备名、16-bit Service/Characteristic 可配；S3 已广播验证 |
 
 ### 1.3 平台与工具链
 
@@ -73,6 +74,18 @@
 | ESP32-C6 | 支持 | 支持 | 支持 | 未逐一验证 | 无 |
 | ESP32-H2 | 支持 | 支持 | 支持 | 未逐一验证 | 无 |
 | ESP32-P4 | 支持 | 支持 | 支持 | 未逐一验证 | 无 |
+
+### 1.5 示例工程
+
+| 示例 | 框架 | 验证 |
+|------|------|------|
+| `examples/idf-meminfo` | ESP-IDF | 编译 + 真机运行 |
+| `examples/ws2812-orange` | ESP-IDF | 编译 + 真机运行 |
+| `examples/arduino_ws2812_orange` | Arduino | 编译 + 真机运行 |
+| `examples/idf-ble-gatt` | ESP-IDF NimBLE | 编译 + 真机广播 |
+| `examples/ble-gatt-s3.json` | Codegen spec | 生成 Arduino/IDF BLE 工程 |
+
+> BLE 已接入 `codegen`（`ble_gatt`）；`examples/idf-ble-gatt` 保留为手写参考示例。
 
 ---
 
@@ -218,9 +231,9 @@
 
 | 功能 | 入口 | 状态 | 验证 |
 |------|------|:----:|:----:|
-| 单元测试 | `pytest` | 120 passed | U |
-| 生成代码编译测试 | Arduino CLI / Docker | 设备模块已覆盖 | CA + CI |
-| 真机运行 | 手动 | WS2812 已验证 | H + V |
+| 单元测试 | `pytest` | 125 passed | U |
+| 生成代码编译测试 | Arduino CLI / Docker | WS2812/显示/传感器/BLE 已覆盖 | CA + CI |
+| 真机运行 | 手动 | WS2812 + BLE 广播已验证 | H + V |
 | HIL 自动化 | 未实现 | 未开始 | - |
 | 真机回归 | 未实现 | 未开始 | - |
 | Evidence Store | 未实现 | 未开始 | - |
@@ -264,3 +277,6 @@
 |------|------|
 | 2026-11-21 | 初版：模块/平台、Skill 类型、功能列表、验证状态 |
 | 2026-11-21 | 知识库整合：17 篇本地知识、local/auto/rag 检索、RAG 导出脚本；测试 102 |
+| 2026-11-22 | 新增 ESP-IDF NimBLE GATT 示例 `examples/idf-ble-gatt`（ESP32-S3-BLE，手机可搜索/连接） |
+| 2026-11-22 | BLE GATT 接入 codegen（Arduino + IDF，`ble_gatt`）；测试 125；S3 真机广播验证 |
+| 2026-11-22 | 新增《执行报告规范》`docs/esp32-agent-execution-report-spec.md` |

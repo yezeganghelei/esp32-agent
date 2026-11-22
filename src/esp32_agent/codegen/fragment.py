@@ -28,6 +28,7 @@ class CodeFragment:
     init_functions: List[str] = field(default_factory=list)
     platformio_libs: List[str] = field(default_factory=list)
     idf_components: List[str] = field(default_factory=list)
+    idf_requires: List[str] = field(default_factory=list)
     sdkconfig: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     references: List[str] = field(default_factory=list)
@@ -44,6 +45,7 @@ class CodeFragment:
             out.init_functions.extend(fragment.init_functions)
             out.platformio_libs.extend(fragment.platformio_libs)
             out.idf_components.extend(fragment.idf_components)
+            out.idf_requires.extend(fragment.idf_requires)
             out.sdkconfig.extend(fragment.sdkconfig)
             out.warnings.extend(fragment.warnings)
             out.references.extend(fragment.references)
@@ -56,6 +58,7 @@ class CodeFragment:
             "init_functions",
             "platformio_libs",
             "idf_components",
+            "idf_requires",
             "sdkconfig",
             "warnings",
             "references",

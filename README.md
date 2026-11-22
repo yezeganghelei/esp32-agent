@@ -157,7 +157,8 @@ python scripts/build_skill_registry.py
 
 - Unified facts: 9 chips (copied from ESP32 Workbench data, with sources).
 - Validator: flash, input-only, strapping, PSRAM, USB/JTAG, UART0, ADC2+WiFi, duplicates, I2C/1-Wire pull-ups, current budget.
-- Codegen: GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire, plus WS2812, SSD1306, ST7789, BME280 and MPU6050 on both Arduino and ESP-IDF. Unknown protocols are rejected by default or scaffolded with `--allow-unsupported`.
+- Codegen: GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire, plus WS2812, SSD1306, ST7789, BME280, MPU6050 and BLE GATT on both Arduino and ESP-IDF. Unknown protocols are rejected by default or scaffolded with `--allow-unsupported`.
+- BLE GATT: device name, 16-bit service/characteristic UUIDs and initial value are configurable.
 - Build: wraps host `pio` / `idf.py`, plus explicit ESP-IDF Docker fallback.
 - Device: serial-port discovery, optional esptool probe, flashing and serial monitor.
 - Flash safety: requires `--yes`, supports `--dry-run`, resolves `--port auto`.
@@ -168,7 +169,8 @@ python scripts/build_skill_registry.py
 
 Full architecture and usage: `docs/esp32-agent-architecture.md` (sections 16-17).  
 Capability matrix (modules / platforms / skills / functions / verification): `docs/esp32-agent-capability-matrix.md`.  
-Knowledge integration (local index, auto fallback, RAG export): `docs/esp32-agent-knowledge-integration.md`.
+Knowledge integration (local index, auto fallback, RAG export): `docs/esp32-agent-knowledge-integration.md`.  
+Execution report spec (required after generate/build/flash/test): `docs/esp32-agent-execution-report-spec.md`.
 
 ## Attribution
 

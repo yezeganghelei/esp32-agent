@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import List, Optional, Set
 
 from .base import DeviceGenerator
+from .ble_gatt import BleGattGenerator
 from .bme280 import Bme280Generator
 from .mpu6050 import Mpu6050Generator
 from .ssd1306 import Ssd1306Generator
@@ -19,6 +20,7 @@ GENERATORS: List[DeviceGenerator] = [
     St7789Generator(),
     Bme280Generator(),
     Mpu6050Generator(),
+    BleGattGenerator(),
 ]
 
 

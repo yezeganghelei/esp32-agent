@@ -1,0 +1,17 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "name": "ble_gatt_demo",
+  "devices": [
+    {
+      "kind": "ble_gatt",
+      "device": "BLE GATT",
+      "params": {
+        "device_name": "ESP32-S3-BLE",
+        "service_uuid16": "0xFFE0",
+        "char_uuid16": "0xFFE1",
+        "initial_value": "Hello from ESP32-S3"
+      }
+    }
+  ]
+}

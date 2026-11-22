@@ -282,11 +282,12 @@ def generate(spec: ProjectSpec, chip: Chip) -> Dict[str, str]:
             "",
         ]
     )
+    requires = list(dict.fromkeys(["driver", "esp_lcd"] + fragment.idf_requires))
     main_cmake = "\n".join(
         [
             'idf_component_register(SRCS "main.c"',
             '                       INCLUDE_DIRS "."',
-            '                       REQUIRES driver esp_lcd)',
+            f'                       REQUIRES {" ".join(requires)})',
             "",
         ]
     )
