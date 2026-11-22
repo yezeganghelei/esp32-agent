@@ -72,6 +72,8 @@ chip facts ── board profile ── validate ── codegen/recipe ── hin
 
 ## 6. 代码生成规则
 
+> 详细规则见 [`esp32-agent-codegen-rules.md`](esp32-agent-codegen-rules.md)。
+
 - ESP-IDF：生成可编译的初始化骨架；复杂驱动用托管组件（`esp32-camera`、`esp_lcd`、`esp_lvgl_port`、`touch_element`）。
 - Arduino：只在该器件路径已验证时支持；未验证的器件明确报错/标注"未验证"，不静默生成坏代码。
 - 生成器必须：
