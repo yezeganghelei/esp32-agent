@@ -5,9 +5,38 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+import time
 from typing import Optional
 
-from .ports import DeviceError, resolve_port
+from .ports import DeviceError, list_ports, resolve_port
+
+
+def _port_vid(device: str) -> Optional[int]:
+    for info in list_ports():
+        if info.device == device:
+            return info.vid
+    return None
+
+
+def _reset_to_run(handle, device: str) -> None:
+    """Pulse EN to boot the app (UART bridges only)."""
+    if _port_vid(device) == 0x303A:
+        print(
+            "NOTE: --reset skipped on native USB-Serial/JTAG (VID 0x303A); "
+            "a DTR/RTS reset would enter download mode. Press RST/EN or use "
+            "the board's UART/COM port.",
+            file=sys.stderr,
+        )
+        return
+    handle.dtr = False  # IO0 high (normal boot)
+    handle.rts = True   # EN low (reset)
+    time.sleep(0.1)
+    handle.rts = False  # EN high -> run
+    time.sleep(0.05)
+    try:
+        handle.reset_input_buffer()
+    except Exception:
+        pass
 
 
 def monitor(
@@ -15,6 +44,7 @@ def monitor(
     baud: int = 115200,
     framework: Optional[str] = None,
     project_path: Optional[str] = None,
+    reset: bool = False,
 ) -> int:
     """Stream serial output until interrupted. Returns an exit code."""
     resolved = resolve_port(port)
@@ -41,6 +71,8 @@ def monitor(
             handle.open()
         except Exception as exc:  # pyserial raises SerialException
             raise DeviceError(f"cannot open {resolved} @ {baud}: {exc}") from exc
+        if reset:
+            _reset_to_run(handle, resolved)
         print(f"Monitoring {resolved} @ {baud} (Ctrl+C to stop)", file=sys.stderr)
         try:
             while True:

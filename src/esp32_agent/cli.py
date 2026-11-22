@@ -393,7 +393,9 @@ def _cmd_flash(args: argparse.Namespace) -> int:
 
 def _cmd_monitor(args: argparse.Namespace) -> int:
     try:
-        return monitor(args.port, args.baud, args.framework, args.path)
+        return monitor(
+            args.port, args.baud, args.framework, args.path, reset=args.reset
+        )
     except DeviceError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         codes = [] if list_ports() else ["FLASH_NO_PRESENT_PORT"]
@@ -665,6 +667,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--baud", type=int, default=115200)
     p.add_argument("--framework", choices=["arduino", "espidf"])
     p.add_argument("--path")
+    p.add_argument(
+        "--reset",
+        action="store_true",
+        help="pulse EN before reading (UART/COM bridges only; skipped on USB-JTAG)",
+    )
     p.set_defaults(handler=_cmd_monitor)
 
     type_choices = ["check", "playbook", "workflow", "advisory", "reference"]
