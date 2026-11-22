@@ -4,8 +4,11 @@
   "target": "esp32s3",
   "module": "ESP32-S3-WROOM-1-N16R8",
   "flash_size_mb": 16,
+  "flash_mode": "dio",
+  "flash_freq": "80m",
   "psram_mb": 8,
   "psram_mode": "oct",
+  "psram_speed": "80m",
   "pin_functions": {
     "0": [
       "Boot"

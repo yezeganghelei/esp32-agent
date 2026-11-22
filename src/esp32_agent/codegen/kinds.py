@@ -13,6 +13,7 @@ DEVICE_KINDS = {
     "bmp280",
     "mpu6050",
     "ble_gatt",
+    "camera",
 }
 
 ALIASES = {
@@ -22,6 +23,9 @@ ALIASES = {
     "bmp280": "bme280",
     "ble": "ble_gatt",
     "ble_server": "ble_gatt",
+    "cam": "camera",
+    "dvp": "camera",
+    "camera_dvp": "camera",
 }
 
 

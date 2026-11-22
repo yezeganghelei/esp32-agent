@@ -109,6 +109,159 @@ class _Collector:
         self._add(self.warnings, Issue(gpio, code, message, WARNING))
 
 
+def _camera_kinds() -> tuple:
+    return ("camera", "cam", "dvp")
+
+
+def _validate_camera_devices(
+    spec: ProjectSpec,
+    chip: Chip,
+    board: Optional[Dict],
+    out: _Collector,
+    seen: Dict[int, PinAssignment],
+) -> None:
+    devices = [
+        device
+        for device in spec.devices
+        if (device.kind or "").strip().lower() in _camera_kinds()
+    ]
+    if not devices:
+        return
+
+    camera_board = ((board or {}).get("onboard") or {}).get("camera") if board else None
+    flash = set(chip.flash_spi)
+    strapping = chip.strapping_set
+    valid = chip.gpio_set
+
+    for device in devices:
+        provided = {
+            str(key).lower(): int(value) for key, value in (device.pins or {}).items()
+        }
+
+        def take(name: str, keys: List[str]) -> Optional[int]:
+            if name in provided:
+                return provided[name]
+            if camera_board:
+                for key in keys:
+                    if camera_board.get(key) is not None:
+                        return int(camera_board[key])
+            return None
+
+        resolved: Dict[str, Optional[int]] = {}
+        for name, keys in (
+            ("xclk", ["xclk"]),
+            ("siod", ["siod", "sda"]),
+            ("sioc", ["sioc", "scl"]),
+            ("vsync", ["vsync"]),
+            ("href", ["href"]),
+            ("pclk", ["pclk"]),
+        ):
+            resolved[name] = take(name, keys)
+        for index in range(8):
+            resolved[f"d{index}"] = take(f"d{index}", [f"y{index + 2}", f"d{index}"])
+        resolved["pwdn"] = provided.get("pwdn", -1)
+        resolved["reset"] = provided.get("reset", -1)
+
+        missing = [name for name, gpio in resolved.items() if gpio is None]
+        if missing:
+            out.error(
+                -1,
+                "CAMERA_PINS_MISSING",
+                "camera pins missing: "
+                + ", ".join(missing)
+                + "; set device.pins or board onboard.camera.",
+            )
+            continue
+
+        if camera_board and provided:
+            mismatches: List[str] = []
+            for name in ("xclk", "siod", "sioc", "vsync", "href", "pclk"):
+                if name in provided and camera_board.get(name) is not None:
+                    if int(camera_board[name]) != provided[name]:
+                        mismatches.append(name)
+            for index in range(8):
+                key = f"y{index + 2}"
+                if f"d{index}" in provided and camera_board.get(key) is not None:
+                    if int(camera_board[key]) != provided[f"d{index}"]:
+                        mismatches.append(f"d{index}")
+            if mismatches:
+                out.warn(
+                    -1,
+                    "CAMERA_BOARD_MISMATCH",
+                    "camera pins differ from the board profile: "
+                    + ", ".join(mismatches)
+                    + ". Verify the schematic or update board.json.",
+                )
+
+        camera_gpios = set()
+        assigned: Dict[int, str] = {}
+        for name, gpio in resolved.items():
+            if gpio is None or gpio < 0:
+                continue
+            label = "camera " + name.upper()
+            if gpio not in valid:
+                out.error(
+                    gpio,
+                    "INVALID_GPIO",
+                    f"{label} uses GPIO{gpio}, not available on {chip.name}.",
+                )
+                continue
+            camera_gpios.add(gpio)
+            if gpio in flash:
+                out.error(gpio, "FLASH_PIN", f"{label} uses flash pin GPIO{gpio}.")
+            if gpio in strapping:
+                out.warn(gpio, "STRAPPING_PIN", f"{label} uses strapping pin GPIO{gpio}.")
+            if gpio in assigned:
+                out.error(
+                    gpio,
+                    "DIRECT_CONFLICT",
+                    f"camera signals {assigned[gpio]} and {name.upper()} share GPIO{gpio}.",
+                )
+            else:
+                assigned[gpio] = name.upper()
+            if name in ("xclk", "siod", "sioc") and gpio in chip.input_only:
+                out.error(
+                    gpio,
+                    "INPUT_ONLY",
+                    f"{label} must be an output; GPIO{gpio} is input-only.",
+                )
+            if name in ("xclk", "siod", "sioc") and gpio in chip.psram_pins:
+                out.warn(gpio, "PSRAM_PIN", f"{label} shares a PSRAM pin GPIO{gpio}.")
+
+        overlap_declared = camera_gpios & set(seen)
+        if overlap_declared:
+            out.error(
+                min(overlap_declared),
+                "DIRECT_CONFLICT",
+                f"camera pins also assigned in spec.pins: {sorted(overlap_declared)}.",
+            )
+
+        sdcard = ((board or {}).get("onboard") or {}).get("sdcard") if board else None
+        if sdcard and sdcard.get("pins"):
+            sd_pins = {int(value) for value in sdcard["pins"].values()}
+            overlap = sorted(camera_gpios & sd_pins)
+            if overlap:
+                out.error(
+                    overlap[0],
+                    "CAMERA_SD_CONFLICT",
+                    "camera pins overlap the SD card pins: "
+                    + ", ".join(str(gpio) for gpio in overlap)
+                    + ". Check the board wiring.",
+                )
+
+        frame = str((device.params or {}).get("frame_size", "QVGA")).upper()
+        psram_available = bool(
+            spec.psram or (board and (board.get("psram_mb") or 0) > 0)
+        )
+        if frame not in ("QQVGA", "QVGA") and not psram_available:
+            out.warn(
+                -1,
+                "CAMERA_NEEDS_PSRAM",
+                f"camera frame size {frame} usually needs PSRAM; "
+                "enable PSRAM or use QQVGA/QVGA.",
+            )
+
+
 def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
     """Validate every pin in ``spec`` against ``chip`` facts."""
     out = _Collector()
@@ -229,6 +382,8 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
                         f"{board_name}; GPIO{pin.gpio} will only drive an "
                         "external strip.",
                     )
+
+    _validate_camera_devices(spec, chip, board, out, seen)
 
     if current_ma > _MAX_CURRENT_MA:
         out.warn(
