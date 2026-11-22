@@ -26,7 +26,19 @@ def monitor(
 
     if serial is not None:
         try:
-            handle = serial.Serial(resolved, baud, timeout=1)
+            handle = serial.Serial()
+            handle.port = resolved
+            handle.baudrate = baud
+            handle.timeout = 1
+            # ESP32-S3/C3/C6/P4 talk over the internal USB-Serial/JTAG
+            # peripheral (Espressif VID 0x303A). pyserial asserts DTR/RTS on
+            # open by default, which the USB-JTAG interprets as a bootloader
+            # reset and can leave the chip stuck in download mode (App killed,
+            # SoftAP stops). Deassert both before opening so monitoring never
+            # resets the target. Safe for UART-bridge boards too.
+            handle.dtr = False
+            handle.rts = False
+            handle.open()
         except Exception as exc:  # pyserial raises SerialException
             raise DeviceError(f"cannot open {resolved} @ {baud}: {exc}") from exc
         print(f"Monitoring {resolved} @ {baud} (Ctrl+C to stop)", file=sys.stderr)

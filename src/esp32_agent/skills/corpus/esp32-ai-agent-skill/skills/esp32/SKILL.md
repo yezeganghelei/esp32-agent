@@ -67,6 +67,13 @@ Actively protect hardware from destructive configurations:
 * Manage `platformio.ini` for multi-environment builds.
 * Switch between `espidf` and `arduino` frameworks as requested.
 
+### Serial Port Selection (ESP32-S3 / dual-USB boards)
+Many ESP32-S3 dev boards expose **two USB-C ports** with different silkscreen labels:
+* **`COM` (or `UART`) port** — onboard USB-UART bridge (CH343/CP210x) wired to UART0. **Recommended for flashing/download and serial-monitor logs**; auto-reset is reliable.
+* **`USB` port** — native USB-Serial/JTAG (Espressif VID `0x303A`). Flashing still works, but on Windows it is DTR/RTS-sensitive: merely opening the port can reset the chip into download mode, killing the running app (e.g. a SoftAP stops broadcasting).
+
+**Rule:** prefer the port labeled **`COM`/`UART`** for `flash` and `monitor`; use the `USB` port only when you need JTAG/USB-CDC. If the chip is stuck in download mode (`boot:0x20 (DOWNLOAD)`, `waiting for download`), power-cycle the board (unplug/replug) or use BOOT+RST. Serial tools on the `USB` port must not assert DTR/RTS (open with `dtr=False, rts=False`).
+
 ## 6. Core Workflow
 
 1. **Parse:** Extract MCU variant, module (WROOM/WROVER), protocols, and framework.
