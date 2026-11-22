@@ -24,6 +24,8 @@ where = ["src"]
 esp32_agent = [
     "facts/chips/*.json",
     "facts/boards/*.json",
+    "facts/boards/*/*.json",
+    "facts/boards/*/*.md",
     "hints/data/*.json",
     "knowledge/data/*.json",
     "knowledge/corpus/**/*",

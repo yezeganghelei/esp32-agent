@@ -1,0 +1,106 @@
+{
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "name": "YD-ESP32-S3-COREBOARD V1.4",
+  "target": "esp32s3",
+  "module": "ESP32-S3-WROOM-1",
+  "reserved": {
+    "48": {
+      "reason": "the on-board WS2812 RGB LED data line (U1 XL-5050RGBC-WS2812B)",
+      "match_bus": ["ws2812", "neopixel"],
+      "match_device": ["WS2812", "NEOPIXEL", "RGB", "LED"],
+      "match_function": ["WS2812", "NEOPIXEL", "RGB", "LED"]
+    },
+    "0": {
+      "reason": "the BOOT/download button and GPIO0 boot strapping",
+      "match_function": ["BOOT", "BUTTON", "KEY"]
+    },
+    "19": {
+      "reason": "the native USB-C (USB Serial/JTAG / OTG) D- line",
+      "match_function": ["USB"]
+    },
+    "20": {
+      "reason": "the native USB-C (USB Serial/JTAG / OTG) D+ line",
+      "match_function": ["USB"]
+    },
+    "43": {
+      "reason": "UART0 TX to the CH343 'COM' USB bridge (TX LED)",
+      "match_function": ["TX", "TXD", "UART_TX"]
+    },
+    "44": {
+      "reason": "UART0 RX from the CH343 'COM' USB bridge (RX LED)",
+      "match_function": ["RX", "RXD", "UART_RX"]
+    }
+  },
+  "onboard": {
+    "rgb_led": { "part": "XL-5050RGBC-WS2812B", "type": "ws2812", "gpio": 48 },
+    "boot_button": { "gpio": 0, "note": "download/boot button" },
+    "reset": { "signal": "EN", "note": "RST button with 10k pull-up (R8)" },
+    "uart_bridge": {
+      "part": "CH343P",
+      "uart": 0,
+      "tx": 43,
+      "rx": 44,
+      "port_label": "COM"
+    },
+    "usb_native": {
+      "controller": "USB Serial/JTAG + USB OTG",
+      "dp": 20,
+      "dm": 19,
+      "port_label": "USB"
+    },
+    "tx_led": { "gpio": 43 },
+    "rx_led": { "gpio": 44 }
+  },
+  "headers": {
+    "J1": {
+      "1": "VDD33",
+      "2": "GND",
+      "3": "EN",
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 15,
+      "9": 16,
+      "10": 17,
+      "11": 18,
+      "12": 8,
+      "13": 3,
+      "14": 46,
+      "15": 9,
+      "16": 10,
+      "17": 11,
+      "18": 12,
+      "19": 13,
+      "20": 14
+    },
+    "J2": {
+      "2": "U0TXD",
+      "3": "U0RXD",
+      "4": 1,
+      "5": 2,
+      "6": 42,
+      "7": 41,
+      "8": 40,
+      "9": 39,
+      "10": 38,
+      "11": 37,
+      "12": 36,
+      "13": 35,
+      "14": 0,
+      "15": 45,
+      "16": 48,
+      "17": 47,
+      "18": 21,
+      "19": 20,
+      "20": 19
+    }
+  },
+  "notes": [
+    "Extracted from ESP32-S3-SCH-V1.4.pdf (YD-ESP32-S3-COREBOARD V1.4, single sheet).",
+    "Header pins not listed (for example J2.1 and J1/J2.21-22) are power/GND or unverified; confirm visually.",
+    "GPIO48 drives the on-board WS2812; GPIO0 is the BOOT button; GPIO19/20 are native USB; GPIO43/44 are UART0 to the CH343 'COM' port.",
+    "Flash/monitor over the USB-C port silkscreened 'COM'; 'USB' is the native USB-JTAG/OTG port."
+  ],
+  "sources": ["ESP32-S3-SCH-V1.4.pdf"]
+}

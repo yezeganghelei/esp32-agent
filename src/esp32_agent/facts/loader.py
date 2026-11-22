@@ -72,12 +72,27 @@ def load_chip(target: str) -> Chip:
 
 
 def load_board(name: str) -> Optional[Dict[str, Any]]:
-    """Load an optional board profile. Returns ``None`` if unknown."""
+    """Load an optional board profile. Returns ``None`` if unknown.
+
+    A board profile is either a flat ``<id>.json`` file or, preferably, a
+    ``<id>/board.json`` inside a per-board folder that also holds its README and
+    schematic PDFs.
+    """
     if not name:
         return None
     key = str(name).strip().lower().replace("_", "-").replace(" ", "-")
-    for path in _BOARDS_DIR.glob("*.json"):
+    candidates = list(_BOARDS_DIR.glob("*.json")) + list(
+        _BOARDS_DIR.glob("*/board.json")
+    )
+    for path in candidates:
         data = _read_json(path)
-        if str(data.get("board", "")).strip().lower() == key:
+        field = (
+            str(data.get("board", ""))
+            .strip()
+            .lower()
+            .replace("_", "-")
+            .replace(" ", "-")
+        )
+        if field == key or field.replace("-", "") == key.replace("-", ""):
             return data
     return None
