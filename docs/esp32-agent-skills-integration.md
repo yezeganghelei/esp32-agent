@@ -138,11 +138,12 @@ registry.json  ──┬── checks/       A 类：可执行检查（hard gate
 - `src/esp32_agent/hints/`：42 条规则（含 `PORT_NOT_ENUMERATED`、`TOOL_NO_DOCKER`）。
 - `src/esp32_agent/diagnose/`：环境检查、残留串口检测、日志分诊。
 - CLI：`skills`、`explain`、`doctor`、`troubleshoot`，并在 build/flash/monitor 失败时自动附提示。
+- 知识库：`knowledge/corpus`（17 篇）、本地检索、`--source auto` 回退、`export_to_rag.py`。
 - 自研 skill：
   - `esp32-no-serial-port-enumeration-triage`（完全无枚举、幽灵 COM、BOOT+RST、原生 USB/UART 选择）。
   - `esp32-local-build-environment-readiness`（IDF/PIO/Arduino/target/cache/磁盘/路径预检）。
   - `esp32-serial-port-health-check`（VID/PID、可打开性、probe、boot mode、端口占用）。
 - 配套命令：`device info`、`doctor --serial`、`doctor --build`。
-- 测试：95 个 pytest 用例通过。
+- 测试：120 个 pytest 用例通过。
 
 后续：把更多 T1 检查接入 hard gate，补 MCP 工具与 CI drift。

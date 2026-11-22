@@ -20,7 +20,16 @@ from .device import DeviceError, flash as flash_device, list_ports, monitor, pro
 from .diagnose import classify_log, ghost_ports, run_doctor
 from .facts import list_targets, load_chip
 from .hints import get_hint, match_codes, render_hints
-from .knowledge import RagUnavailable, search
+from .knowledge import (
+    RagUnavailable,
+    doc_path,
+    get_doc,
+    normalize_rag_results,
+    read_doc,
+    search,
+    search_auto,
+    search_local,
+)
 from .models import Chip, ProjectSpec
 from .orchestrator import plan_from_text
 from .skills import get_skill, list_skills, read_skill, search_skills, skill_path
@@ -212,11 +221,22 @@ def _cmd_build(args: argparse.Namespace) -> int:
 
 
 def _cmd_knowledge(args: argparse.Namespace) -> int:
+    source = getattr(args, "source", "auto")
     try:
-        results = search(args.query, kind=args.kind, top_n=args.top)
+        if source == "rag":
+            results = normalize_rag_results(search(args.query, kind=args.kind, top_n=args.top))
+        elif source == "local":
+            results = search_local(args.query, limit=args.top)
+        else:
+            results, used = search_auto(
+                args.query, top_n=args.top, kind=args.kind, local_limit=args.top
+            )
+            if not args.json:
+                print(f"(source: {used})")
     except RagUnavailable as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
         return 0
@@ -224,13 +244,14 @@ def _cmd_knowledge(args: argparse.Namespace) -> int:
         print("No results.")
         return 0
     for index, item in enumerate(results, 1):
-        title = item.get("doc_title") or item.get("source") or "(unknown)"
+        title = item.get("title") or item.get("id") or "(unknown)"
         score = item.get("score", 0)
-        print(f"{index}. [{score}] {title}")
-        source = item.get("source")
-        if source:
-            print(f"   source: {source}")
-        text = (item.get("text") or "").strip().replace("\n", " ")
+        kind = item.get("kind", "?")
+        print(f"{index}. [{score}] {title} ({kind})")
+        path = item.get("path")
+        if path:
+            print(f"   path: {path}")
+        text = (item.get("snippet") or "").strip().replace("\n", " ")
         if text:
             print(f"   {text[:220]}")
     return 0
@@ -434,6 +455,21 @@ def _cmd_explain(args: argparse.Namespace) -> int:
             print(render_hints([hint]))
             if entry:
                 print(f"skill: {entry['id']} ({entry['source']}) -> {skill_path(entry)}")
+        return 0
+
+    doc = get_doc(args.target)
+    if doc:
+        if args.json:
+            payload = dict(doc)
+            payload["absolute_path"] = str(doc_path(doc))
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print(f"{doc['id']} [{doc['type']}] ({doc['source']})")
+            print(doc.get("description", ""))
+            print(f"path: {doc_path(doc)}")
+            if args.full:
+                print("")
+                print(read_doc(doc))
         return 0
 
     entry = get_skill(args.target)
@@ -660,6 +696,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = ksub.add_parser("search", help="Search esp-rag")
     s.add_argument("query")
     s.add_argument("--kind", choices=["auto", "docs", "code"], default="auto")
+    s.add_argument("--source", choices=["auto", "rag", "local"], default="auto")
     s.add_argument("--top", type=int, default=10)
     s.add_argument("--json", action="store_true")
     s.set_defaults(handler=_cmd_knowledge)

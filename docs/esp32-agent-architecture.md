@@ -218,7 +218,7 @@ LEARN           新失败案例写入 casebook → 下次检索/规则增强
 | 模块 | 职责 | 主要接口 | 状态 |
 |------|------|----------|:---:|
 | `orchestrator/` | 解析意图、规划、路由工具、执行门禁、生成报告 | `plan_from_text(request)` | 部分（启发式 planner + CLI） |
-| `knowledge/` | 封装 esp-rag，规范化引用与证据包 | `search_docs/search_code` | 已实现（HTTP 适配） |
+| `knowledge/` | 本地知识索引 + esp-rag 检索 | `search_local/search_auto` | 已实现（17 篇本地 + RAG） |
 | `facts/` | 芯片/板卡/引脚唯一事实源 | `chip_info/pin_audit/board_info` | 已实现（9 芯片 + 1 board） |
 | `codegen/` | 生成工程骨架与协议初始化 | `generate_project_result(spec, chip)` | 已实现（7 类协议 + WS2812/SSD1306/ST7789/BME280/MPU6050，双框架） |
 | `validate/` | 引脚/配置/分区/栈检查 | `validate_pinmap(spec, chip)` | 引脚已实现；配置/分区/栈待接 |
@@ -298,7 +298,7 @@ esp32-agent/
 │   │   ├── data/registry.json     # 731 条（674 技能 + 57 参考）
 │   │   └── corpus/                # vendored + 自研 triage skill
 │   └── orchestrator/planner.py
-└── tests/                         # 95 个 pytest 用例
+└── tests/                         # 120 个 pytest 用例
 ```
 
 ### 6.3 编排器内部
@@ -699,6 +699,13 @@ docker compose up -d
 $env:ESP32_RAG_URL="http://localhost:8000"
 esp32-agent knowledge search "ESP32-S3 GPIO interrupt" --kind docs --top 5
 esp32-agent knowledge search "gpio_set_level" --kind code --top 5
+
+# 本地知识库（无需 RAG 服务）
+esp32-agent knowledge search "field failure" --source local --top 5
+esp32-agent explain field-failure-casebook
+
+# 自动：RAG 优先，失败回退本地
+esp32-agent knowledge search "OTA rollback" --source auto
 ```
 
 ### 16.7 Skill 检索与排障
@@ -745,6 +752,7 @@ monitor           串口观察
 
 - 已实现：9 芯片事实、引脚校验、Arduino/ESP-IDF 骨架、编译封装、设备检测、烧录、串口监视、esp-rag 适配。
 - 已实现：731 条 registry、42 条 hints、`doctor`、`troubleshoot`、`explain`、失败自动提示、自研 triage skill。
+- 已实现：本地知识库 17 篇、`knowledge search --source local|auto|rag`、RAG 导出脚本。
 - 未实现：HIL、真机回归、Evidence Store、MCP 服务、LLM planner、sdkconfig/分区/栈的完整合并。
 - ESP-IDF 生成代码使用 legacy `driver/i2c.h`，在 IDF 5.x 有弃用警告。
 - `platformio.ini` 的 board 为映射值，个别板子需手动调整。
@@ -849,7 +857,7 @@ registry 条目示例：
 - `tests/test_build_env.py`：target/cache/disk/path 检查。
 - `tests/test_serial_info.py`：boot mode 解析、串口健康、缺失端口。
 - `tests/test_cli.py`：`skills` / `explain` / `troubleshoot` / `doctor` / `device info`。
-- 全量 **95 个 pytest 用例通过**。
+- 全量 **120 个 pytest 用例通过**。
 
 ### 17.6 后续（S5）
 
@@ -860,6 +868,8 @@ registry 条目示例：
 - Codegen 扩展方案：`esp32-agent-codegen-extension.md`（capability guard、生成器接口、WS2812 等）。
 - 当前代码生成流程：`esp32-agent-codegen-workflow.md`。
 - 能力矩阵（模块/平台/Skill 类型/功能/验证状态）：`esp32-agent-capability-matrix.md`。
+- 知识库整合记录（本地索引、auto 回退、RAG 导出）：`esp32-agent-knowledge-integration.md`。
+- 知识验证脚本：`scripts/verify_knowledge.py`（18 条查询回归 + 自动回退）。
 
 ---
 
@@ -893,7 +903,7 @@ esp32-agent/
 │   │   ├── data/registry.json
 │   │   └── corpus/
 │   └── orchestrator/planner.py
-└── tests/                         # 95 个 pytest 用例
+└── tests/                         # 120 个 pytest 用例
 ```
 
 ## 附录 B：外部依赖

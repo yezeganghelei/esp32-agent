@@ -1,0 +1,23 @@
+{
+  "top_k": 3,
+  "questions": [
+    {"query": "field failure", "expected": "doc:esp32-agent-skills/knowledge-base/field-failure-casebook"},
+    {"query": "evidence policy", "expected": "doc:esp32-agent-skills/knowledge-base/evidence-policy"},
+    {"query": "RS-485 physical layer", "expected": "doc:esp32-agent-skills/knowledge-base/protocols/rs485-physical-layer"},
+    {"query": "modbus tcp", "expected": "doc:esp32-agent-skills/knowledge-base/protocols/modbus-tcp"},
+    {"query": "4-20ma", "expected": "doc:esp32-agent-skills/knowledge-base/protocols/industrial-4-20ma"},
+    {"query": "lora radio planning", "expected": "doc:esp32-agent-skills/knowledge-base/protocols/lora-radio-planning"},
+    {"query": "w5500", "expected": "doc:esp32-agent-skills/knowledge-base/components/w5500"},
+    {"query": "hx711 load cell", "expected": "doc:esp32-agent-skills/knowledge-base/components/hx711-load-cell"},
+    {"query": "max31865", "expected": "doc:esp32-agent-skills/knowledge-base/components/max31865-rtd"},
+    {"query": "cc1101", "expected": "doc:esp32-agent-skills/knowledge-base/components/cc1101"},
+    {"query": "field issue patterns", "expected": "doc:esp32-agent-skills/research/field-issue-patterns"},
+    {"query": "verified on hardware", "expected": "doc:esp32-agent-skills/hardware"},
+    {"query": "FF-XXXX symptom", "expected": "doc:esp32-agent-skills/knowledge-base/templates/field-failure"},
+    {"query": "protocol dossier template", "expected": "doc:esp32-agent-skills/knowledge-base/templates/protocol-dossier"},
+    {"query": "research execution matrix", "expected": "doc:esp32-agent-skills/knowledge-base/research-execution-matrix"},
+    {"query": "expansion roadmap", "expected": "doc:esp32-agent-skills/knowledge-base/expansion-roadmap"},
+    {"query": "knowledge base README", "expected": "doc:esp32-agent-skills/knowledge-base/README"},
+    {"query": "industrial analog input", "expected": "doc:esp32-agent-skills/knowledge-base/protocols/industrial-4-20ma"}
+  ]
+}

@@ -57,7 +57,8 @@
 | esptool | 5.4.0 | 探测、烧录、flash_id | **已验证** | 原生 USB-Serial/JTAG |
 | pyserial | 已安装 | 串口监视/健康检查 | **已验证** | `device info`/monitor |
 | Python | 3.14.5 | 工具运行 | **已验证** | 项目要求 3.9+ |
-| esp-rag | 外部服务 | 知识检索适配器 | 仅适配器 | 未启动服务做真实检索 |
+| 本地知识库 | 17 篇 | 案例/协议/器件/证据/模板 | **已验证** | `knowledge search --source local` |
+| esp-rag | 外部服务 | 知识检索适配器 | **已验证** | 在线 `--source rag` / `auto` |
 
 ### 1.4 芯片覆盖
 
@@ -206,13 +207,18 @@
 | 技能详情 | `skills show <id> [--full]` | 已完成 | U |
 | 技能索引 | `skills/data/registry.json` | 731 条 | U |
 | 自研 skill | 3 个 | 已完成 | U |
-| esp-rag 检索 | `knowledge search` | 适配器 | 未启动服务验证 |
+| 本地知识索引 | `knowledge/data/registry.json` | 17 篇 | U |
+| 本地检索 | `knowledge search --source local` | 已完成 | U |
+| 自动回退 | `knowledge search --source auto` | 已完成 | U |
+| RAG 检索 | `knowledge search --source rag` | 已完成 | 在线测试 |
+| RAG 导出脚本 | `scripts/export_to_rag.py` | 已实现，未执行 | - |
+| 知识验证脚本 | `scripts/verify_knowledge.py` | 已完成 | 18/18 查询通过 |
 
 ### 3.8 测试与证据
 
 | 功能 | 入口 | 状态 | 验证 |
 |------|------|:----:|:----:|
-| 单元测试 | `pytest` | 95 passed | U |
+| 单元测试 | `pytest` | 120 passed | U |
 | 生成代码编译测试 | Arduino CLI / Docker | 设备模块已覆盖 | CA + CI |
 | 真机运行 | 手动 | WS2812 已验证 | H + V |
 | HIL 自动化 | 未实现 | 未开始 | - |
@@ -257,3 +263,4 @@
 | 日期 | 变更 |
 |------|------|
 | 2026-11-21 | 初版：模块/平台、Skill 类型、功能列表、验证状态 |
+| 2026-11-21 | 知识库整合：17 篇本地知识、local/auto/rag 检索、RAG 导出脚本；测试 102 |

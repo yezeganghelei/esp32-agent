@@ -100,6 +100,19 @@ def test_generate_espidf_override(tmp_path):
     assert (out / "CMakeLists.txt").exists()
 
 
+def test_knowledge_local_search(capsys):
+    assert main(["knowledge", "search", "field failure", "--source", "local", "--top", "3", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert isinstance(data, list)
+    assert data
+
+
+def test_explain_knowledge_doc(capsys):
+    assert main(["explain", "field-failure-casebook", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["type"] == "casebook"
+
+
 def test_device_info_missing_port(capsys):
     assert main(["device", "info", "--port", "COM_NOPE", "--json"]) == 1
     data = json.loads(capsys.readouterr().out)

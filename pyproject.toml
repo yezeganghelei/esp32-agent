@@ -25,6 +25,8 @@ esp32_agent = [
     "facts/chips/*.json",
     "facts/boards/*.json",
     "hints/data/*.json",
+    "knowledge/data/*.json",
+    "knowledge/corpus/**/*",
     "skills/data/*.json",
     "skills/corpus/**/*",
 ]

@@ -36,6 +36,11 @@ esp32-agent flash out --port COM4 --dry-run
 esp32-agent flash out --port COM4 --yes
 esp32-agent monitor --port COM4 --baud 115200
 esp32-agent knowledge search "GPIO interrupt" --kind docs --top 5
+esp32-agent knowledge search "field failure" --source local --top 5
+esp32-agent knowledge search "brownout" --source auto --top 5
+esp32-agent explain field-failure-casebook
+python scripts/verify_knowledge.py
+python scripts/verify_knowledge.py --rag
 
 # Diagnostics and skills
 esp32-agent doctor
@@ -156,13 +161,14 @@ python scripts/build_skill_registry.py
 - Build: wraps host `pio` / `idf.py`, plus explicit ESP-IDF Docker fallback.
 - Device: serial-port discovery, optional esptool probe, flashing and serial monitor.
 - Flash safety: requires `--yes`, supports `--dry-run`, resolves `--port auto`.
-- Knowledge: talks to esp-rag HTTP `/api/search` (set `ESP32_RAG_URL`, default `http://localhost:8000`).
+- Knowledge: local index (17 docs) + esp-rag HTTP `/api/search`; `--source local|auto|rag` (`auto` falls back to local).
 - Skills: 674 skill files + 57 reference docs vendored, 731 registry entries, 42 curated hints.
 - Diagnostics: `doctor` / `doctor --build`, `troubleshoot`, `explain`, automatic hints on failures.
 - HIL / regression / evidence store: not implemented yet.
 
 Full architecture and usage: `docs/esp32-agent-architecture.md` (sections 16-17).  
-Capability matrix (modules / platforms / skills / functions / verification): `docs/esp32-agent-capability-matrix.md`.
+Capability matrix (modules / platforms / skills / functions / verification): `docs/esp32-agent-capability-matrix.md`.  
+Knowledge integration (local index, auto fallback, RAG export): `docs/esp32-agent-knowledge-integration.md`.
 
 ## Attribution
 
