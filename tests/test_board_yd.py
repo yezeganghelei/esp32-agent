@@ -76,3 +76,13 @@ def test_generate_reports_board_conflict(tmp_path, capsys):
 
     assert main(["generate", str(path), "-o", str(tmp_path / "out"), "--force"]) == 0
     assert "BOARD_RESERVED" in capsys.readouterr().err
+
+
+def test_ws2812_on_onboard_pin_has_no_rgb_pin_warning():
+    codes = _codes([PinAssignment(48, "WS2812_DATA", "ws2812", "WS2812", "output")])
+    assert "BOARD_RGB_PIN" not in codes
+
+
+def test_ws2812_on_wrong_pin_warns_rgb_pin():
+    codes = _codes([PinAssignment(45, "WS2812_DATA", "ws2812", "WS2812", "output")])
+    assert "BOARD_RGB_PIN" in codes

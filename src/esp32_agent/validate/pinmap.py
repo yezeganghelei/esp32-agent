@@ -208,6 +208,28 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
                 f"using it as {_describe_pin(pin)} may conflict.",
             )
 
+        rgb_gpio = ((board.get("onboard") or {}).get("rgb_led") or {}).get("gpio")
+        if rgb_gpio is not None:
+            for pin in spec.pins:
+                bus = (pin.protocol_bus or "").strip().lower()
+                device = (pin.device or "").strip().upper()
+                function = (pin.function or "").strip().upper()
+                wants_rgb = (
+                    bus in ("ws2812", "neopixel")
+                    or "WS2812" in device
+                    or "NEOPIXEL" in device
+                    or "WS2812" in function
+                    or "NEOPIXEL" in function
+                )
+                if wants_rgb and pin.gpio != int(rgb_gpio):
+                    out.warn(
+                        pin.gpio,
+                        "BOARD_RGB_PIN",
+                        f"On-board WS2812 is wired to GPIO{rgb_gpio} on "
+                        f"{board_name}; GPIO{pin.gpio} will only drive an "
+                        "external strip.",
+                    )
+
     if current_ma > _MAX_CURRENT_MA:
         out.warn(
             -1,
