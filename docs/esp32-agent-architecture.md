@@ -1,8 +1,8 @@
 ﻿# ESP32-Agent 统一智能体架构方案
 
-> 版本：v0.3（方案 + P0/P1/P2-烧录 + Skill 整合）  
+> 版本：v0.4（方案 + P0/P1/P2-烧录 + Skill 整合 + Codegen P0–P2 + 知识库整合）  
 > 日期：2026-11-21  
-> 实现状态：P0 统一底座、P1 生成/校验/编译、P2 烧录、S1–S4 Skill 整合已完成；HIL 与真机回归待做。  
+> 实现状态：P0 统一底座、P1 生成/校验/编译、P2 烧录、S1–S4 Skill 整合、Codegen P0–P2、知识库本地索引/auto 回退已完成；HIL 与真机回归待做。  
 > 范围：把 `esp-rag` 知识库与三个 ESP32 技能工程结合，构建"自然语言 → 代码生成 → 引脚校验 → 编译验证 → 烧录 → HIL → 真机回归"的闭环智能体。  
 > 说明：用户所述的 `../esp32-rag` 实际目录为 `D:\09.WorkSpace\esp-rag`，本文简称 `esp-rag`。
 
@@ -273,10 +273,24 @@ esp32-agent/
 ├── pyproject.toml
 ├── README.md
 ├── UPSTREAM.md
-├── scripts/build_skill_registry.py
+├── scripts/
+│   ├── build_skill_registry.py
+│   ├── build_knowledge_registry.py
+│   ├── export_to_rag.py
+│   └── verify_knowledge.py
+├── docs/
+│   ├── esp32-agent-architecture.md
+│   ├── esp32-agent-capability-matrix.md
+│   ├── esp32-agent-codegen-extension.md
+│   ├── esp32-agent-codegen-workflow.md
+│   ├── esp32-agent-knowledge-integration.md
+│   ├── esp32-agent-skills-integration.md
+│   └── anlysis_notes.md
 ├── examples/
 │   ├── ssd1306-s3.json
-│   └── idf-meminfo/               # ESP-IDF 内存/Flash 自检工程
+│   ├── idf-meminfo/               # ESP-IDF 内存/Flash 自检
+│   ├── ws2812-orange/             # ESP-IDF WS2812
+│   └── arduino_ws2812_orange/     # Arduino WS2812
 ├── src/esp32_agent/
 │   ├── cli.py
 │   ├── models.py
@@ -285,18 +299,28 @@ esp32-agent/
 │   │   ├── chips/*.json
 │   │   └── boards/esp32s3-devkitc-1.json
 │   ├── validate/pinmap.py
-│   ├── codegen/{common,arduino,espidf}.py
-│   ├── knowledge/rag_client.py
+│   ├── codegen/
+│   │   ├── __init__.py
+│   │   ├── capabilities.py
+│   │   ├── common.py
+│   │   ├── fragment.py
+│   │   ├── kinds.py
+│   │   ├── arduino.py
+│   │   ├── espidf.py
+│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050}.py
+│   ├── knowledge/
+│   │   ├── rag_client.py
+│   │   ├── local.py
+│   │   ├── data/registry.json     # 17 篇
+│   │   └── corpus/esp32-agent-skills/
 │   ├── build/runner.py
-│   ├── device/{ports,flash,monitor}.py
+│   ├── device/{ports,flash,info,monitor}.py
 │   ├── diagnose/{environment,logs}.py
-│   ├── hints/
-│   │   ├── {catalog,engine,model}.py
-│   │   └── data/hints.json
+│   ├── hints/{catalog,engine,model}.py + data/hints.json
 │   ├── skills/
 │   │   ├── registry.py
 │   │   ├── data/registry.json     # 731 条（674 技能 + 57 参考）
-│   │   └── corpus/                # vendored + 自研 triage skill
+│   │   └── corpus/                # vendored + 自研 skill
 │   └── orchestrator/planner.py
 └── tests/                         # 120 个 pytest 用例
 ```
@@ -386,6 +410,7 @@ esp32-agent chip esp32s3 --json
 esp32-agent plan "ESP32-S3 I2C SSD1306 with WiFi"
 esp32-agent validate spec.json --json
 esp32-agent generate spec.json -o out --framework arduino
+esp32-agent generate spec.json -o out --allow-unsupported
 esp32-agent build out --framework arduino
 esp32-agent build examples\idf-meminfo --framework espidf --docker
 esp32-agent tools
@@ -396,7 +421,10 @@ esp32-agent device info --port COM4 --probe
 esp32-agent flash out --port COM4 --dry-run
 esp32-agent flash out --port COM4 --yes
 esp32-agent monitor --port COM4 --baud 115200
-esp32-agent knowledge search "GPIO interrupt" --kind docs --top 5
+esp32-agent knowledge search "GPIO interrupt" --kind docs --source rag --top 5
+esp32-agent knowledge search "field failure" --source local --top 5
+esp32-agent knowledge search "brownout" --source auto --top 5
+esp32-agent explain field-failure-casebook
 esp32-agent skills list --limit 10
 esp32-agent skills search "flash failure"
 esp32-agent skills show esp32-build-fix --full
@@ -851,12 +879,14 @@ registry 条目示例：
 
 ### 17.5 测试
 
-- `tests/test_hints.py`：日志 → hint 匹配。
-- `tests/test_skills_registry.py`：registry 规模、搜索、自研 skill 可检索。
-- `tests/test_doctor.py`：无端口、幽灵端口、doctor 结构。
-- `tests/test_build_env.py`：target/cache/disk/path 检查。
-- `tests/test_serial_info.py`：boot mode 解析、串口健康、缺失端口。
-- `tests/test_cli.py`：`skills` / `explain` / `troubleshoot` / `doctor` / `device info`。
+- `tests/test_facts.py`、`test_validate.py`、`test_planner.py`：facts/校验/规划。
+- `tests/test_codegen.py`、`test_codegen_capabilities.py`、`test_codegen_p2.py`：生成器、能力边界、P2 设备。
+- `tests/test_build.py`、`test_build_env.py`：编译封装、构建环境。
+- `tests/test_device.py`、`test_serial_info.py`：探测、串口健康、boot mode。
+- `tests/test_doctor.py`、`test_hints.py`：doctor、hints。
+- `tests/test_skills_registry.py`：技能 registry。
+- `tests/test_knowledge_local.py`、`test_knowledge_questions.py`：本地知识库、18 条查询回归。
+- `tests/test_cli.py`：CLI 端到端。
 - 全量 **120 个 pytest 用例通过**。
 
 ### 17.6 后续（S5）
@@ -864,7 +894,8 @@ registry 条目示例：
 - MCP 工具：`diagnose`、`classify_log`、`explain`、`search_skills`。
 - CI drift check：`registry.json` ↔ corpus ↔ hints。
 - 更多 T1 检查器（partition/power/stack/sdkconfig）接入 hard gate。
-- esp-rag 兜底检索。
+- esp-rag 增量导出与 CI 知识回归。
+- Codegen P3/P4：CAN/DAC/Touch/深睡/LVGL/摄像头/音频。
 - Codegen 扩展方案：`esp32-agent-codegen-extension.md`（capability guard、生成器接口、WS2812 等）。
 - 当前代码生成流程：`esp32-agent-codegen-workflow.md`。
 - 能力矩阵（模块/平台/Skill 类型/功能/验证状态）：`esp32-agent-capability-matrix.md`。
@@ -880,10 +911,24 @@ esp32-agent/
 ├── pyproject.toml
 ├── README.md
 ├── UPSTREAM.md
-├── scripts/build_skill_registry.py
+├── scripts/
+│   ├── build_skill_registry.py
+│   ├── build_knowledge_registry.py
+│   ├── export_to_rag.py
+│   └── verify_knowledge.py
+├── docs/
+│   ├── esp32-agent-architecture.md
+│   ├── esp32-agent-capability-matrix.md
+│   ├── esp32-agent-codegen-extension.md
+│   ├── esp32-agent-codegen-workflow.md
+│   ├── esp32-agent-knowledge-integration.md
+│   ├── esp32-agent-skills-integration.md
+│   └── anlysis_notes.md
 ├── examples/
 │   ├── ssd1306-s3.json
-│   └── idf-meminfo/               # ESP-IDF 内存/Flash 自检工程
+│   ├── idf-meminfo/
+│   ├── ws2812-orange/
+│   └── arduino_ws2812_orange/
 ├── src/esp32_agent/
 │   ├── cli.py
 │   ├── models.py
@@ -892,10 +937,22 @@ esp32-agent/
 │   │   ├── chips/*.json
 │   │   └── boards/esp32s3-devkitc-1.json
 │   ├── validate/pinmap.py
-│   ├── codegen/{common,arduino,espidf}.py
-│   ├── knowledge/rag_client.py
+│   ├── codegen/
+│   │   ├── __init__.py
+│   │   ├── capabilities.py
+│   │   ├── common.py
+│   │   ├── fragment.py
+│   │   ├── kinds.py
+│   │   ├── arduino.py
+│   │   ├── espidf.py
+│   │   └── generators/{base,ws2812,ssd1306,st7789,bme280,mpu6050}.py
+│   ├── knowledge/
+│   │   ├── rag_client.py
+│   │   ├── local.py
+│   │   ├── data/registry.json
+│   │   └── corpus/
 │   ├── build/runner.py
-│   ├── device/{ports,flash,monitor}.py
+│   ├── device/{ports,flash,info,monitor}.py
 │   ├── diagnose/{environment,logs}.py
 │   ├── hints/{catalog,engine,model}.py + data/hints.json
 │   ├── skills/
