@@ -1,4 +1,5 @@
-from esp32_agent.hints import get_hint, match_text, render_hints
+from esp32_agent.hints import all_hints, get_hint, match_text, render_hints
+from esp32_agent.skills import load_registry
 
 
 def codes(hints):
@@ -45,6 +46,21 @@ def test_not_enumerated_hint():
     assert get_hint("PORT_NOT_ENUMERATED") is not None
     hints = match_text("no new USB device detected", stage="doctor")
     assert "PORT_NOT_ENUMERATED" in codes(hints)
+
+
+def test_camera_probe_hint():
+    hints = match_text(
+        "E camera: Detected camera not supported. "
+        "Camera probe failed with error 0x106(ESP_ERR_NOT_SUPPORTED)",
+        stage="boot",
+    )
+    assert "CAMERA_PROBE_FAILED" in codes(hints)
+
+
+def test_hint_skills_are_registered():
+    ids = {entry["id"] for entry in load_registry()["skills"]}
+    missing = [hint.code for hint in all_hints() if hint.skill and hint.skill not in ids]
+    assert not missing
 
 
 def test_get_hint_and_render():

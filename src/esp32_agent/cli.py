@@ -557,11 +557,23 @@ def _cmd_troubleshoot(args: argparse.Namespace) -> int:
     hints = classify_log(text, stage=args.stage, codes=args.code or [], limit=args.limit)
     if args.json:
         print(json.dumps([hint.to_dict() for hint in hints], ensure_ascii=False, indent=2))
-    elif hints:
+        return 0 if hints else 1
+    if hints:
         _show_hints(hints)
-    else:
-        print("No matching hints.")
-    return 0 if hints else 1
+        return 0
+
+    related = search_skills(text, limit=5)
+    if related:
+        print("No matching hints. Related skills:")
+        for entry in related:
+            print(f"- {entry['id']} [{entry['type']}]")
+            if entry.get("description"):
+                print(f"  {entry['description']}")
+            print(f"  $ esp32-agent skills show {entry['id']} --full")
+        return 0
+
+    print("No matching hints or skills.")
+    return 1
 
 
 def _cmd_tools(args: argparse.Namespace) -> int:

@@ -543,6 +543,18 @@
       "message": "引脚命中了 Flash/input-only/ADC2+WiFi 等约束，生成或烧录会被阻止。",
       "actions": ["按报告替换引脚", "重新 validate", "确认 board profile"],
       "commands": ["esp32-agent validate spec.json --json"]
+    },
+    {
+      "code": "CAMERA_PROBE_FAILED",
+      "stages": ["boot", "monitor"],
+      "severity": "error",
+      "skill": "esp32-camera-sccb-probe-failure",
+      "reference": "skills/corpus/esp32-agent-skills/esp32-camera-sccb-probe-failure/SKILL.md",
+      "match": {"any": ["detected camera not supported", "camera probe failed", "esp_err_not_supported", "esp_camera_init failed", "sccb probe", "camera not detected", "no i2c ack"]},
+      "title": "摄像头初始化/探测失败",
+      "message": "esp_camera_init 失败或 SCCB 无 ACK：摄像头未连接、排线方向/接触、供电（2.8V/1.2V）、XCLK 未输出，或 PWDN/RESET 状态不对；也可能是引脚映射不匹配。",
+      "actions": ["确认 24P 排线方向与锁扣", "量 3V3/2V8(AVDD,DOVDD)/1V2(DVDD) 供电", "确认 PWDN 低、RESET 高", "示波器测 XCLK（20-24MHz）", "核对 SIOD/SIOC/XCLK/D0-D7 与原理图", "扫描 SCCB 地址 0x21/0x30/0x3C"],
+      "commands": ["esp32-agent skills show esp32-camera-sccb-probe-failure --full", "esp32-agent troubleshoot --text \"Detected camera not supported\" --stage boot"]
     }
   ]
 }

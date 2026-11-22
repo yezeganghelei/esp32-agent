@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-21T15:28:10+00:00",
+  "generated_at": "2026-11-22T10:57:32+00:00",
   "corpus": "skills/corpus",
-  "count": 731,
+  "count": 732,
   "skills": [
     {
       "id": "esp32-local-build-environment-readiness",
@@ -2350,6 +2350,30 @@
         "reviewing",
         "debugging",
         "validating"
+      ]
+    },
+    {
+      "id": "esp32-camera-sccb-probe-failure",
+      "source": "esp32-agent-skills",
+      "type": "advisory",
+      "description": "Use when esp_camera_init() fails, the log says \"Detected camera not supported\" or ESP_ERR_NOT_SUPPORTED, or the SCCB bus shows no ACK. Covers 24-pin FPC seating, pin map (SIOD/SIOC/XCLK/D0-D7), power rails (3V3/2V8/1V2), PWDN/RESET, XCLK and SCCB address scanning.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-camera-sccb-probe-failure/SKILL.md",
+      "stages": [
+        "plan",
+        "design"
+      ],
+      "triggers": [
+        "camera",
+        "sccb",
+        "probe",
+        "failure",
+        "when",
+        "esp_camera_init",
+        "fails",
+        "says",
+        "detected",
+        "supported",
+        "esp_err_not_supported"
       ]
     },
     {

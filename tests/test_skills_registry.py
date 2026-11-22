@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import esp32_agent
 from esp32_agent.skills import get_skill, load_registry, search_skills, skill_path
 
 
@@ -25,3 +28,22 @@ def test_own_triage_skill_is_indexed():
     assert entry is not None
     assert entry["source"] == "esp32-agent"
     assert skill_path(entry).exists()
+
+
+def test_camera_sccb_skill_is_indexed():
+    entry = get_skill("esp32-camera-sccb-probe-failure")
+    assert entry is not None
+    assert entry["source"] == "esp32-agent-skills"
+    assert skill_path(entry).exists()
+
+
+def test_registry_covers_every_corpus_skill():
+    package = Path(esp32_agent.__file__).parent
+    corpus = package / "skills" / "corpus"
+    registered = {entry["path"] for entry in load_registry()["skills"]}
+    missing = [
+        skill_md.relative_to(package).as_posix()
+        for skill_md in corpus.rglob("SKILL.md")
+        if skill_md.relative_to(package).as_posix() not in registered
+    ]
+    assert not missing
