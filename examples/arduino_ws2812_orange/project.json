@@ -1,0 +1,14 @@
+{
+  "target": "esp32s3",
+  "framework": "arduino",
+  "name": "arduino_ws2812_orange",
+  "pins": [
+    {
+      "gpio": 48,
+      "function": "WS2812_DATA",
+      "protocol_bus": "gpio",
+      "device": "WS2812",
+      "direction": "output"
+    }
+  ]
+}

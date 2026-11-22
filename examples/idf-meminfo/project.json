@@ -1,0 +1,7 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "name": "idf_meminfo",
+  "wifi": false,
+  "pins": []
+}

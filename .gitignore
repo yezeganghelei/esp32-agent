@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+.pio/
+
+# Generated firmware projects / local config
+examples/generated/
+sdkconfig
+sdkconfig.old
+managed_components/
+examples/*/build/
+examples/*/managed_components/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
