@@ -1,0 +1,7 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "board": "esp32s3-camera-coreboard-v1.0",
+  "name": "idf_webcamera",
+  "pins": []
+}
