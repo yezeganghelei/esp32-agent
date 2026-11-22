@@ -106,10 +106,19 @@ chip facts ── board profile ── validate ── codegen/recipe ── hin
 - **hints/skill**：`CAMERA_PROBE_FAILED` → `esp32-camera-sccb-probe-failure`；另有 `esp32-camera-pipeline`。
 - **example**：`examples/idf-camera-bringup`（含 SCCB 探测）。
 
+### 9.1 LCD（本次）
+
+- **kinds**：`st7789`/`ili9341`（SPI LCD）、`ssd1306`/`sh1106`（I2C OLED）。
+- **board hook**：`onboard.lcd`（mosi/sclk/cs/dc/rst/bl）或 `onboard.oled`（sda/scl）；也可用 `device.pins`。
+- **validator**：缺引脚、Flash/strapping/input-only、重复、板卡 reserved、SPI pclk 上限、板卡一致性。
+- **codegen**：ESP-IDF `esp_lcd` 骨架（已存在）+ Arduino 完整路径。
+- **hint**：`LCD_INIT_FAILED` → `esp32-lvgl-and-displays`。
+- **未做真机验证**（当前无 LCD 硬件）。
+
 ## 10. 路线图
 
 1. **Camera**（本次）：generator + validator + tests + hint/skill。
-2. **LCD**：board hooks（CS/DC/RST/BL/数据线）、背光电流、`esp_lcd`+LVGL 生成器、时序校验、hint。
+2. **LCD（已完成框架层）**：`onboard.lcd/oled` 回落、引脚/时钟校验、`LCD_INIT_FAILED` hint；`esp_lcd` 生成器已有。
 3. **Sensor**：I2C/SPI 地址/上拉/速率校验，复用现有 BME280/MPU6050 生成器。
 4. **Touch**：触摸通道冲突、`touch_element` 配方、校准流程、hint。
 

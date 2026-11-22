@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .base import DeviceGenerator
-from ._util import add_symbol, format_address, require_pin
+from ._util import add_symbol, format_address, resolve_pin
 from ..fragment import CodeFragment, GenerationContext
 
 
@@ -13,8 +13,8 @@ class Ssd1306Generator(DeviceGenerator):
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        sda = require_pin(ctx.device, "sda")
-        scl = require_pin(ctx.device, "scl")
+        sda = resolve_pin(ctx, ctx.device, "sda", "oled", ["sda"])
+        scl = resolve_pin(ctx, ctx.device, "scl", "oled", ["scl", "sck"])
         sda_sym = add_symbol(ctx, frag, "sda", sda, "SSD1306")
         scl_sym = add_symbol(ctx, frag, "scl", scl, "SSD1306")
         address = format_address(ctx.device, 0x3C)
@@ -46,8 +46,8 @@ class Ssd1306Generator(DeviceGenerator):
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        sda = require_pin(ctx.device, "sda")
-        scl = require_pin(ctx.device, "scl")
+        sda = resolve_pin(ctx, ctx.device, "sda", "oled", ["sda"])
+        scl = resolve_pin(ctx, ctx.device, "scl", "oled", ["scl", "sck"])
         sda_sym = add_symbol(ctx, frag, "sda", sda, "SSD1306")
         scl_sym = add_symbol(ctx, frag, "scl", scl, "SSD1306")
         address = format_address(ctx.device, 0x3C)

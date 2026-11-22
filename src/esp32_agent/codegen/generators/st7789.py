@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .base import DeviceGenerator
-from ._util import add_symbol, require_pin
+from ._util import add_symbol, resolve_pin
 from ..fragment import CodeFragment, GenerationContext
 
 
@@ -13,12 +13,12 @@ class St7789Generator(DeviceGenerator):
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        mosi = require_pin(ctx.device, "mosi")
-        sclk = require_pin(ctx.device, "sclk")
-        cs = require_pin(ctx.device, "cs")
-        dc = require_pin(ctx.device, "dc")
-        rst = require_pin(ctx.device, "rst")
-        bl = ctx.device.pins.get("bl")
+        mosi = resolve_pin(ctx, ctx.device, "mosi", "lcd", ["mosi", "sda", "din"])
+        sclk = resolve_pin(ctx, ctx.device, "sclk", "lcd", ["sclk", "sck", "clk"])
+        cs = resolve_pin(ctx, ctx.device, "cs", "lcd", ["cs"])
+        dc = resolve_pin(ctx, ctx.device, "dc", "lcd", ["dc", "a0"])
+        rst = resolve_pin(ctx, ctx.device, "rst", "lcd", ["rst", "reset"])
+        bl = resolve_pin(ctx, ctx.device, "bl", "lcd", ["bl", "blk", "backlight"], required=False)
 
         mosi_sym = add_symbol(ctx, frag, "mosi", mosi, "TFT")
         sclk_sym = add_symbol(ctx, frag, "sclk", sclk, "TFT")
@@ -53,11 +53,11 @@ class St7789Generator(DeviceGenerator):
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        mosi = require_pin(ctx.device, "mosi")
-        sclk = require_pin(ctx.device, "sclk")
-        cs = require_pin(ctx.device, "cs")
-        dc = require_pin(ctx.device, "dc")
-        rst = require_pin(ctx.device, "rst")
+        mosi = resolve_pin(ctx, ctx.device, "mosi", "lcd", ["mosi", "sda", "din"])
+        sclk = resolve_pin(ctx, ctx.device, "sclk", "lcd", ["sclk", "sck", "clk"])
+        cs = resolve_pin(ctx, ctx.device, "cs", "lcd", ["cs"])
+        dc = resolve_pin(ctx, ctx.device, "dc", "lcd", ["dc", "a0"])
+        rst = resolve_pin(ctx, ctx.device, "rst", "lcd", ["rst", "reset"])
         mosi_sym = add_symbol(ctx, frag, "mosi", mosi, "TFT")
         sclk_sym = add_symbol(ctx, frag, "sclk", sclk, "TFT")
         cs_sym = add_symbol(ctx, frag, "cs", cs, "TFT")

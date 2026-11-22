@@ -545,6 +545,18 @@
       "commands": ["esp32-agent validate spec.json --json"]
     },
     {
+      "code": "LCD_INIT_FAILED",
+      "stages": ["boot", "monitor"],
+      "severity": "error",
+      "skill": "esp32-lvgl-and-displays",
+      "reference": "skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md",
+      "match": {"any": ["esp_lcd_panel_init", "esp_lcd_new_panel", "lcd init failed", "display init failed", "panel_io"]},
+      "title": "LCD 初始化失败/不显示",
+      "message": "esp_lcd 面板初始化失败或黑屏：SPI 接线（MOSI/SCLK/CS/DC/RST）、背光、供电、pclk 或面板型号/初始化序列不正确。",
+      "actions": ["核对 MOSI/SCLK/CS/DC/RST/BL 与板卡", "确认背光使能与 3V3 供电", "降低 SPI pclk 再试", "确认面板型号与初始化序列", "检查 RESET 时序"],
+      "commands": ["esp32-agent skills show esp32-lvgl-and-displays --full", "esp32-agent troubleshoot --text \"esp_lcd_panel_init failed\" --stage boot"]
+    },
+    {
       "code": "CAMERA_PROBE_FAILED",
       "stages": ["boot", "monitor"],
       "severity": "error",

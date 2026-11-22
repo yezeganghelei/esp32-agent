@@ -262,6 +262,152 @@ def _validate_camera_devices(
             )
 
 
+def _validate_display_devices(
+    spec: ProjectSpec,
+    chip: Chip,
+    board: Optional[Dict],
+    out: _Collector,
+    seen: Dict[int, PinAssignment],
+) -> None:
+    spi_kinds = ("st7789", "ili9341")
+    i2c_kinds = ("ssd1306", "sh1106")
+    devices = [
+        device
+        for device in spec.devices
+        if (device.kind or "").strip().lower() in spi_kinds + i2c_kinds
+    ]
+    if not devices:
+        return
+
+    flash = set(chip.flash_spi)
+    strapping = chip.strapping_set
+    valid = chip.gpio_set
+    reserved = (board.get("reserved") or {}) if board else {}
+
+    for device in devices:
+        kind = (device.kind or "").strip().lower()
+        provided = {
+            str(key).lower(): int(value) for key, value in (device.pins or {}).items()
+        }
+        section_name = "lcd" if kind in spi_kinds else "oled"
+        section = ((board or {}).get("onboard") or {}).get(section_name) or {}
+
+        if kind in spi_kinds:
+            roles = {
+                "mosi": (["mosi", "sda", "din"], True),
+                "sclk": (["sclk", "sck", "clk"], True),
+                "cs": (["cs"], True),
+                "dc": (["dc", "a0"], True),
+                "rst": (["rst", "reset"], True),
+                "bl": (["bl", "blk", "backlight"], False),
+            }
+        else:
+            roles = {
+                "sda": (["sda"], True),
+                "scl": (["scl", "sck"], True),
+            }
+
+        resolved: Dict[str, int] = {}
+        missing: List[str] = []
+        for role, (keys, required) in roles.items():
+            if role in provided:
+                resolved[role] = provided[role]
+                continue
+            value = None
+            for key in keys:
+                if section.get(key) is not None:
+                    value = int(section[key])
+                    break
+            if value is not None:
+                resolved[role] = value
+            elif required:
+                missing.append(role)
+
+        if missing:
+            code = "LCD_PINS_MISSING" if kind in spi_kinds else "OLED_PINS_MISSING"
+            out.error(
+                -1,
+                code,
+                f"{kind} pins missing: "
+                + ", ".join(missing)
+                + f"; set device.pins or board onboard.{section_name}.",
+            )
+            continue
+
+        if section and provided:
+            mismatches = [
+                role
+                for role, value in resolved.items()
+                if role in provided
+                and section.get(role) is not None
+                and int(section[role]) != value
+            ]
+            if mismatches:
+                out.warn(
+                    -1,
+                    "DISPLAY_BOARD_MISMATCH",
+                    f"{kind} pins differ from the board profile: "
+                    + ", ".join(mismatches)
+                    + ". Verify or update board.json.",
+                )
+
+        assigned: Dict[int, str] = {}
+        display_gpios = set()
+        for role, gpio in resolved.items():
+            if gpio is None or gpio < 0:
+                continue
+            label = f"{kind} {role.upper()}"
+            if gpio not in valid:
+                out.error(
+                    gpio,
+                    "INVALID_GPIO",
+                    f"{label} uses GPIO{gpio}, not available on {chip.name}.",
+                )
+                continue
+            display_gpios.add(gpio)
+            if gpio in flash:
+                out.error(gpio, "FLASH_PIN", f"{label} uses flash pin GPIO{gpio}.")
+            if gpio in strapping:
+                out.warn(gpio, "STRAPPING_PIN", f"{label} uses strapping pin GPIO{gpio}.")
+            if gpio in assigned:
+                out.error(
+                    gpio,
+                    "DIRECT_CONFLICT",
+                    f"display signals {assigned[gpio]} and {role.upper()} share GPIO{gpio}.",
+                )
+            else:
+                assigned[gpio] = role.upper()
+            if gpio in chip.input_only:
+                out.error(
+                    gpio,
+                    "INPUT_ONLY",
+                    f"{label} must be an output; GPIO{gpio} is input-only.",
+                )
+            if str(gpio) in reserved:
+                out.warn(
+                    gpio,
+                    "BOARD_RESERVED",
+                    f"{label} uses a board-reserved pin GPIO{gpio}.",
+                )
+
+        overlap = display_gpios & set(seen)
+        if overlap:
+            out.error(
+                min(overlap),
+                "DIRECT_CONFLICT",
+                f"display pins also assigned in spec.pins: {sorted(overlap)}.",
+            )
+
+        if kind in spi_kinds:
+            pclk = int((device.params or {}).get("pclk_hz", 40000000))
+            if pclk > 80000000:
+                out.warn(
+                    -1,
+                    "DISPLAY_SPI_CLOCK",
+                    f"LCD SPI clock {pclk} Hz exceeds the ESP32-S3 SPI limit (80 MHz).",
+                )
+
+
 def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
     """Validate every pin in ``spec`` against ``chip`` facts."""
     out = _Collector()
@@ -384,6 +530,7 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
                     )
 
     _validate_camera_devices(spec, chip, board, out, seen)
+    _validate_display_devices(spec, chip, board, out, seen)
 
     if current_ma > _MAX_CURRENT_MA:
         out.warn(

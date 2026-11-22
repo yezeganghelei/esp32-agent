@@ -57,6 +57,11 @@ def test_camera_probe_hint():
     assert "CAMERA_PROBE_FAILED" in codes(hints)
 
 
+def test_lcd_init_hint():
+    hints = match_text("E lcd: esp_lcd_panel_init failed", stage="boot")
+    assert "LCD_INIT_FAILED" in codes(hints)
+
+
 def test_hint_skills_are_registered():
     ids = {entry["id"] for entry in load_registry()["skills"]}
     missing = [hint.code for hint in all_hints() if hint.skill and hint.skill not in ids]
