@@ -14,6 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 pdf = ["pypdf>=4"]
+ocr = ["pypdfium2>=4", "rapidocr-onnxruntime>=1.3"]
 
 [project.scripts]
 esp32-agent = "esp32_agent.cli:main"

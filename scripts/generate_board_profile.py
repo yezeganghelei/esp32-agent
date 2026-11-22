@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Generate board.json from a schematic PDF in a board folder.
+"""Generate board.json from the PDFs in a board folder.
 
 Usage:
     python scripts/generate_board_profile.py src/esp32_agent/facts/boards/<id>
     python scripts/generate_board_profile.py <folder> --flash-mb 16 --psram-mb 8
-    python scripts/generate_board_profile.py <folder> --module ESP32-S3-WROOM-1-N16R8
+    python scripts/generate_board_profile.py <folder> --ocr
 
-Requires pypdf for PDF text extraction:  pip install pypdf
+Text extraction needs pypdf. Image-based pinouts additionally need OCR extras:
+    pip install 'esp32-agent[pdf,ocr]'
+Image-only PDFs are OCR'd automatically when their text layer is missing.
 """
 
 from __future__ import annotations
@@ -37,6 +39,11 @@ def main(argv=None) -> int:
         "--force", action="store_true", help="overwrite an existing board.json"
     )
     parser.add_argument("--json", action="store_true", help="print the generated profile")
+    parser.add_argument(
+        "--ocr",
+        action="store_true",
+        help="force OCR on all PDFs (image-based pinouts)",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -51,6 +58,7 @@ def main(argv=None) -> int:
             psram_mb=args.psram_mb,
             psram_mode=args.psram_mode,
             force=args.force,
+            ocr=args.ocr,
         )
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
