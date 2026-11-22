@@ -57,6 +57,16 @@ def test_camera_probe_hint():
     assert "CAMERA_PROBE_FAILED" in codes(hints)
 
 
+def test_sensor_not_found_hint():
+    hints = match_text("BME280 not found", stage="boot")
+    assert "SENSOR_NOT_FOUND" in codes(hints)
+
+
+def test_touch_hint():
+    hints = match_text("touch_pad_read_raw_data failed", stage="boot")
+    assert "TOUCH_NOT_WORKING" in codes(hints)
+
+
 def test_lcd_init_hint():
     hints = match_text("E lcd: esp_lcd_panel_init failed", stage="boot")
     assert "LCD_INIT_FAILED" in codes(hints)

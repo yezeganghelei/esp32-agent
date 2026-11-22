@@ -11,6 +11,7 @@ from .bme280 import Bme280Generator
 from .mpu6050 import Mpu6050Generator
 from .ssd1306 import Ssd1306Generator
 from .st7789 import St7789Generator
+from .touch import TouchGenerator
 from .ws2812 import Ws2812Generator
 from ..kinds import normalize_kind
 from ...models import DeviceSpec, ProjectSpec
@@ -23,6 +24,7 @@ GENERATORS: List[DeviceGenerator] = [
     Mpu6050Generator(),
     BleGattGenerator(),
     CameraGenerator(),
+    TouchGenerator(),
 ]
 
 

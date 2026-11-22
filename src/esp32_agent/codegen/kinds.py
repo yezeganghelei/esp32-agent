@@ -14,6 +14,7 @@ DEVICE_KINDS = {
     "mpu6050",
     "ble_gatt",
     "camera",
+    "touch",
 }
 
 ALIASES = {
@@ -26,6 +27,9 @@ ALIASES = {
     "cam": "camera",
     "dvp": "camera",
     "camera_dvp": "camera",
+    "touchpad": "touch",
+    "touch_pad": "touch",
+    "cap_touch": "touch",
 }
 
 

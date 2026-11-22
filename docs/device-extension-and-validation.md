@@ -115,12 +115,29 @@ chip facts ── board profile ── validate ── codegen/recipe ── hin
 - **hint**：`LCD_INIT_FAILED` → `esp32-lvgl-and-displays`。
 - **未做真机验证**（当前无 LCD 硬件）。
 
+### 9.2 Sensor（本次）
+
+- **kinds**：`bme280`/`bmp280`、`mpu6050`（I2C）。
+- **board hook**：`onboard.i2c`（sda/scl）；也可用 `device.pins`。
+- **validator**：缺引脚、I2C 地址范围/冲突、SDA/SCL 总线不一致、Flash/strapping/input-only、板卡 reserved。
+- **codegen**：BME280（托管组件 `espressif/bme280`）、MPU6050（`driver/i2c`）已有。
+- **hint**：`SENSOR_NOT_FOUND` → `esp32-i2c-bus`。
+
+### 9.3 Touch（本次）
+
+- **kind**：`touch`（别名 `touchpad`）。
+- **spec**：`params.channels`（触摸通道号）；可选 `device.pins.ch<N>` 记录对应 GPIO。
+- **validator**：target 是否支持 touch、通道范围（ESP32 0-9，S2/S3 1-14）、重复、通道↔GPIO 映射、Flash/strapping、板卡 reserved。
+- **codegen**：ESP-IDF（S3 touch v2：`touch_pad_config` / `touch_pad_fsm_start` / `touch_pad_read_raw_data`）。
+- **hint**：`TOUCH_NOT_WORKING` → `esp32-touch-and-input`。
+- **注意**：Touch 代码生成目前限 ESP32-S3（v2 API）；其他 target 仅做校验。
+
 ## 10. 路线图
 
 1. **Camera**（本次）：generator + validator + tests + hint/skill。
 2. **LCD（已完成框架层）**：`onboard.lcd/oled` 回落、引脚/时钟校验、`LCD_INIT_FAILED` hint；`esp_lcd` 生成器已有。
-3. **Sensor**：I2C/SPI 地址/上拉/速率校验，复用现有 BME280/MPU6050 生成器。
-4. **Touch**：触摸通道冲突、`touch_element` 配方、校准流程、hint。
+3. **Sensor（已完成框架层）**：I2C 地址/总线校验，复用现有 BME280/MPU6050 生成器，`SENSOR_NOT_FOUND` hint。
+4. **Touch（已完成框架层）**：通道/GPIO 校验、ESP-IDF S3 生成器、`TOUCH_NOT_WORKING` hint。
 
 ## 11. 新增器件检查清单
 

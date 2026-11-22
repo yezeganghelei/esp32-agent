@@ -7,6 +7,7 @@ ESP32 Workbench JSON data.
 
 from __future__ import annotations
 
+import re
 from typing import Dict, List, Optional, Set
 
 from ..facts.loader import load_board
@@ -408,6 +409,280 @@ def _validate_display_devices(
                 )
 
 
+def _parse_i2c_address(device, default: int) -> Optional[int]:
+    value = (device.params or {}).get("address", default)
+    if isinstance(value, int):
+        return value
+    try:
+        return int(str(value), 0)
+    except (TypeError, ValueError):
+        return None
+
+
+def _validate_sensor_devices(
+    spec: ProjectSpec,
+    chip: Chip,
+    board: Optional[Dict],
+    out: _Collector,
+    seen: Dict[int, PinAssignment],
+) -> None:
+    defaults = {"bme280": 0x76, "bmp280": 0x76, "mpu6050": 0x68}
+    devices = [
+        device
+        for device in spec.devices
+        if (device.kind or "").strip().lower() in defaults
+    ]
+    if not devices:
+        return
+
+    flash = set(chip.flash_spi)
+    strapping = chip.strapping_set
+    valid = chip.gpio_set
+    reserved = (board.get("reserved") or {}) if board else {}
+    i2c_board = ((board or {}).get("onboard") or {}).get("i2c") if board else None
+
+    addresses: Dict[int, str] = {}
+    buses = set()
+
+    for device in devices:
+        kind = (device.kind or "").strip().lower()
+        provided = {
+            str(key).lower(): int(value) for key, value in (device.pins or {}).items()
+        }
+        resolved: Dict[str, int] = {}
+        missing: List[str] = []
+        for role, keys in (("sda", ["sda"]), ("scl", ["scl", "sck"])):
+            if role in provided:
+                resolved[role] = provided[role]
+                continue
+            value = None
+            if i2c_board:
+                for key in keys:
+                    if i2c_board.get(key) is not None:
+                        value = int(i2c_board[key])
+                        break
+            if value is not None:
+                resolved[role] = value
+            else:
+                missing.append(role)
+
+        if missing:
+            out.error(
+                -1,
+                "SENSOR_PINS_MISSING",
+                f"{kind} pins missing: "
+                + ", ".join(missing)
+                + "; set device.pins or board onboard.i2c.",
+            )
+            continue
+
+        address = _parse_i2c_address(device, defaults[kind])
+        if address is None or not (0x08 <= address <= 0x77):
+            out.error(
+                -1,
+                "I2C_ADDRESS_INVALID",
+                f"{kind} I2C address is invalid: {address}.",
+            )
+        elif address in addresses:
+            out.error(
+                -1,
+                "I2C_ADDRESS_CONFLICT",
+                f"{kind} and {addresses[address]} share I2C address 0x{address:02X}.",
+            )
+        else:
+            addresses[address] = kind
+
+        buses.add((resolved["sda"], resolved["scl"]))
+
+        assigned: Dict[int, str] = {}
+        for role, gpio in resolved.items():
+            label = f"{kind} {role.upper()}"
+            if gpio not in valid:
+                out.error(
+                    gpio,
+                    "INVALID_GPIO",
+                    f"{label} uses GPIO{gpio}, not available on {chip.name}.",
+                )
+                continue
+            if gpio in flash:
+                out.error(gpio, "FLASH_PIN", f"{label} uses flash pin GPIO{gpio}.")
+            if gpio in strapping:
+                out.warn(gpio, "STRAPPING_PIN", f"{label} uses strapping pin GPIO{gpio}.")
+            if gpio in assigned:
+                out.error(
+                    gpio,
+                    "DIRECT_CONFLICT",
+                    f"{kind} signals {assigned[gpio]} and {role.upper()} share GPIO{gpio}.",
+                )
+            else:
+                assigned[gpio] = role.upper()
+            if gpio in chip.input_only:
+                out.error(
+                    gpio,
+                    "INPUT_ONLY",
+                    f"{label} must be I/O; GPIO{gpio} is input-only.",
+                )
+            if str(gpio) in reserved:
+                out.warn(
+                    gpio,
+                    "BOARD_RESERVED",
+                    f"{label} uses a board-reserved pin GPIO{gpio}.",
+                )
+
+        overlap = set(assigned) & set(seen)
+        if overlap:
+            out.error(
+                min(overlap),
+                "DIRECT_CONFLICT",
+                f"{kind} pins also assigned in spec.pins: {sorted(overlap)}.",
+            )
+
+    if len(buses) > 1:
+        out.warn(
+            -1,
+            "I2C_BUS_MISMATCH",
+            f"sensors use different I2C buses {sorted(buses)}; they should share SDA/SCL.",
+        )
+
+
+_TOUCH_RANGES = {
+    "esp32": (0, 9),
+    "esp32s2": (1, 14),
+    "esp32s3": (1, 14),
+}
+_TOUCH_GPIO = {
+    "esp32": {0: 4, 1: 0, 2: 2, 3: 15, 4: 13, 5: 12, 6: 14, 7: 27, 8: 33, 9: 32},
+    "esp32s2": {channel: channel for channel in range(1, 15)},
+    "esp32s3": {channel: channel for channel in range(1, 15)},
+}
+_TOUCH_KINDS = ("touch", "touchpad", "touch_pad")
+
+
+def _touch_channels(device, section: Optional[Dict]) -> List[int]:
+    values = (device.params or {}).get("channels")
+    if isinstance(values, list):
+        return [int(value) for value in values]
+    channels = []
+    for key in (device.pins or {}):
+        match = re.fullmatch(r"(?:ch|t)(\d+)", str(key).lower())
+        if match:
+            channels.append(int(match.group(1)))
+    if not channels and section:
+        for value in section.get("channels") or []:
+            channels.append(int(value))
+    return channels
+
+
+def _validate_touch_devices(
+    spec: ProjectSpec,
+    chip: Chip,
+    board: Optional[Dict],
+    out: _Collector,
+    seen: Dict[int, PinAssignment],
+) -> None:
+    devices = [
+        device
+        for device in spec.devices
+        if (device.kind or "").strip().lower() in _TOUCH_KINDS
+    ]
+    if not devices:
+        return
+
+    bounds = _TOUCH_RANGES.get(chip.target)
+    section = ((board or {}).get("onboard") or {}).get("touch") if board else None
+    flash = set(chip.flash_spi)
+    strapping = chip.strapping_set
+    valid = chip.gpio_set
+    reserved = (board.get("reserved") or {}) if board else {}
+
+    for device in devices:
+        if bounds is None:
+            out.error(
+                -1,
+                "TOUCH_UNSUPPORTED_TARGET",
+                f"touch is not supported on {chip.name} ({chip.target}).",
+            )
+            continue
+
+        channels = _touch_channels(device, section)
+        if not channels:
+            out.error(
+                -1,
+                "TOUCH_CHANNELS_MISSING",
+                "touch channels missing; set params.channels or device.pins ch<N>.",
+            )
+            continue
+
+        low, high = bounds
+        seen_channels = set()
+        for channel in channels:
+            if channel in seen_channels:
+                out.error(
+                    -1,
+                    "TOUCH_CHANNEL_DUPLICATE",
+                    f"touch channel {channel} is assigned more than once.",
+                )
+            seen_channels.add(channel)
+            if channel < low or channel > high:
+                out.error(
+                    -1,
+                    "TOUCH_INVALID_CHANNEL",
+                    f"touch channel {channel} is out of range {low}..{high} on {chip.name}.",
+                )
+
+        pins = {
+            str(key).lower(): int(value) for key, value in (device.pins or {}).items()
+        }
+        assigned: Dict[int, int] = {}
+        for key, gpio in pins.items():
+            match = re.fullmatch(r"(?:ch|t)(\d+)", key)
+            if not match:
+                continue
+            channel = int(match.group(1))
+            label = f"touch CH{channel}"
+            if gpio not in valid:
+                out.error(
+                    gpio,
+                    "INVALID_GPIO",
+                    f"{label} uses GPIO{gpio}, not available on {chip.name}.",
+                )
+                continue
+            if gpio in flash:
+                out.error(gpio, "FLASH_PIN", f"{label} uses flash pin GPIO{gpio}.")
+            if gpio in strapping:
+                out.warn(gpio, "STRAPPING_PIN", f"{label} uses strapping pin GPIO{gpio}.")
+            if gpio in assigned:
+                out.error(
+                    gpio,
+                    "DIRECT_CONFLICT",
+                    f"touch channels {assigned[gpio]} and {channel} share GPIO{gpio}.",
+                )
+            else:
+                assigned[gpio] = channel
+            if str(gpio) in reserved:
+                out.warn(
+                    gpio,
+                    "BOARD_RESERVED",
+                    f"{label} uses a board-reserved pin GPIO{gpio}.",
+                )
+            expected = _TOUCH_GPIO.get(chip.target, {}).get(channel)
+            if expected is not None and expected != gpio:
+                out.warn(
+                    gpio,
+                    "TOUCH_CHANNEL_GPIO_MISMATCH",
+                    f"touch channel {channel} maps to GPIO{expected} on "
+                    f"{chip.name}, not GPIO{gpio}.",
+                )
+
+        overlap = set(assigned) & set(seen)
+        if overlap:
+            out.error(
+                min(overlap),
+                "DIRECT_CONFLICT",
+                f"touch pins also assigned in spec.pins: {sorted(overlap)}.",
+            )
+
+
 def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
     """Validate every pin in ``spec`` against ``chip`` facts."""
     out = _Collector()
@@ -531,6 +806,8 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
 
     _validate_camera_devices(spec, chip, board, out, seen)
     _validate_display_devices(spec, chip, board, out, seen)
+    _validate_sensor_devices(spec, chip, board, out, seen)
+    _validate_touch_devices(spec, chip, board, out, seen)
 
     if current_ma > _MAX_CURRENT_MA:
         out.warn(

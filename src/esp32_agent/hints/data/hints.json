@@ -545,6 +545,30 @@
       "commands": ["esp32-agent validate spec.json --json"]
     },
     {
+      "code": "SENSOR_NOT_FOUND",
+      "stages": ["boot", "monitor"],
+      "severity": "error",
+      "skill": "esp32-i2c-bus",
+      "reference": "skills/corpus/esp32-agent-skills/esp32-i2c-bus/SKILL.md",
+      "match": {"any": ["bme280 not found", "mpu6050 not found", "sensor not found", "i2c device not found", "i2c nack", "no ack from sensor"]},
+      "title": "I2C 传感器未检测到",
+      "message": "传感器无应答：检查 SDA/SCL 接线与上拉、供电、I2C 地址（BME280 0x76/0x77，MPU6050 0x68/0x69）、总线速度。",
+      "actions": ["确认 SDA/SCL 与 3V3/GND", "确认外部上拉（4.7k）", "扫描 I2C 地址并核对 address 参数", "降低 I2C 速度到 100kHz", "检查多设备地址冲突"],
+      "commands": ["esp32-agent skills show esp32-i2c-bus --full"]
+    },
+    {
+      "code": "TOUCH_NOT_WORKING",
+      "stages": ["boot", "monitor"],
+      "severity": "warning",
+      "skill": "esp32-touch-and-input",
+      "reference": "skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md",
+      "match": {"any": ["touch_pad", "touch read failed", "touch not detected", "touch element", "touch channel"]},
+      "title": "电容触摸无响应/误触发",
+      "message": "触摸通道未响应或误触发：通道与 GPIO 映射、基线校准、灵敏度/阈值、湿气与地平面、Wi-Fi 干扰。",
+      "actions": ["核对触摸通道与 GPIO 映射", "读取 raw/benchmark 基线", "调整阈值/灵敏度", "检查地平面与湿气", "确认 target 支持 touch"],
+      "commands": ["esp32-agent skills show esp32-touch-and-input --full"]
+    },
+    {
       "code": "LCD_INIT_FAILED",
       "stages": ["boot", "monitor"],
       "severity": "error",
