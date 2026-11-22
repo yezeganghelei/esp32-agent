@@ -41,6 +41,13 @@ def test_camera_codegen_frame_params():
     assert "PIXFORMAT_RGB565" in main
 
 
+def test_camera_codegen_orientation():
+    result = generate_project_result(make_spec(vflip=True, hmirror=True), CHIP)
+    main = result.files["main/main.c"]
+    assert "sensor->set_vflip(sensor, 1);" in main
+    assert "sensor->set_hmirror(sensor, 1);" in main
+
+
 def test_camera_codegen_requires_pins_without_board_profile():
     spec = ProjectSpec(
         target="esp32s3",

@@ -81,7 +81,19 @@ def _config(device: DeviceSpec, board: Optional[Dict]):
     fb_count = max(1, int(params.get("fb_count", 1)))
     fb_location = str(params.get("fb_location", "PSRAM")).upper()
     fb_macro = "CAMERA_FB_IN_PSRAM" if fb_location == "PSRAM" else "CAMERA_FB_IN_DRAM"
-    return pins, frame_size, pixel_format, xclk_hz, jpeg_quality, fb_count, fb_macro
+    vflip = 1 if params.get("vflip") else 0
+    hmirror = 1 if params.get("hmirror") else 0
+    return (
+        pins,
+        frame_size,
+        pixel_format,
+        xclk_hz,
+        jpeg_quality,
+        fb_count,
+        fb_macro,
+        vflip,
+        hmirror,
+    )
 
 
 def _init_function(
@@ -92,6 +104,8 @@ def _init_function(
     jpeg_quality: int,
     fb_count: int,
     fb_macro: str,
+    vflip: int,
+    hmirror: int,
 ) -> str:
     return f"""static void camera_init(void) {{
     camera_config_t config = {{
@@ -130,6 +144,8 @@ def _init_function(
     if (sensor != NULL) {{
         printf("camera sensor PID=0x%02x VER=0x%02x\\n",
                sensor->id.PID, sensor->id.VER);
+        sensor->set_vflip(sensor, {vflip});
+        sensor->set_hmirror(sensor, {hmirror});
     }}
 }}
 
@@ -154,9 +170,17 @@ class CameraGenerator(DeviceGenerator):
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
         board = load_board(ctx.spec.board) if ctx.spec.board else None
-        pins, frame, pixel, xclk, quality, fb_count, fb_macro = _config(
-            ctx.device, board
-        )
+        (
+            pins,
+            frame,
+            pixel,
+            xclk,
+            quality,
+            fb_count,
+            fb_macro,
+            vflip,
+            hmirror,
+        ) = _config(ctx.device, board)
 
         frag = CodeFragment()
         frag.includes.extend(
@@ -168,7 +192,9 @@ class CameraGenerator(DeviceGenerator):
             ]
         )
         frag.init_functions.append(
-            _init_function(pins, frame, pixel, xclk, quality, fb_count, fb_macro)
+            _init_function(
+                pins, frame, pixel, xclk, quality, fb_count, fb_macro, vflip, hmirror
+            )
         )
         frag.setup.extend(["camera_init();", "camera_capture_test();"])
         frag.idf_components.append("espressif/esp32-camera: ^2.0.0")

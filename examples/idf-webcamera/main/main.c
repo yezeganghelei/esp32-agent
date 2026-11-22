@@ -44,6 +44,10 @@ static const char *TAG = "webcam";
 #define CAM_PIN_HREF  7
 #define CAM_PIN_PCLK  13
 
+/* Sensor orientation: set to 1 if the image is upside-down / mirrored. */
+#define CAM_VFLIP   1
+#define CAM_HMIRROR 0
+
 static esp_err_t camera_start(void)
 {
     camera_config_t config = {
@@ -82,6 +86,9 @@ static esp_err_t camera_start(void)
     sensor_t *sensor = esp_camera_sensor_get();
     if (sensor != NULL) {
         ESP_LOGI(TAG, "camera PID=0x%02x VER=0x%02x", sensor->id.PID, sensor->id.VER);
+        sensor->set_vflip(sensor, CAM_VFLIP);
+        sensor->set_hmirror(sensor, CAM_HMIRROR);
+        ESP_LOGI(TAG, "orientation: vflip=%d hmirror=%d", CAM_VFLIP, CAM_HMIRROR);
     }
     return ESP_OK;
 }
