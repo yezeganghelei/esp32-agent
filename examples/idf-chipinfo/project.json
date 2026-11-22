@@ -1,0 +1,7 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "name": "idf_chipinfo",
+  "pins": []
+}
