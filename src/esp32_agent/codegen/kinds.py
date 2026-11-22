@@ -19,9 +19,6 @@ DEVICE_KINDS = {
 
 ALIASES = {
     "neopixel": "ws2812",
-    "sh1106": "ssd1306",
-    "ili9341": "st7789",
-    "bmp280": "bme280",
     "ble": "ble_gatt",
     "ble_server": "ble_gatt",
     "cam": "camera",

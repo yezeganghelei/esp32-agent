@@ -9,7 +9,7 @@ from ..fragment import CodeFragment, GenerationContext
 
 class Ssd1306Generator(DeviceGenerator):
     kind = "ssd1306"
-    aliases = ("sh1106",)
+    aliases = ()
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
@@ -82,7 +82,6 @@ class Ssd1306Generator(DeviceGenerator):
         .dc_bit_offset = 6,
         .lcd_cmd_bits = 8,
         .lcd_param_bits = 8,
-        .scl_speed_hz = 400000,
     }};
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(I2C_NUM_0, &io_config, &io));
 
@@ -95,8 +94,15 @@ class Ssd1306Generator(DeviceGenerator):
     }};
     ESP_ERROR_CHECK(esp_lcd_new_panel_ssd1306(io, &panel_config, &panel));
     ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
-    ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
-    ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));
+    esp_err_t err = esp_lcd_panel_init(panel);
+    if (err != ESP_OK) {{
+        printf("SSD1306 init failed: %s\\n", esp_err_to_name(err));
+        return;
+    }}
+    err = esp_lcd_panel_disp_on_off(panel, true);
+    if (err != ESP_OK) {{
+        printf("SSD1306 display on failed: %s\\n", esp_err_to_name(err));
+    }}
 }}"""
         )
         frag.setup.append("ssd1306_init();")

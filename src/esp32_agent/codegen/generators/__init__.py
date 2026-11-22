@@ -8,6 +8,9 @@ from .base import DeviceGenerator
 from .ble_gatt import BleGattGenerator
 from .camera import CameraGenerator
 from .bme280 import Bme280Generator
+from .bmp280 import Bmp280Generator
+from .ili9341 import Ili9341Generator
+from .sh1106 import Sh1106Generator
 from .mpu6050 import Mpu6050Generator
 from .ssd1306 import Ssd1306Generator
 from .st7789 import St7789Generator
@@ -21,10 +24,13 @@ GENERATORS: List[DeviceGenerator] = [
     Ssd1306Generator(),
     St7789Generator(),
     Bme280Generator(),
+    Bmp280Generator(),
     Mpu6050Generator(),
     BleGattGenerator(),
     CameraGenerator(),
     TouchGenerator(),
+    Ili9341Generator(),
+    Sh1106Generator(),
 ]
 
 

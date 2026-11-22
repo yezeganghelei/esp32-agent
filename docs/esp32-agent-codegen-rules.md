@@ -91,6 +91,23 @@ ProjectSpec (JSON)
 8. **警告**：引脚来自手填而非板卡、或存在未验证项时写 `frag.warnings`。
 9. **测试**：`tests/test_codegen_<device>.py` 至少覆盖生成内容关键字符串；复杂器件要求可编译。
 
+当前模板生成器（`generators/`）：
+
+- 总线级：GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire
+- 器件：`ws2812`、`ssd1306`、`st7789`、`ili9341`（`espressif/esp_lcd_ili9341`）、
+  `sh1106`（SSD1306 驱动 + 2 列 gap）、`bme280`、`bmp280`（`esp-idf-lib/bmp280`）、
+  `mpu6050`、`camera`（ESP-IDF 骨架）、`touch`（ESP32-S3）
+
+I2C 器件失败路径约定（实测 ESP-IDF 5.3 + ESP32-S3）：
+
+- OLED（SSD1306/SH1106）走 legacy `esp_lcd_new_panel_io_i2c` 时**不要设置
+  `.scl_speed_hz`**（设置会 abort），总线速率由 `i2c_param_config` 决定。
+- 传感器/显示初始化用 `if (err != ESP_OK) { printf(...); return; }`，
+  不要用 `ESP_ERROR_CHECK` 包住“器件可能不存在”的 init。
+- `espressif/bme280` 的 `i2c_bus` V2 首次创建时会打印
+  `i2c.master: this port has not been initialized`（V2 探测噪声），随后正常建 bus；
+  真正失败看 chip ID / `BME280 init failed`。
+
 ## 五、框架发射器规则
 
 ### ESP-IDF（`codegen/espidf.py::generate`）

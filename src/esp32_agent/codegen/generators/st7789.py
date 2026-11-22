@@ -9,7 +9,7 @@ from ..fragment import CodeFragment, GenerationContext
 
 class St7789Generator(DeviceGenerator):
     kind = "st7789"
-    aliases = ("ili9341",)
+    aliases = ()
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()

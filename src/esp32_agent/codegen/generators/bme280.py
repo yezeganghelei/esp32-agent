@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 from .base import DeviceGenerator
-from ._util import add_symbol, format_address, require_pin
+from ._util import add_symbol, format_address, resolve_pin
 from ..fragment import CodeFragment, GenerationContext
 
 
 class Bme280Generator(DeviceGenerator):
     kind = "bme280"
-    aliases = ("bmp280",)
+    aliases = ()
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        sda = require_pin(ctx.device, "sda")
-        scl = require_pin(ctx.device, "scl")
+        sda = resolve_pin(ctx, ctx.device, "sda", "i2c", ["sda"])
+        scl = resolve_pin(ctx, ctx.device, "scl", "i2c", ["scl", "sck"])
         sda_sym = add_symbol(ctx, frag, "sda", sda, "BME280")
         scl_sym = add_symbol(ctx, frag, "scl", scl, "BME280")
         address = format_address(ctx.device, 0x76)
@@ -40,8 +40,8 @@ class Bme280Generator(DeviceGenerator):
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
-        sda = require_pin(ctx.device, "sda")
-        scl = require_pin(ctx.device, "scl")
+        sda = resolve_pin(ctx, ctx.device, "sda", "i2c", ["sda"])
+        scl = resolve_pin(ctx, ctx.device, "scl", "i2c", ["scl", "sck"])
         sda_sym = add_symbol(ctx, frag, "sda", sda, "BME280")
         scl_sym = add_symbol(ctx, frag, "scl", scl, "BME280")
         address = format_address(ctx.device, 0x76)
@@ -50,6 +50,7 @@ class Bme280Generator(DeviceGenerator):
         # driver/i2c.h as well would conflict.
         frag.includes.extend(['#include "i2c_bus.h"', '#include "bme280.h"'])
         frag.globals.append("static bme280_handle_t s_bme280 = NULL;")
+        frag.globals.append("static int s_bme280_ready = 0;")
         frag.init_functions.append(
             f"""static void bme280_init(void) {{
     i2c_config_t conf = {{
@@ -70,13 +71,18 @@ class Bme280Generator(DeviceGenerator):
         printf("BME280 not found\\n");
         return;
     }}
-    ESP_ERROR_CHECK(bme280_default_init(s_bme280));
+    esp_err_t err = bme280_default_init(s_bme280);
+    if (err != ESP_OK) {{
+        printf("BME280 init failed: %s\\n", esp_err_to_name(err));
+        return;
+    }}
+    s_bme280_ready = 1;
 }}"""
         )
         frag.setup.append("bme280_init();")
         frag.loop.extend(
             [
-                "if (s_bme280) {",
+                "if (s_bme280_ready) {",
                 "    float t, p, h;",
                 "    bme280_read_temperature(s_bme280, &t);",
                 "    bme280_read_pressure(s_bme280, &p);",
