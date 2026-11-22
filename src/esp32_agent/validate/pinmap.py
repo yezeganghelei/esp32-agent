@@ -65,6 +65,30 @@ def _pin_current_ma(pin: PinAssignment) -> float:
     return 5.0
 
 
+def _board_entry_matches(pin: PinAssignment, entry: Dict) -> bool:
+    """Whether ``pin`` uses a board-reserved pin for its intended on-board role."""
+    bus = (pin.protocol_bus or "").strip().lower()
+    function = (pin.function or "").strip().upper()
+    device = (pin.device or "").strip().upper()
+
+    match_bus = {str(value).lower() for value in entry.get("match_bus", [])}
+    if bus and bus in match_bus:
+        return True
+
+    for key, value in (("match_function", function), ("match_device", device)):
+        tokens = [str(token).upper() for token in entry.get(key, [])]
+        if value and any(token in value for token in tokens):
+            return True
+    return False
+
+
+def _describe_pin(pin: PinAssignment) -> str:
+    parts = [
+        str(part) for part in (pin.function, pin.protocol_bus, pin.device) if part
+    ]
+    return " / ".join(parts) if parts else "this signal"
+
+
 class _Collector:
     def __init__(self) -> None:
         self.errors: List[Issue] = []
@@ -162,10 +186,27 @@ def validate_pinmap(spec: ProjectSpec, chip: Chip) -> ValidationReport:
     if spec.board:
         board = load_board(spec.board)
         if board:
-            for raw_gpio, reason in (board.get("reserved") or {}).items():
-                gpio = int(raw_gpio)
-                if gpio in seen:
-                    out.warn(gpio, "BOARD_RESERVED", f"GPIO{gpio} is reserved on {board.get('name', spec.board)}: {reason}")
+            board_name = board.get("name", spec.board)
+            for raw_gpio, entry in (board.get("reserved") or {}).items():
+                try:
+                    gpio = int(raw_gpio)
+                except (TypeError, ValueError):
+                    continue
+                pin = seen.get(gpio)
+                if pin is None:
+                    continue
+                if isinstance(entry, dict):
+                    if _board_entry_matches(pin, entry):
+                        continue
+                    reason = entry.get("reason", "an on-board function")
+                else:
+                    reason = str(entry)
+                out.warn(
+                    gpio,
+                    "BOARD_RESERVED",
+                    f"GPIO{gpio} is wired to {reason} on {board_name}; "
+                    f"using it as {_describe_pin(pin)} may conflict.",
+                )
 
     if current_ma > _MAX_CURRENT_MA:
         out.warn(

@@ -175,6 +175,9 @@ def _cmd_generate(args: argparse.Namespace) -> int:
             print("\n" + render_hints(hints), file=sys.stderr)
         return 1
 
+    for issue in report.warnings:
+        print(f"WARNING: {issue.message} ({issue.code})", file=sys.stderr)
+
     output = Path(args.output)
     if output.exists() and any(output.iterdir()) and not args.force:
         print(f"ERROR: {output} is not empty (use --force)", file=sys.stderr)
