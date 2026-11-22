@@ -1,0 +1,6 @@
+{
+  "target": "esp32s3",
+  "framework": "espidf",
+  "name": "idf_partition_table",
+  "pins": []
+}
