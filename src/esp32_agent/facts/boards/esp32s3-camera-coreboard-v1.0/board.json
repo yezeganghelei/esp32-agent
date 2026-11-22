@@ -1,0 +1,507 @@
+{
+  "board": "esp32s3-camera-coreboard-v1.0",
+  "name": "ESP32-S3-Camera N16R8",
+  "target": "esp32s3",
+  "module": "ESP32-S3-WROOM-1-N16R8",
+  "flash_size_mb": 16,
+  "psram_mb": 8,
+  "psram_mode": "oct",
+  "pin_functions": {
+    "0": [
+      "Boot"
+    ],
+    "1": [
+      "ADC1_CH0",
+      "T1"
+    ],
+    "2": [
+      "ADC1_CH1",
+      "LED ON",
+      "T2"
+    ],
+    "3": [
+      "ADC1_CH2",
+      "JTAG EN",
+      "T3"
+    ],
+    "4": [
+      "ADC1_CH3",
+      "CAM_SIOD",
+      "T4"
+    ],
+    "5": [
+      "ADC1_CH4",
+      "CAM_SIOC",
+      "T5"
+    ],
+    "6": [
+      "ADC1_CH5",
+      "CAM_VYSNC",
+      "T6"
+    ],
+    "7": [
+      "ADC1_CH6",
+      "CAM_HREF"
+    ],
+    "8": [
+      "ADC1_CH7",
+      "CAM_Y4",
+      "T8"
+    ],
+    "9": [
+      "ADC1_CH8",
+      "CAM_Y3",
+      "T9"
+    ],
+    "10": [
+      "ADC1_CH9",
+      "CAM_Y5",
+      "T10"
+    ],
+    "11": [
+      "ADC2_CHO",
+      "CAM_Y2",
+      "T11"
+    ],
+    "12": [
+      "ADC2_CH1",
+      "CAM_Y6",
+      "T12"
+    ],
+    "13": [
+      "ADC2_CH2",
+      "CAM_PCLK",
+      "T13"
+    ],
+    "14": [
+      "ADC2_CH3",
+      "T14"
+    ],
+    "15": [
+      "ADC2_CH4",
+      "CAM_XCLK",
+      "UORTS"
+    ],
+    "16": [
+      "ADC2_CH5",
+      "CAM_Y9",
+      "UOCTS"
+    ],
+    "17": [
+      "ADC2_CH6",
+      "CAM_Y8",
+      "U1TXD"
+    ],
+    "18": [
+      "ADC2_CH7",
+      "CAM_Y7",
+      "U1RXD"
+    ],
+    "19": [
+      "ADC2_CH8",
+      "U1RTS",
+      "USB_D+"
+    ],
+    "20": [
+      "ADC2_CH9",
+      "U1CTS",
+      "USB_D-"
+    ],
+    "35": [
+      "PSRAM"
+    ],
+    "36": [
+      "PSRAM"
+    ],
+    "37": [
+      "PSRAM"
+    ],
+    "38": [
+      "SD_CMD"
+    ],
+    "39": [
+      "MTCK",
+      "SD_CLK"
+    ],
+    "40": [
+      "MTDO",
+      "SD_DATA"
+    ],
+    "41": [
+      "MTDI"
+    ],
+    "42": [
+      "MTMS"
+    ],
+    "43": [
+      "LED TX",
+      "UOTXD"
+    ],
+    "44": [
+      "LED RX",
+      "UORXD"
+    ],
+    "45": [
+      "VSPI"
+    ],
+    "46": [
+      "LOG"
+    ],
+    "48": [
+      "WS2812"
+    ]
+  },
+  "reserved": {
+    "15": {
+      "reason": "the camera/DVP signal XCLK",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "XCLK",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "4": {
+      "reason": "the camera/DVP signal SIOD",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "SIOD",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "5": {
+      "reason": "the camera/DVP signal SIOC",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "SIOC",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "11": {
+      "reason": "the camera/DVP signal Y2",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y2",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "9": {
+      "reason": "the camera/DVP signal Y3",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y3",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "8": {
+      "reason": "the camera/DVP signal Y4",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y4",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "10": {
+      "reason": "the camera/DVP signal Y5",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y5",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "12": {
+      "reason": "the camera/DVP signal Y6",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y6",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "18": {
+      "reason": "the camera/DVP signal Y7",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y7",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "17": {
+      "reason": "the camera/DVP signal Y8",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y8",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "6": {
+      "reason": "the camera/DVP signal VSYNC",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "VSYNC",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "16": {
+      "reason": "the camera/DVP signal Y9",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "Y9",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "7": {
+      "reason": "the camera/DVP signal HREF",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "HREF",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "13": {
+      "reason": "the camera/DVP signal PCLK",
+      "match_bus": [
+        "camera",
+        "dvp"
+      ],
+      "match_function": [
+        "PCLK",
+        "CAMERA",
+        "DVP",
+        "CSI"
+      ]
+    },
+    "2": {
+      "reason": "the on-board LED",
+      "match_function": [
+        "LED"
+      ]
+    },
+    "38": {
+      "reason": "the SD card CMD line",
+      "match_bus": [
+        "sdmmc",
+        "sd"
+      ],
+      "match_function": [
+        "SD",
+        "SDMMC",
+        "SD_CMD"
+      ]
+    },
+    "39": {
+      "reason": "the SD card CLK line",
+      "match_bus": [
+        "sdmmc",
+        "sd"
+      ],
+      "match_function": [
+        "SD",
+        "SDMMC",
+        "SD_CLK"
+      ]
+    },
+    "40": {
+      "reason": "the SD card DATA line",
+      "match_bus": [
+        "sdmmc",
+        "sd"
+      ],
+      "match_function": [
+        "SD",
+        "SDMMC",
+        "SD_DATA"
+      ]
+    },
+    "48": {
+      "reason": "the on-board WS2812/RGB LED data line",
+      "match_bus": [
+        "ws2812",
+        "neopixel"
+      ],
+      "match_device": [
+        "WS2812",
+        "NEOPIXEL",
+        "RGB",
+        "LED"
+      ],
+      "match_function": [
+        "WS2812",
+        "NEOPIXEL",
+        "RGB",
+        "LED"
+      ]
+    },
+    "0": {
+      "reason": "the BOOT/download button and GPIO0 boot strapping",
+      "match_function": [
+        "BOOT",
+        "BUTTON",
+        "KEY"
+      ]
+    },
+    "19": {
+      "reason": "native USB (USB Serial/JTAG / OTG)",
+      "match_function": [
+        "USB"
+      ]
+    },
+    "20": {
+      "reason": "native USB (USB Serial/JTAG / OTG)",
+      "match_function": [
+        "USB"
+      ]
+    },
+    "43": {
+      "reason": "UART0 console TX",
+      "match_function": [
+        "TX",
+        "TXD",
+        "UART_TX"
+      ]
+    },
+    "44": {
+      "reason": "UART0 console RX",
+      "match_function": [
+        "RX",
+        "RXD",
+        "UART_RX"
+      ]
+    }
+  },
+  "onboard": {
+    "camera": {
+      "interface": "DVP",
+      "xclk": 15,
+      "siod": 4,
+      "sioc": 5,
+      "y2": 11,
+      "y3": 9,
+      "y4": 8,
+      "y5": 10,
+      "y6": 12,
+      "y7": 18,
+      "y8": 17,
+      "vsync": 6,
+      "y9": 16,
+      "href": 7,
+      "pclk": 13,
+      "model_hint": "CAMERA_MODEL_ESP32S3_EYE"
+    },
+    "i2c_camera": {
+      "sda": 4,
+      "scl": 5
+    },
+    "sdcard": {
+      "interface": "SDMMC",
+      "nets": {
+        "cmd": "SD_HOST_CMD",
+        "clk": "SD_HOST_CLK",
+        "data": "SD_HOST_DATA"
+      },
+      "note": "SD card socket (SDMMC); verify bus width against the schematic.",
+      "pins": {
+        "cmd": 38,
+        "clk": 39,
+        "data": 40
+      }
+    },
+    "rgb_led": {
+      "type": "ws2812",
+      "gpio": 48
+    },
+    "led": {
+      "gpio": 2,
+      "note": "on-board LED"
+    },
+    "boot_button": {
+      "gpio": 0
+    },
+    "usb_native": {
+      "pins": [
+        19,
+        20
+      ]
+    },
+    "uart0": {
+      "tx": 43,
+      "rx": 44
+    }
+  },
+  "notes": [
+    "Auto-generated by scripts/generate_board_profile.py; review against the schematic.",
+    "Only values found in the PDF text layer are emitted; unlisted header pins are power/GND or unverified.",
+    "Module/flash/PSRAM variant prefers the PDF filename; verify against the physical module marking.",
+    "Pin functions were OCR'd from image-based pinout PDF(s); verify against the drawing.",
+    "Generated 2026-11-22T07:19:44Z"
+  ],
+  "sources": [
+    "ESP32-S3-Camera_N16R8_Pinout.pdf",
+    "ESP32-S3-Camera_N16R8_Schematic.pdf",
+    "ESP32-S3-Camera_N16R8_Pinout.pdf",
+    "ESP32-S3-Camera_N16R8_Schematic.pdf"
+  ]
+}
