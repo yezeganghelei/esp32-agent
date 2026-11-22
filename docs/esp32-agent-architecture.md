@@ -292,10 +292,22 @@ esp32-agent/
 │   │   ├── ssd1306-s3.json
 │   │   └── ble-gatt-s3.json        # BLE GATT codegen spec
 │   ├── esp-idf/
+│   │   ├── ble-gatt/               # ESP-IDF NimBLE GATT
+│   │   ├── camera-bringup/         # ESP-IDF 摄像头 bring-up
+│   │   ├── chipinfo/               # ESP-IDF 芯片信息
 │   │   ├── meminfo/                # ESP-IDF 内存/Flash 自检
-│   │   ├── ws2812-orange/          # ESP-IDF WS2812
-│   │   └── ble-gatt/               # ESP-IDF NimBLE GATT
+│   │   ├── partition-table/        # ESP-IDF 分区表
+│   │   ├── webcamera/              # ESP-IDF 摄像头 + SoftAP + MJPEG
+│   │   ├── wifi-softap/            # ESP-IDF SoftAP + HTTP
+│   │   └── ws2812-orange/          # ESP-IDF WS2812
 │   ├── arduino/
+│   │   ├── ble-gatt/               # Arduino Bluedroid GATT
+│   │   ├── camera-bringup/         # Arduino 摄像头 bring-up
+│   │   ├── chipinfo/               # Arduino 芯片信息
+│   │   ├── meminfo/                # Arduino 内存信息
+│   │   ├── partition-table/        # Arduino 分区表
+│   │   ├── webcamera/              # Arduino 摄像头 + SoftAP + MJPEG
+│   │   ├── wifi-softap/            # Arduino SoftAP + HTTP
 │   │   └── ws2812-orange/          # Arduino WS2812
 │   └── generated/                  # 本地生成（gitignored）
 ├── src/esp32_agent/

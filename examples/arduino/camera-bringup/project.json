@@ -1,0 +1,7 @@
+{
+  "target": "esp32s3",
+  "framework": "arduino",
+  "board": "esp32s3-camera-coreboard-v1.0",
+  "name": "camera_bringup",
+  "pins": []
+}

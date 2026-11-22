@@ -81,11 +81,23 @@
 |------|------|------|
 | `examples/esp-idf/meminfo` | ESP-IDF | 编译 + 真机运行 |
 | `examples/esp-idf/ws2812-orange` | ESP-IDF | 编译 + 真机运行 |
-| `examples/arduino/ws2812-orange` | Arduino | 编译 + 真机运行 |
 | `examples/esp-idf/ble-gatt` | ESP-IDF NimBLE | 编译 + 真机广播 |
+| `examples/arduino/ws2812-orange` | Arduino | 编译 + 烧录 + 串口 + LED 目视通过 |
+| `examples/arduino/ble-gatt` | Arduino Bluedroid | 编译 + 烧录 + 扫描/连接/读写 |
+| `examples/arduino/chipinfo` | Arduino | 编译 + 烧录 + 串口通过 |
+| `examples/arduino/meminfo` | Arduino | 编译 + 烧录 + 串口通过 |
+| `examples/arduino/partition-table` | Arduino | 编译 + 烧录 + 串口通过 |
+| `examples/arduino/wifi-softap` | Arduino | 编译 + 烧录 + AP/HTTP 启动 |
+| `examples/arduino/camera-bringup` | Arduino | 编译/烧录；摄像头硬件未响应 |
+| `examples/arduino/webcamera` | Arduino | 编译/烧录；AP/HTTP 通过；摄像头未响应 |
 | `examples/specs/ble-gatt-s3.json` | Codegen spec | 生成 Arduino/IDF BLE 工程 |
 
 > BLE 已接入 `codegen`（`ble_gatt`）；`examples/esp-idf/ble-gatt` 保留为手写参考示例。
+>
+> 摄像头相关：2026-11-22 当前板上 SCCB 无响应，Arduino 与 ESP-IDF 原版均返回
+> `ESP_ERR_NOT_SUPPORTED`；需检查摄像头 FPC/供电后再验收。
+>
+> 待人工确认项见 `docs/adr/0005-arduino-counterparts-and-manual-confirmation.md`。
 
 ---
 

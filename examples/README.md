@@ -12,5 +12,9 @@
 ESP-IDF 用 `CMakeLists.txt` + `sdkconfig.defaults`，Arduino 用 `.ino`，
 MicroPython 未来用 `main.py`。
 
+当前 `esp-idf/` 与 `arduino/` 都包含：`ble-gatt`、`camera-bringup`、
+`chipinfo`、`meminfo`、`partition-table`、`webcamera`、`wifi-softap`、
+`ws2812-orange`。Arduino BLE 使用核心自带的 Bluedroid（非 NimBLE）。
+
 入库示例是人工维护的参考实现，codegen **不会**读取它们；
 生成工程由 `esp32-agent generate <spec> -o examples/generated/<framework>/<name>` 产出。

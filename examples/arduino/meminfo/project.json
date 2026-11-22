@@ -1,0 +1,6 @@
+{
+  "target": "esp32s3",
+  "framework": "arduino",
+  "name": "meminfo",
+  "pins": []
+}
