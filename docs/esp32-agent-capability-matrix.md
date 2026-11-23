@@ -106,6 +106,7 @@
 | GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire / WS2812 | 生成器已实现；8/8 已部署并串口运行通过（COM5，MicroPython v1.29.0） |
 | SSD1306 / SH1106 / ST7789 / ILI9341 | 生成器 + 纯 Python 驱动；无屏，OLED 优雅失败、SPI 显示 `init OK`；功能 `未验证` |
 | BME280 / BMP280 / MPU6050 | 生成器 + 驱动；无传感器，`init failed`（优雅失败）；功能 `未验证` |
+| Touch | `machine.TouchPad`；CH4/5/6 raw 已真机读取；触摸动作 `未验证` |
 | WiFi SoftAP | curated 示例；AP + HTTP `200` 已真机验证 |
 | BLE GATT | curated 示例；扫描/连接/读/写已真机验证 |
 | Camera / Webcam | 标准 MicroPython 不支持；保留 IDF/Arduino |

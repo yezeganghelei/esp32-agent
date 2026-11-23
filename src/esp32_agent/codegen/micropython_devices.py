@@ -175,6 +175,37 @@ def _mpu6050(ctx: GenerationContext) -> CodeFragment:
     return frag
 
 
+def _touch(ctx: GenerationContext) -> CodeFragment:
+    frag = CodeFragment()
+    channels = (ctx.device.params or {}).get("channels", [4, 5, 6])
+    if not isinstance(channels, (list, tuple)):
+        raise ValueError("touch params.channels must be a list")
+    channel_tuple = "(" + ", ".join(str(int(c)) for c in channels) + ",)"
+    frag.globals.append("touch_pads = []")
+    frag.setup.extend(
+        [
+            f"for channel in {channel_tuple}:",
+            "    try:",
+            "        touch_pads.append((channel, machine.TouchPad(machine.Pin(channel))))",
+            "    except Exception as exc:",
+            '        print("TouchPad channel %d init failed:" % channel, exc)',
+        ]
+    )
+    frag.setup.append('print("Touch pads:", len(touch_pads))')
+    frag.loop.extend(
+        [
+            "if touch_pads:",
+            "    for channel, pad in touch_pads:",
+            "        try:",
+            '            print("touch CH%d raw=%d" % (channel, pad.read()))',
+            "        except Exception as exc:",
+            '            print("touch CH%d read failed:" % channel, exc)',
+            "time.sleep_ms(500)",
+        ]
+    )
+    return frag
+
+
 _BUILDERS = {
     "ssd1306": lambda ctx: _ssd1306(ctx, "ssd1306"),
     "sh1106": lambda ctx: _ssd1306(ctx, "sh1106"),
@@ -183,6 +214,7 @@ _BUILDERS = {
     "bme280": lambda ctx: _bme280(ctx, "bme280"),
     "bmp280": lambda ctx: _bme280(ctx, "bmp280"),
     "mpu6050": _mpu6050,
+    "touch": _touch,
 }
 
 

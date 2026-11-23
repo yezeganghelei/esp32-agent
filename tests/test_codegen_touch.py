@@ -30,11 +30,14 @@ def test_touch_requires_channels():
         generate_project_result(_spec(), CHIP)
 
 
-def test_touch_arduino_rejected():
+def test_touch_arduino():
     spec = ProjectSpec(
         target="esp32s3",
         framework="arduino",
-        devices=[DeviceSpec(kind="touch", params={"channels": [1]})],
+        devices=[DeviceSpec(kind="touch", params={"channels": [1, 2]})],
     )
-    with pytest.raises(ValueError):
-        generate_project_result(spec, CHIP)
+    result = generate_project_result(spec, CHIP)
+    main = result.files["src/main.cpp"]
+    assert "touchRead(1)" in main
+    assert "touchRead(2)" in main
+    assert "touch CH1 raw=" in main

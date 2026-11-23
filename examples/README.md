@@ -17,5 +17,19 @@ MicroPython 未来用 `main.py`。
 `chipinfo`、`meminfo`、`partition-table`、`webcamera`、`wifi-softap`、
 `ws2812-orange`。Arduino BLE 使用核心自带的 Bluedroid（非 NimBLE）。
 
+## 计数与两类目录
+
+- `generated/<framework>/<name>/`：同一批 **16 个 batch spec** 的输出，当前
+  `espidf` / `arduino` / `micropython` 均为 **16/16/16**（gitignored）。
+  - `generated/arduino` 是 **PlatformIO** 工程（`platformio.ini` + `src/main.cpp`），
+    不是 curated `.ino`；`examples/arduino` 才是 Arduino CLI 示例。
+  - `generated/micropython` 的 `touch_demo` 使用 `machine.TouchPad`。
+- `examples/<framework>/`：人工 curated 应用示例，**不是** batch 输出：
+  - `esp-idf` 8、`arduino` 8、`micropython` 2（`wifi-softap`、`ble-gatt`）。
+  - Camera/Webcam 只保留 ESP-IDF/Arduino；MicroPython 标准固件无相机绑定。
+- `specs/`：19 个输入 = 16 个 batch spec + 3 个 seed
+  （`ble-gatt-s3.json`、`camera-qvga.json`、`ssd1306-s3.json`）。
+  seed 用于 curated/手动工程，不计入 generated 的 16。
+
 入库示例是人工维护的参考实现，codegen **不会**读取它们；
 生成工程由 `esp32-agent generate <spec> -o examples/generated/<framework>/<name>` 产出。

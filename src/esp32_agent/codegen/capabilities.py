@@ -33,6 +33,7 @@ MICROPYTHON_DEVICES = {
     "bme280",
     "bmp280",
     "mpu6050",
+    "touch",
 }
 
 

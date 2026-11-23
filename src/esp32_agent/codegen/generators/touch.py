@@ -91,10 +91,21 @@ static void touch_read_test(void) {{
         return frag
 
     def arduino(self, ctx: GenerationContext) -> CodeFragment:
-        raise ValueError(
-            "touch codegen currently supports ESP-IDF only; "
-            "use touchRead() manually for Arduino"
+        channels = self._resolved(ctx)
+        frag = CodeFragment()
+        frag.loop.append(
+            "// Capacitive touch channels: "
+            + ", ".join(str(channel) for channel in channels)
         )
+        for channel in channels:
+            frag.loop.append(
+                f'Serial.printf("touch CH{channel} raw=%d\\n", touchRead({channel}));'
+            )
+        frag.loop.append("delay(500);")
+        frag.references.append(
+            "skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md"
+        )
+        return frag
 
     def references(self) -> List[str]:
         return ["skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md"]

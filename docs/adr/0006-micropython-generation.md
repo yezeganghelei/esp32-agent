@@ -87,8 +87,10 @@
 - 新增驱动：`ssd1306.py`（micropython-lib，MIT）、`bme280.py`
   （robert-hh/BME280，MIT，兼容 BMP280）、`sh1106.py`、`st7789.py`、
   `ili9341.py`、`mpu6050.py`（本项目实现）。
-- 生成器支持：ssd1306、sh1106、st7789、ili9341、bme280、bmp280、mpu6050；
-  驱动写入生成工程的 `lib/`。
+- 生成器支持：ssd1306、sh1106、st7789、ili9341、bme280、bmp280、mpu6050、
+  touch；驱动写入生成工程的 `lib/`（touch 无驱动）。
+- `touch_demo` 使用 `machine.TouchPad(machine.Pin(channel))`，已在 COM5
+  读到 CH4/5/6 raw 值；至此 generated 三框架均为 16/16/16。
 - 生成并部署 7 个工程，真机结果：
   - SSD1306/SH1106：无 OLED，I2C `init failed`（优雅失败，无 Traceback）；
   - ST7789/ILI9341：SPI 初始化/驱动 `init OK`（无屏幕，功能未验证）；

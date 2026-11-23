@@ -134,6 +134,7 @@ def test_micropython_rejects_unsupported_device():
         ("bme280", {"sda": 8, "scl": 9}, {"address": 118}, ["lib/bme280.py"], ["BME280", "read_compensated_data"]),
         ("bmp280", {"sda": 8, "scl": 9}, {"address": 118}, ["lib/bme280.py", "lib/bmp280.py"], ["BMP280", "read_compensated_data"]),
         ("mpu6050", {"sda": 8, "scl": 9}, {"address": 104}, ["lib/mpu6050.py"], ["MPU6050", "read_accel"]),
+        ("touch", {}, {"channels": [4, 5, 6]}, [], ["machine.TouchPad", "touch CH%d raw="]),
     ],
 )
 def test_micropython_p2_devices(kind, pins, params, drivers, markers):
@@ -149,6 +150,8 @@ def test_micropython_p2_devices(kind, pins, params, drivers, markers):
         assert driver in result.files
     for marker in markers:
         assert marker in main
+    if kind == "touch":
+        assert "Touch pads:" in main
 
 
 def test_device_specs_generate_micropython():
@@ -160,6 +163,7 @@ def test_device_specs_generate_micropython():
         "bme280_demo",
         "bmp280_demo",
         "mpu6050_demo",
+        "touch_demo",
     )
     for name in names:
         data = json.loads((ROOT / "examples" / "specs" / f"{name}.json").read_text(encoding="utf-8"))
@@ -167,7 +171,8 @@ def test_device_specs_generate_micropython():
         spec.framework = "micropython"
         result = generate_project_result(spec, CHIP)
         assert "main.py" in result.files, name
-        assert any(path.startswith("lib/") for path in result.files), name
+        if name != "touch_demo":
+            assert any(path.startswith("lib/") for path in result.files), name
 
 SIMPLE_SPECS = (
     "gpio_demo",
