@@ -142,7 +142,7 @@ def _render_readme(
                 "Flash an ESP32-S3 SPIRAM OCT MicroPython firmware, then copy and run:",
                 "",
                 "```powershell",
-                "python -m mpremote connect COM5 fs cp main.py :main.py",
+                "python -m mpremote connect COM5 fs cp -r . :",
                 "python -m mpremote connect COM5 reset",
                 "```",
             ]

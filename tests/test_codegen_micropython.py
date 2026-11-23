@@ -117,11 +117,57 @@ def test_micropython_rejects_unsupported_device():
     spec = ProjectSpec(
         target="esp32s3",
         framework="micropython",
-        name="sensor",
-        devices=[DeviceSpec(kind="bme280", pins={"sda": 8, "scl": 9})],
+        name="camera",
+        devices=[DeviceSpec(kind="camera", pins={})],
     )
     with pytest.raises(UnsupportedCapabilityError):
         generate_project_result(spec, CHIP)
+
+
+@pytest.mark.parametrize(
+    "kind,pins,params,drivers,markers",
+    [
+        ("ssd1306", {"sda": 8, "scl": 9}, {"address": 60}, ["lib/ssd1306.py"], ["SSD1306_I2C", "SSD1306 init failed"]),
+        ("sh1106", {"sda": 8, "scl": 9}, {"address": 60}, ["lib/sh1106.py"], ["SH1106_I2C", "SH1106 init failed"]),
+        ("st7789", {"mosi": 11, "sclk": 12, "cs": 10, "dc": 9, "rst": 8, "bl": 7}, {"width": 240, "height": 320}, ["lib/st7789.py"], ["ST7789", "ST7789 init failed"]),
+        ("ili9341", {"mosi": 11, "sclk": 12, "cs": 10, "dc": 9, "rst": 8, "bl": 7}, {"width": 240, "height": 320}, ["lib/ili9341.py"], ["ILI9341", "ILI9341 init failed"]),
+        ("bme280", {"sda": 8, "scl": 9}, {"address": 118}, ["lib/bme280.py"], ["BME280", "read_compensated_data"]),
+        ("bmp280", {"sda": 8, "scl": 9}, {"address": 118}, ["lib/bme280.py", "lib/bmp280.py"], ["BMP280", "read_compensated_data"]),
+        ("mpu6050", {"sda": 8, "scl": 9}, {"address": 104}, ["lib/mpu6050.py"], ["MPU6050", "read_accel"]),
+    ],
+)
+def test_micropython_p2_devices(kind, pins, params, drivers, markers):
+    spec = ProjectSpec(
+        target="esp32s3",
+        framework="micropython",
+        name=kind,
+        devices=[DeviceSpec(kind=kind, pins=pins, params=params)],
+    )
+    result = generate_project_result(spec, CHIP)
+    main = result.files["main.py"]
+    for driver in drivers:
+        assert driver in result.files
+    for marker in markers:
+        assert marker in main
+
+
+def test_device_specs_generate_micropython():
+    names = (
+        "ssd1306_demo",
+        "sh1106_demo",
+        "st7789_demo",
+        "ili9341_demo",
+        "bme280_demo",
+        "bmp280_demo",
+        "mpu6050_demo",
+    )
+    for name in names:
+        data = json.loads((ROOT / "examples" / "specs" / f"{name}.json").read_text(encoding="utf-8"))
+        spec = ProjectSpec.from_dict(data)
+        spec.framework = "micropython"
+        result = generate_project_result(spec, CHIP)
+        assert "main.py" in result.files, name
+        assert any(path.startswith("lib/") for path in result.files), name
 
 SIMPLE_SPECS = (
     "gpio_demo",

@@ -1,6 +1,6 @@
-# ADR-0006: MicroPython 作为第三框架（P1：总线/GPIO/WS2812）
+# ADR-0006: MicroPython 作为第三框架（P1–P3）
 
-- Status: Accepted (P1)
+- Status: Accepted (P1–P3)
 - Date: 2026-11-22
 - Related: `src/esp32_agent/codegen/micropython.py`、`docs/esp32-agent-codegen-rules.md`、`docs/esp32-agent-capability-matrix.md`
 
@@ -79,3 +79,42 @@
     - ws2812: `WS2812 RGB(0,255,0)` + `LED=on`（串口；LED 目视待确认）
   - 首次 460800 写入未完成导致 `invalid header`，改用 115200 后成功；
     板子最后运行的是 `ws2812_demo/main.py`。
+
+## P2/P3 Update
+
+### P2：显示/传感器
+
+- 新增驱动：`ssd1306.py`（micropython-lib，MIT）、`bme280.py`
+  （robert-hh/BME280，MIT，兼容 BMP280）、`sh1106.py`、`st7789.py`、
+  `ili9341.py`、`mpu6050.py`（本项目实现）。
+- 生成器支持：ssd1306、sh1106、st7789、ili9341、bme280、bmp280、mpu6050；
+  驱动写入生成工程的 `lib/`。
+- 生成并部署 7 个工程，真机结果：
+  - SSD1306/SH1106：无 OLED，I2C `init failed`（优雅失败，无 Traceback）；
+  - ST7789/ILI9341：SPI 初始化/驱动 `init OK`（无屏幕，功能未验证）；
+  - BME280/BMP280/MPU6050：无传感器，`init failed`（优雅失败）。
+- 关键修正：`machine.SPI(2)` 在 ESP32-S3 SPIRAM OCT 固件上会导致 WDT；
+  生成代码改用 `machine.SPI(1)`（10 MHz）后显示初始化通过。
+- 限制：当前没有真实 OLED/LCD/sensor，P2 功能验收仍为 `未验证`；
+  `bmp280.py` 复用 BME280 驱动（温压可用，湿度不适用）。
+
+### P3：WiFi/BLE
+
+- 新增 curated MicroPython 示例：
+  - `examples/micropython/wifi-softap`：`network` SoftAP + socket HTTP；
+  - `examples/micropython/ble-gatt`：`bluetooth` GATT（0xFFE0/0xFFE1）。
+- 真机验证（COM5）：
+  - WiFi：SoftAP `192.168.4.1`；主机加入 AP 后 `GET /` 返回 `HTTP 200`，
+    页面 286 字节；随后恢复主机 Wi-Fi；
+  - BLE：主机扫描到 `ESP32-S3-BLE`（`68:B6:B3:20:B4:92`，RSSI -55），
+    连接、读取 `Hello from ESP32-S3`、写入成功。
+- P3 的 WiFi/BLE 是应用级 curated 示例，暂未加入 `ble_gatt` 的 MicroPython
+  器件生成器；相机/Webcam 继续不提供 MicroPython 版本。
+
+### P2/P3 限制
+
+- P2 只证明生成、部署、初始化和缺器件优雅失败；真实显示/传感器功能 `未验证`。
+- P3 WiFi/BLE 已真机验证；HTTP 客户端测试临时切换了主机 Wi-Fi（已恢复）。
+- `esp32-agent build/flash/monitor` 的 MicroPython 集成仍属 Phase 5；
+  当前使用 `esptool` + `mpremote`。
+- 相机/Webcam 仍保留 IDF/Arduino；MicroPython 标准固件无 `esp32-camera`。

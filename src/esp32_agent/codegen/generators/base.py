@@ -24,7 +24,9 @@ class DeviceGenerator:
         raise NotImplementedError
 
     def micropython(self, ctx: GenerationContext) -> CodeFragment:
-        raise NotImplementedError
+        from ..micropython_devices import build_fragment
+
+        return build_fragment(self.kind, ctx)
 
     def references(self) -> List[str]:
         return []

@@ -23,7 +23,17 @@ class UnsupportedCapabilityError(ValueError):
 
 
 MICROPYTHON_BUSES = set(RAW_BUSES)
-MICROPYTHON_DEVICES = {"ws2812", "neopixel"}
+MICROPYTHON_DEVICES = {
+    "ws2812",
+    "neopixel",
+    "ssd1306",
+    "sh1106",
+    "st7789",
+    "ili9341",
+    "bme280",
+    "bmp280",
+    "mpu6050",
+}
 
 
 def supported_capabilities(framework: str = "") -> List[str]:

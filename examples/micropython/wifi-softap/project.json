@@ -1,0 +1,6 @@
+{
+  "target": "esp32s3",
+  "framework": "micropython",
+  "name": "wifi_softap",
+  "pins": []
+}

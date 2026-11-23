@@ -158,4 +158,6 @@ def generate(spec: ProjectSpec, chip: Chip) -> Dict[str, str]:
         lines.append("    time.sleep_ms(2000)")
     lines.append("")
 
-    return {"main.py": "\n".join(lines)}
+    files: Dict[str, str] = {"main.py": "\n".join(lines)}
+    files.update(fragment.micropython_files)
+    return files
