@@ -23,5 +23,8 @@ class DeviceGenerator:
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
         raise NotImplementedError
 
+    def micropython(self, ctx: GenerationContext) -> CodeFragment:
+        raise NotImplementedError
+
     def references(self) -> List[str]:
         return []

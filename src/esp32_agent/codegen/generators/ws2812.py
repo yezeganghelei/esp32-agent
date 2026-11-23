@@ -85,5 +85,20 @@ class Ws2812Generator(DeviceGenerator):
         )
         return frag
 
+    def micropython(self, ctx: GenerationContext) -> CodeFragment:
+        frag = CodeFragment()
+        gpio = _data_pin(ctx.device)
+        r, g, b = _color(ctx.device)
+        frag.includes.append("import neopixel")
+        frag.globals.append(f"ws2812 = neopixel.NeoPixel(machine.Pin({gpio}), 1)")
+        frag.setup.append(f"ws2812[0] = ({r}, {g}, {b})")
+        frag.setup.append("ws2812.write()")
+        frag.setup.append(f'print("WS2812 RGB({r},{g},{b})")')
+        frag.loop.extend(["time.sleep(2)", 'print("LED=on")'])
+        frag.references.append(
+            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+        )
+        return frag
+
     def references(self) -> List[str]:
         return ["skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"]

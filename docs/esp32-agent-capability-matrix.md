@@ -99,6 +99,18 @@
 >
 > 待人工确认项见 `docs/adr/0005-arduino-counterparts-and-manual-confirmation.md`。
 
+### 1.6 MicroPython（P1）
+
+| 能力 | 状态 |
+|---|---|
+| GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire / WS2812 | 生成器已实现；8/8 已部署并串口运行通过（COM5，MicroPython v1.29.0） |
+| OLED / LCD / BME280 / BMP280 / MPU6050 | Phase 2，尚未实现 |
+| WiFi SoftAP / BLE GATT | Phase 3，尚未实现 |
+| Camera / Webcam | 标准 MicroPython 不支持；保留 IDF/Arduino |
+| CLI build/flash/monitor | Phase 5；当前用 `esptool` + `mpremote` |
+
+详见 `docs/adr/0006-micropython-generation.md`。
+
 ---
 
 ## 二、Skill 类型支持矩阵

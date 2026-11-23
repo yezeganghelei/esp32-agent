@@ -27,6 +27,7 @@ class CodeFragment:
     loop: List[str] = field(default_factory=list)
     init_functions: List[str] = field(default_factory=list)
     platformio_libs: List[str] = field(default_factory=list)
+    micropython_libs: List[str] = field(default_factory=list)
     idf_components: List[str] = field(default_factory=list)
     idf_requires: List[str] = field(default_factory=list)
     sdkconfig: List[str] = field(default_factory=list)
@@ -44,6 +45,7 @@ class CodeFragment:
             out.loop.extend(fragment.loop)
             out.init_functions.extend(fragment.init_functions)
             out.platformio_libs.extend(fragment.platformio_libs)
+            out.micropython_libs.extend(fragment.micropython_libs)
             out.idf_components.extend(fragment.idf_components)
             out.idf_requires.extend(fragment.idf_requires)
             out.sdkconfig.extend(fragment.sdkconfig)
@@ -57,6 +59,7 @@ class CodeFragment:
             "loop",
             "init_functions",
             "platformio_libs",
+            "micropython_libs",
             "idf_components",
             "idf_requires",
             "sdkconfig",

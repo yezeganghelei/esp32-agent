@@ -8,7 +8,7 @@ from typing import Dict, List
 from ..facts.loader import load_board
 from ..models import Chip, ProjectSpec
 from ..skills.specs import has_spec, spec_reference_path
-from . import arduino, common, espidf
+from . import arduino, common, espidf, micropython
 from .capabilities import (
     UnsupportedCapabilityError,
     find_unsupported,
@@ -26,8 +26,8 @@ __all__ = [
 ]
 
 
-def _strip_unsupported(spec: ProjectSpec) -> ProjectSpec:
-    supported = set(supported_capabilities())
+def _strip_unsupported(spec: ProjectSpec, framework: str) -> ProjectSpec:
+    supported = set(supported_capabilities(framework))
     pins = [
         pin
         for pin in spec.pins
@@ -43,7 +43,7 @@ def _metadata(spec: ProjectSpec, chip: Chip):
     symbols = common.pin_symbols(spec.pins)
     references: List[str] = []
     warnings: List[str] = []
-    dependencies = {"arduino": [], "espidf": []}
+    dependencies = {"arduino": [], "espidf": [], "micropython": []}
     for device in spec.devices:
         generator = generator_for(device)
         if generator is None:
@@ -53,9 +53,12 @@ def _metadata(spec: ProjectSpec, chip: Chip):
         if spec.framework == "espidf":
             fragment = generator.espidf(context)
             dependencies["espidf"].extend(fragment.idf_components)
-        else:
+        elif spec.framework == "arduino":
             fragment = generator.arduino(context)
             dependencies["arduino"].extend(fragment.platformio_libs)
+        else:
+            fragment = generator.micropython(context)
+            dependencies["micropython"].extend(fragment.micropython_libs)
         warnings.extend(fragment.warnings)
         references.extend(fragment.references)
     return references, warnings, dependencies
@@ -66,9 +69,11 @@ def generate_project_result(
     chip: Chip,
     allow_unsupported: bool = False,
 ) -> GeneratedProject:
-    unsupported = find_unsupported(spec)
+    unsupported = find_unsupported(spec, spec.framework)
     if unsupported and not allow_unsupported:
-        raise UnsupportedCapabilityError(unsupported, supported_capabilities())
+        raise UnsupportedCapabilityError(
+            unsupported, supported_capabilities(spec.framework)
+        )
 
     warnings: List[str] = []
     effective = spec
@@ -77,17 +82,23 @@ def generate_project_result(
             f"unsupported capability: {item}; scaffold generated, driver not implemented"
             for item in unsupported
         )
-        effective = _strip_unsupported(spec)
+        effective = _strip_unsupported(spec, spec.framework)
 
     effective = replace(effective, devices=collect_devices(effective))
 
     if effective.framework == "espidf":
         files = espidf.generate(effective, chip)
-    else:
+    elif effective.framework == "arduino":
         files = arduino.generate(effective, chip)
+    else:
+        files = micropython.generate(effective, chip)
 
     if unsupported:
-        key = "main/main.c" if effective.framework == "espidf" else "src/main.cpp"
+        key = {
+            "espidf": "main/main.c",
+            "arduino": "src/main.cpp",
+            "micropython": "main.py",
+        }.get(effective.framework, "main.py")
         todo = ["// TODO: unsupported capabilities:"]
         todo.extend(f"// - {item}" for item in unsupported)
         todo.append("")
@@ -122,6 +133,20 @@ def _render_readme(
         board_name = (board or {}).get("name", spec.board)
         lines.append("")
         lines.append(f"Board: **{board_name}** (`{spec.board}`).")
+    if spec.framework == "micropython":
+        lines.extend(
+            [
+                "",
+                "## Run (MicroPython)",
+                "",
+                "Flash an ESP32-S3 SPIRAM OCT MicroPython firmware, then copy and run:",
+                "",
+                "```powershell",
+                "python -m mpremote connect COM5 fs cp main.py :main.py",
+                "python -m mpremote connect COM5 reset",
+                "```",
+            ]
+        )
     lines.extend(["", "## References", ""])
     if references:
         lines.extend(f"- `{reference}`" for reference in references)

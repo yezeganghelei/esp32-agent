@@ -609,10 +609,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(handler=_cmd_validate)
 
-    p = sub.add_parser("generate", help="Generate Arduino/ESP-IDF project files")
+    p = sub.add_parser(
+        "generate", help="Generate Arduino/ESP-IDF/MicroPython project files"
+    )
     p.add_argument("spec")
     p.add_argument("-o", "--output", required=True)
-    p.add_argument("--framework", choices=["arduino", "espidf"])
+    p.add_argument("--framework", choices=["arduino", "espidf", "micropython"])
     p.add_argument(
         "--allow-unsupported",
         action="store_true",

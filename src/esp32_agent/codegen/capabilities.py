@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional
 
 from ..models import ProjectSpec
 from .generators import supported_device_kinds
@@ -22,12 +22,18 @@ class UnsupportedCapabilityError(ValueError):
         super().__init__(message)
 
 
-def supported_capabilities() -> List[str]:
+MICROPYTHON_BUSES = set(RAW_BUSES)
+MICROPYTHON_DEVICES = {"ws2812", "neopixel"}
+
+
+def supported_capabilities(framework: str = "") -> List[str]:
+    if str(framework or "").strip().lower() == "micropython":
+        return sorted(MICROPYTHON_BUSES | MICROPYTHON_DEVICES)
     return sorted(RAW_BUSES | supported_device_kinds())
 
 
-def find_unsupported(spec: ProjectSpec) -> List[str]:
-    supported = set(supported_capabilities())
+def find_unsupported(spec: ProjectSpec, framework: Optional[str] = None) -> List[str]:
+    supported = set(supported_capabilities(framework or spec.framework))
     unsupported: List[str] = []
     for pin in spec.pins:
         bus = (pin.protocol_bus or "").strip().lower()
@@ -43,4 +49,6 @@ def find_unsupported(spec: ProjectSpec) -> List[str]:
 def check_capabilities(spec: ProjectSpec) -> None:
     unsupported = find_unsupported(spec)
     if unsupported:
-        raise UnsupportedCapabilityError(unsupported, supported_capabilities())
+        raise UnsupportedCapabilityError(
+            unsupported, supported_capabilities(spec.framework)
+        )

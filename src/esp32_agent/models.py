@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 ERROR = "error"
 WARNING = "warning"
 
-FRAMEWORKS = ("arduino", "espidf")
+FRAMEWORKS = ("arduino", "espidf", "micropython")
 
 
 def normalize_target(target: str) -> str:
@@ -23,6 +23,8 @@ def normalize_framework(framework: Optional[str]) -> str:
     value = str(framework or "arduino").strip().lower()
     if value in ("idf", "esp-idf", "esp_idf", "espidf"):
         return "espidf"
+    if value in ("micropython", "micro-python", "micro_python", "mpy", "upy", "python"):
+        return "micropython"
     return "arduino"
 
 
