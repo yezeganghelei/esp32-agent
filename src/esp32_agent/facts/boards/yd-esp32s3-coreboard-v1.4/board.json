@@ -303,14 +303,17 @@
       "RTC"
     ],
     "35": [
+      "SPII06",
       "FSPID",
       "SUBSPID"
     ],
     "36": [
+      "SPII07",
       "FSPICLK",
       "SUBSPICLK"
     ],
     "37": [
+      "SPIIDQS",
       "FSPIQ",
       "SUBSPIQ"
     ],
@@ -343,12 +346,10 @@
       "CLK_OUT2"
     ],
     "45": [
-      "VSPI",
-      "STRAP"
+      "VSPI"
     ],
     "46": [
-      "LOG",
-      "STRAP"
+      "LOG"
     ],
     "47": [
       "SPICLK_P"
