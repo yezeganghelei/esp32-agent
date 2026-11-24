@@ -13,6 +13,7 @@ facts/boards/<board-id>/
   board.json        # machine-readable profile (reserved pins, onboard parts, headers)
   README.md         # human notes / extracted pinout
   *.pdf             # schematic / mechanical drawings
+  *.jpg / *.png     # pinout images
 ```
 
 `esp32-agent` loads `<board-id>/board.json`; the older single-file
@@ -31,7 +32,7 @@ Then `esp32-agent validate <spec>` / `esp32-agent generate <spec> ...` warns whe
 a board-reserved pin is used for an incompatible function, and stays silent when
 it matches the on-board role (for example WS2812 on GPIO48, UART0 on GPIO43/44).
 
-## Extracted pinout (from ESP32-S3-SCH-V1.4.pdf)
+## Extracted pinout (from ESP32-S3-SCH-V1.4.pdf + ESP32-S3-Pinout.jpg)
 
 | Signal | GPIO | Notes |
 |--------|------|-------|
@@ -42,10 +43,15 @@ it matches the on-board role (for example WS2812 on GPIO48, UART0 on GPIO43/44).
 | Reset | EN | RST button + 10k pull-up (R8) |
 | Power | — | 5V → CJ6107A33 → 3.3V |
 
-Headers:
+Headers (22 pins each, confirmed by the pinout image):
 
-- **J1**: 3V3, GND, EN, GPIO4-8, GPIO15-18, GPIO3, GPIO46, GPIO9-14
-- **J2**: UART0, GPIO0/1/2, GPIO35-42, GPIO45, GPIO47, GPIO48, GPIO19/20, GPIO21
+- **J1**: 3V3, 3V3, EN, GPIO4-8, GPIO15-18, GPIO3, GPIO46, GPIO9-14, 5V0, GND
+- **J2**: GND, U0TXD, U0RXD, GPIO0/1/2, GPIO35-42, GPIO45, GPIO47, GPIO48,
+  GPIO19/20, GPIO21, GND, GND
 
-> Extracted from the PDF text layer. Pins not listed (e.g. J2.1, J1/J2.21-22)
-> are power/GND or unverified; confirm against the drawing before relying on them.
+`board.json` also contains `pin_functions` for the exposed GPIOs (ADC/touch/FSPI/
+JTAG/RTC/USB/strapping). GPIO3/45/46 are strapping pins and are listed under
+`reserved`.
+
+> The image supersedes the earlier schematic-only header text where they differ:
+> J1.2 is **3V3** (not GND), J1.21=5V0, J1.22=GND, J2.1/21/22=GND.

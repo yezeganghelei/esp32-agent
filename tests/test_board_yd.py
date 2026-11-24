@@ -22,6 +22,16 @@ def test_board_profile_loads():
     assert board["onboard"]["rgb_led"]["gpio"] == 48
 
 
+def test_pinout_headers_and_functions():
+    board = load_board(BOARD)
+    assert board["headers"]["J1"]["2"] == "3V3"
+    assert board["headers"]["J1"]["21"] == "5V0"
+    assert board["headers"]["J2"]["1"] == "GND"
+    assert board["pin_functions"]["4"] == ["ADC1_3", "TOUCH4", "RTC"]
+    assert "RGB_LED" in board["pin_functions"]["48"]
+    assert "ESP32-S3-Pinout.jpg" in board["sources"]
+
+
 def test_onboard_rgb_is_allowed_on_48():
     codes = _codes([PinAssignment(48, "WS2812_DATA", "ws2812", "WS2812", "output")])
     assert "BOARD_RESERVED" not in codes
