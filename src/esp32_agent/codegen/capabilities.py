@@ -22,6 +22,9 @@ class UnsupportedCapabilityError(ValueError):
         super().__init__(message)
 
 
+ESPHOME_BUSES = set(RAW_BUSES)
+ESPHOME_DEVICES = {"ws2812", "neopixel"}
+
 MICROPYTHON_BUSES = set(RAW_BUSES)
 MICROPYTHON_DEVICES = {
     "ws2812",
@@ -38,8 +41,11 @@ MICROPYTHON_DEVICES = {
 
 
 def supported_capabilities(framework: str = "") -> List[str]:
-    if str(framework or "").strip().lower() == "micropython":
+    framework = str(framework or "").strip().lower()
+    if framework == "micropython":
         return sorted(MICROPYTHON_BUSES | MICROPYTHON_DEVICES)
+    if framework == "esphome":
+        return sorted(ESPHOME_BUSES | ESPHOME_DEVICES)
     return sorted(RAW_BUSES | supported_device_kinds())
 
 

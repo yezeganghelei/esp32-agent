@@ -85,6 +85,41 @@ class Ws2812Generator(DeviceGenerator):
         )
         return frag
 
+    def esphome(self, ctx: GenerationContext):
+        from ..esphome_fragment import EsphomeFragment
+
+        frag = EsphomeFragment()
+        gpio = _data_pin(ctx.device)
+        r, g, b = _color(ctx.device)
+        red = round(r * 100 / 255)
+        green = round(g * 100 / 255)
+        blue = round(b * 100 / 255)
+        frag.config.setdefault("light", []).append(
+            {
+                "platform": "esp32_rmt_led_strip",
+                "id": "ws2812",
+                "name": "WS2812",
+                "pin": f"GPIO{gpio}",
+                "num_leds": 1,
+                "chipset": "WS2812",
+                "rgb_order": "GRB",
+            }
+        )
+        frag.on_boot.append(
+            {
+                "light.turn_on": {
+                    "id": "ws2812",
+                    "red": f"{red}%",
+                    "green": f"{green}%",
+                    "blue": f"{blue}%",
+                }
+            }
+        )
+        frag.references.append(
+            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+        )
+        return frag
+
     def micropython(self, ctx: GenerationContext) -> CodeFragment:
         frag = CodeFragment()
         gpio = _data_pin(ctx.device)

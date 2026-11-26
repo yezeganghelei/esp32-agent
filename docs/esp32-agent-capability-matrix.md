@@ -114,6 +114,17 @@
 
 详见 `docs/adr/0006-micropython-generation.md`。
 
+### 1.7 ESPHome（P1）
+
+| 能力 | 状态 |
+|---|---|
+| GPIO / I2C / SPI / UART / PWM / ADC / 1-Wire / WS2812 | YAML 生成器；8/8 `esphome config` 有效，8/8 `esphome compile` 通过（ESPHome 2026.11.1） |
+| OLED / LCD / BME280 / BMP280 / MPU6050 / Touch | P2 待接入 |
+| WiFi SoftAP / BLE GATT / Camera / Webcam | P3 待接入 |
+| CLI build/flash/monitor | P4；当前用 `esphome config/compile/run` |
+
+详见 `docs/adr/0007-esphome-generation.md`。
+
 ---
 
 ## 二、Skill 类型支持矩阵

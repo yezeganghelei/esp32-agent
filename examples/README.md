@@ -8,6 +8,8 @@
 - `generated/<framework>/<name>/` — 本地生成的工程（gitignored，可由 spec 重新生成）。
 - `micropython/` — MicroPython 工程（P1 总线/WS2812、P2 OLED/LCD/传感器驱动、P3
   WiFi/BLE 已实现；相机保留 IDF/Arduino。P1/P2 由 spec 生成，P3 为 curated 示例）。
+- `esphome/` — ESPHome YAML 示例（P1 总线/GPIO/WS2812 由 spec 生成，8/8
+  `esphome config/compile` 通过；OLED/LCD/传感器为 P2，WiFi/BLE/相机为 P3）。
 
 同一 `<name>` 在三种框架下保持一致；差异只在源码入口与构建文件：
 ESP-IDF 用 `CMakeLists.txt` + `sdkconfig.defaults`，Arduino 用 `.ino`，

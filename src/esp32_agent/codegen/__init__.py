@@ -8,7 +8,7 @@ from typing import Dict, List
 from ..facts.loader import load_board
 from ..models import Chip, ProjectSpec
 from ..skills.specs import has_spec, spec_reference_path
-from . import arduino, common, espidf, micropython
+from . import arduino, common, espidf, esphome, micropython
 from .capabilities import (
     UnsupportedCapabilityError,
     find_unsupported,
@@ -43,7 +43,7 @@ def _metadata(spec: ProjectSpec, chip: Chip):
     symbols = common.pin_symbols(spec.pins)
     references: List[str] = []
     warnings: List[str] = []
-    dependencies = {"arduino": [], "espidf": [], "micropython": []}
+    dependencies = {"arduino": [], "espidf": [], "micropython": [], "esphome": []}
     for device in spec.devices:
         generator = generator_for(device)
         if generator is None:
@@ -56,9 +56,11 @@ def _metadata(spec: ProjectSpec, chip: Chip):
         elif spec.framework == "arduino":
             fragment = generator.arduino(context)
             dependencies["arduino"].extend(fragment.platformio_libs)
-        else:
+        elif spec.framework == "micropython":
             fragment = generator.micropython(context)
             dependencies["micropython"].extend(fragment.micropython_libs)
+        else:
+            fragment = generator.esphome(context)
         warnings.extend(fragment.warnings)
         references.extend(fragment.references)
     return references, warnings, dependencies
@@ -90,17 +92,24 @@ def generate_project_result(
         files = espidf.generate(effective, chip)
     elif effective.framework == "arduino":
         files = arduino.generate(effective, chip)
-    else:
+    elif effective.framework == "micropython":
         files = micropython.generate(effective, chip)
+    else:
+        files = esphome.generate(effective, chip)
 
     if unsupported:
         key = {
             "espidf": "main/main.c",
             "arduino": "src/main.cpp",
             "micropython": "main.py",
+            "esphome": f"{spec.name}.yaml",
         }.get(effective.framework, "main.py")
-        todo = ["// TODO: unsupported capabilities:"]
-        todo.extend(f"// - {item}" for item in unsupported)
+        if effective.framework == "esphome":
+            todo = ["# TODO: unsupported capabilities:"]
+            todo.extend(f"# - {item}" for item in unsupported)
+        else:
+            todo = ["// TODO: unsupported capabilities:"]
+            todo.extend(f"// - {item}" for item in unsupported)
         todo.append("")
         if key in files:
             files[key] = "\n".join(todo) + files[key]
@@ -144,6 +153,19 @@ def _render_readme(
                 "```powershell",
                 "python -m mpremote connect COM5 fs cp -r . :",
                 "python -m mpremote connect COM5 reset",
+                "```",
+            ]
+        )
+    elif spec.framework == "esphome":
+        lines.extend(
+            [
+                "",
+                "## Run (ESPHome)",
+                "",
+                "```powershell",
+                f"esphome config {spec.name}.yaml",
+                f"esphome compile {spec.name}.yaml",
+                f"esphome run {spec.name}.yaml",
                 "```",
             ]
         )

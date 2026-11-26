@@ -28,5 +28,10 @@ class DeviceGenerator:
 
         return build_fragment(self.kind, ctx)
 
+    def esphome(self, ctx: GenerationContext):
+        from ..esphome_fragment import EsphomeFragment
+
+        raise NotImplementedError(f"ESPHome device not implemented: {self.kind}")
+
     def references(self) -> List[str]:
         return []

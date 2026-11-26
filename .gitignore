@@ -12,6 +12,7 @@ venv/
 build/
 dist/
 .pio/
+.esphome/
 
 # Generated firmware projects / local config
 examples/generated/

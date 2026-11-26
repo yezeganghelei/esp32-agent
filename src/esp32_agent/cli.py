@@ -614,7 +614,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("spec")
     p.add_argument("-o", "--output", required=True)
-    p.add_argument("--framework", choices=["arduino", "espidf", "micropython"])
+    p.add_argument(
+        "--framework", choices=["arduino", "espidf", "micropython", "esphome"]
+    )
     p.add_argument(
         "--allow-unsupported",
         action="store_true",
