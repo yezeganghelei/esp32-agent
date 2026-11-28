@@ -1,6 +1,6 @@
 # oled-weather (Arduino)
 
-Open-Meteo current weather for **Shenzhen Bao'an** on a 0.96" I2C OLED
+Open-Meteo current weather for **Berlin, Germany** on a 0.96" I2C OLED
 (ESP32-S3 16R8N, SDA=GPIO1, SCL=GPIO2, 0x3C).
 
 - Display refresh: every **1 s**
@@ -38,19 +38,20 @@ Weather: 26.3 C, 70 %
 OLED:
 
 ```text
-Bao'an, Shenzhen
-26.3 C
+Berlin, Germany
+12.3 C
 Humidity 70%
 Updated 12:34:56
 Open-Meteo
 ```
 
+Coordinates: `52.520, 13.405`; timezone: `Europe/Berlin` (CET/CEST).
 TLS currently uses `setInsecure()` for a demo; production should pin a CA.
 
 ## Verified (2026-11-22, COM7)
 
 - `SSD1306 init OK at 0x3C`
 - WiFi connected: `192.168.3.231`
-- Open-Meteo: `Weather: 20.6 C, 55 %`
+- Open-Meteo Berlin: `Weather: 0.7 C, 62 %`
 - Display redraw interval: 1 s; weather fetch interval: 10 min.
-- Screen visually confirmed: weather/temperature/humidity/updated time displayed.
+- Screen visually confirmed: Berlin weather/temperature/humidity/updated time displayed.

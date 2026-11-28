@@ -26,9 +26,9 @@
 
 static const char *API_URL =
     "https://api.open-meteo.com/v1/forecast"
-    "?latitude=22.555&longitude=113.883"
+    "?latitude=52.520&longitude=13.405"
     "&current=temperature_2m,relative_humidity_2m"
-    "&timezone=Asia%2FShanghai";
+    "&timezone=Europe%2FBerlin";
 
 static const unsigned long FETCH_INTERVAL_MS = 10UL * 60UL * 1000UL;
 static const unsigned long DISPLAY_INTERVAL_MS = 1000UL;
@@ -137,7 +137,7 @@ static void draw_screen() {
 
     display.setTextSize(1);
     display.setCursor(0, 0);
-    display.print("Bao'an, Shenzhen");
+    display.print("Berlin, Germany");
 
     display.setTextSize(2);
     display.setCursor(0, 10);
@@ -200,7 +200,7 @@ void setup() {
     if (WiFi.status() == WL_CONNECTED) {
         Serial.print("WiFi connected: ");
         Serial.println(WiFi.localIP());
-        configTime(8 * 3600, 0, "ntp.aliyun.com", "pool.ntp.org");
+        configTzTime("CET-1CEST,M3.5.0,M10.5.0/3", "pool.ntp.org", "ntp.aliyun.com");
         g_last_fetch_attempt = millis();
         fetch_weather();
         g_last_fetch = millis();
