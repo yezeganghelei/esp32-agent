@@ -133,20 +133,20 @@
 
 | 类型 | 数量 | 运行时形态 | 示例 | 可执行性 |
 |------|-----:|------------|------|----------|
-| A. 确定性检查 `check` | 72 | `validate` / hard gate | pin、flash、partition、power、stack、sdkconfig | 部分接入校验 |
-| B. 故障 playbook `playbook` | 94 | `hints` + 日志分类 | build-fix、flash-failures、boot-mode、serial health | 42 条 hints |
-| C. 设计/选型建议 `advisory` | 432 | `explain` + RAG | 选型、天线、电池、OTA 策略 | 只读检索 |
-| D. 工程流程 `workflow` | 75 | `explain` + 模板 | bring-up、release、test-plan、PR | 只读检索 |
+| A. 确定性检查 `check` | 73 | `validate` / hard gate | pin、flash、partition、power、stack、sdkconfig | 部分接入校验 |
+| B. 故障 playbook `playbook` | 95 | `hints` + 日志分类 | build-fix、flash-failures、boot-mode、serial health | 42 条 hints |
+| C. 设计/选型建议 `advisory` | 434 | `explain` + RAG | 选型、天线、电池、OTA 策略 | 只读检索 |
+| D. 工程流程 `workflow` | 76 | `explain` + 模板 | bring-up、release、test-plan、PR | 只读检索 |
 | E. 纯参考 `reference` | 58 | `explain` + RAG | pinout、specs、errata、器件档案 | 只读检索 |
-| **合计** | **731** | — | — | — |
+| **合计** | **736** | — | — | — |
 
 ### 2.2 Skill 来源
 
 | 来源 | 数量 | 说明 |
 |------|-----:|------|
-| `esp32-agent-skills` | 659 个技能 | 广域决策文档 |
+| `esp32-agent-skills` | 664 个技能 | 广域决策文档（含 4 个 ESPHome skill） |
 | `esp32-claude-workbench` | 11 个技能 | build/crash/log/pin 等 playbook |
-| `ESP32-AI-Agent-Skill` | 1 个技能 + 56 篇参考 | 单技能 + 参考文档 |
+| `ESP32-AI-Agent-Skill` | 1 个技能 + 57 篇参考 | 单技能 + 参考文档 |
 | `esp32-agent` 自研 | 3 个 skill | 串口枚举、构建环境、串口健康 |
 
 ### 2.3 自研 Skill

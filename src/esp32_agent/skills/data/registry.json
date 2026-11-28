@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-22T10:57:32+00:00",
+  "generated_at": "2026-11-26T23:34:26+00:00",
   "corpus": "skills/corpus",
-  "count": 732,
+  "count": 736,
   "skills": [
     {
       "id": "esp32-local-build-environment-readiness",
@@ -4233,6 +4233,102 @@
         "duplicated",
         "permanently",
         "stalled"
+      ]
+    },
+    {
+      "id": "esp32-esphome-build-flash",
+      "source": "esp32-agent-skills",
+      "type": "playbook",
+      "description": "Use when building or flashing ESPHome firmware for ESP32/ESP32-S3, choosing Docker vs native esphome, dealing with PlatformIO/ESP-IDF downloads and caches, serial/COM passthrough, download mode, boot loops, or esphome compile/run/upload failures.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-esphome-build-flash/SKILL.md",
+      "stages": [
+        "build",
+        "flash",
+        "boot",
+        "monitor",
+        "debug"
+      ],
+      "triggers": [
+        "esphome",
+        "build",
+        "flash",
+        "when",
+        "building",
+        "flashing",
+        "firmware",
+        "esp32-s3",
+        "choosing",
+        "docker"
+      ]
+    },
+    {
+      "id": "esp32-esphome-camera-web-server",
+      "source": "esp32-agent-skills",
+      "type": "advisory",
+      "description": "Use when building an ESPHome ESP32-S3 camera or MJPEG webcam with esp32_camera and esp32_camera_web_server, especially with PSRAM, SoftAP, camera pin maps, brownout/stream instability, or camera-not-detected failures.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-esphome-camera-web-server/SKILL.md",
+      "stages": [
+        "plan",
+        "design"
+      ],
+      "triggers": [
+        "esphome",
+        "camera",
+        "web",
+        "server",
+        "when",
+        "building",
+        "esp32-s3",
+        "mjpeg",
+        "webcam",
+        "esp32_camera"
+      ]
+    },
+    {
+      "id": "esp32-esphome-pin-conflicts",
+      "source": "esp32-agent-skills",
+      "type": "check",
+      "description": "Use when choosing or reviewing ESPHome pins for ESP32/ESP32-S3 boards. Check board-reserved, strapping, PSRAM, native USB, UART bridge, RGB LED and camera pins before generating YAML or flashing; avoid boot/flash/PSRAM conflicts.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-esphome-pin-conflicts/SKILL.md",
+      "stages": [
+        "generate",
+        "validate",
+        "flash"
+      ],
+      "triggers": [
+        "esphome",
+        "pin",
+        "conflicts",
+        "when",
+        "choosing",
+        "reviewing",
+        "pins",
+        "esp32-s3",
+        "boards",
+        "check"
+      ]
+    },
+    {
+      "id": "esp32-esphome-yaml-validation",
+      "source": "esp32-agent-skills",
+      "type": "workflow",
+      "description": "Use when generating, reviewing, or validating ESPHome YAML for ESP32/ESP32-S3 before flashing. Check ESPHome/IDF versions, board and framework, PSRAM/flash, component schema, pin conflicts, IDs and secrets; use esphome config/compile as evidence, not as hardware validation.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-esphome-yaml-validation/SKILL.md",
+      "stages": [
+        "plan",
+        "release",
+        "test"
+      ],
+      "triggers": [
+        "esphome",
+        "yaml",
+        "validation",
+        "when",
+        "generating",
+        "reviewing",
+        "validating",
+        "esp32-s3",
+        "before"
       ]
     },
     {

@@ -37,6 +37,19 @@ def test_camera_sccb_skill_is_indexed():
     assert skill_path(entry).exists()
 
 
+def test_esphome_skills_indexed():
+    for identifier in (
+        "esp32-esphome-yaml-validation",
+        "esp32-esphome-build-flash",
+        "esp32-esphome-camera-web-server",
+        "esp32-esphome-pin-conflicts",
+    ):
+        entry = get_skill(identifier)
+        assert entry is not None, identifier
+        assert entry["source"] == "esp32-agent-skills"
+        assert skill_path(entry).exists()
+
+
 def test_registry_covers_every_corpus_skill():
     package = Path(esp32_agent.__file__).parent
     corpus = package / "skills" / "corpus"
