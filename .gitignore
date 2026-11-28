@@ -21,6 +21,7 @@ sdkconfig.old
 managed_components/
 examples/**/build/
 examples/**/managed_components/
+examples/arduino/oled-weather/secrets.h
 
 # Logs and OS files
 *.log

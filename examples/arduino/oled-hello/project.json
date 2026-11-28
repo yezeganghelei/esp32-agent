@@ -1,0 +1,20 @@
+{
+  "target": "esp32s3",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "framework": "arduino",
+  "name": "oled_hello",
+  "devices": [
+    {
+      "kind": "ssd1306",
+      "pins": {
+        "sda": 1,
+        "scl": 2
+      },
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ]
+}

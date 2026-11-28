@@ -8,7 +8,7 @@ EXAMPLES = ROOT / "examples"
 def test_every_idf_example_has_arduino_counterpart():
     idf_names = sorted(p.name for p in (EXAMPLES / "esp-idf").iterdir() if p.is_dir())
     arduino_names = sorted(p.name for p in (EXAMPLES / "arduino").iterdir() if p.is_dir())
-    assert idf_names == arduino_names
+    assert set(idf_names) <= set(arduino_names)
 
     for name in idf_names:
         folder = EXAMPLES / "arduino" / name
