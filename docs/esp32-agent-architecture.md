@@ -224,7 +224,7 @@ LEARN           新失败案例写入 casebook → 下次检索/规则增强
 | `validate/` | 引脚/配置/分区/栈检查 | `validate_pinmap(spec, chip)` | 引脚已实现；配置/分区/栈待接 |
 | `build/` | 编译与体积检查 | `compile_project(path, framework, docker)` | 已实现（pio/idf.py/Docker） |
 | `device/` | 设备发现、烧录、串口监视 | `list_ports/probe_chip/flash/monitor` | 已实现 |
-| `skills/` | vendored 技能语料 + 可检索 registry | `list/search/show/explain` | 已实现（731 条） |
+| `skills/` | vendored 技能语料 + 可检索 registry | `list/search/show/explain` | 已实现（736 条） |
 | `hints/` | 结构化排障规则与匹配引擎 | `match_text/match_codes/render` | 已实现（42 条） |
 | `diagnose/` | 端口/驱动/工具链/日志诊断 | `run_doctor/classify_log` | 已实现 |
 | `hil/` | 真机测试与回归 | `run_suite/regression` | 待做 |
@@ -338,10 +338,10 @@ esp32-agent/
 │   ├── hints/{catalog,engine,model}.py + data/hints.json
 │   ├── skills/
 │   │   ├── registry.py
-│   │   ├── data/registry.json     # 731 条（674 技能 + 57 参考）
+│   │   ├── data/registry.json     # 736 条（含参考与 skill）
 │   │   └── corpus/                # vendored + 自研 skill
 │   └── orchestrator/planner.py
-└── tests/                         # 125 个 pytest 用例
+└── tests/                         # pytest 全量用例（数量随迭代变化）
 ```
 
 ### 6.3 编排器内部
@@ -524,7 +524,7 @@ Host (CI / 本地)
 | **P3 真机回归** | 可重复回归 | 回归套件 + 证据库 + 趋势 | 20 次回归稳定 | 未开始 |
 | **P4 学习闭环** | 越用越准 | 案例入库 + 规则增强 + CI | 新案例可命中；无退化 | 未开始 |
 
-**Skill 整合进度**：S1（registry + hints + doctor）、S2（引脚 hard gate）、S3（731 条可检索）、S4（troubleshoot + 失败自动提示）已落地；S5（MCP + CI drift）待做。
+**Skill 整合进度**：S1（registry + hints + doctor）、S2（引脚 hard gate）、S3（736 条可检索）、S4（troubleshoot + 失败自动提示）已落地；S5（MCP + CI drift）待做。
 
 **MVP 建议**：先做 P0+P1（1 块 S3 板 + I2C/GPIO），验证"NL → 代码 → 编译"闭环，再加入 P2 真机。
 
@@ -797,12 +797,13 @@ monitor           串口观察
 
 ### 16.9 当前边界
 
-- 已实现：9 芯片事实、引脚校验、Arduino/ESP-IDF 骨架、编译封装、设备检测、烧录、串口监视、esp-rag 适配。
-- 已实现：731 条 registry、42 条 hints、`doctor`、`troubleshoot`、`explain`、失败自动提示、自研 triage skill。
+- 已实现：9 芯片事实、引脚校验、四框架生成（ESP-IDF/Arduino/MicroPython/ESPHome）、编译封装、设备检测、烧录、串口监视、esp-rag 适配。
+- 已实现：736 条 registry、42 条 hints、`doctor`、`troubleshoot`、`explain`、失败自动提示、自研 triage skill。
 - 已实现：本地知识库 17 篇、`knowledge search --source local|auto|rag`、RAG 导出脚本。
-- 未实现：HIL、真机回归、Evidence Store、MCP 服务、LLM planner、sdkconfig/分区/栈的完整合并。
+- 未实现：ESPHome P2/P3、MicroPython 相机、HIL、真机回归、Evidence Store、MCP 服务、LLM planner、sdkconfig/分区/栈的完整合并。
 - ESP-IDF 生成代码使用 legacy `driver/i2c.h`，在 IDF 5.x 有弃用警告。
 - `platformio.ini` 的 board 为映射值，个别板子需手动调整。
+- 生成器原理、是否联网取代码、四框架能力边界见 **第十八节**。
 
 ### 16.10 常见问题
 
@@ -834,9 +835,9 @@ monitor           串口观察
 
 ### 17.1 语料与 registry
 
-- vendored：`esp32-agent-skills` 659 个技能、`esp32-claude-workbench` 11 个技能、`ESP32-AI-Agent-Skill` 参考文档、`esp32-agent` 自研 triage skill。
-- registry：**731 条**，由 `scripts/build_skill_registry.py` 生成，运行时不解析 markdown。
-- 类型分布：check 72、playbook 94、workflow 75、advisory 432、reference 58。
+- vendored：`esp32-agent-skills` 664 个技能（含 4 个 ESPHome skill）、`esp32-claude-workbench` 11 个技能、`ESP32-AI-Agent-Skill` 参考文档、`esp32-agent` 自研 triage skill。
+- registry：**736 条**，由 `scripts/build_skill_registry.py` 生成，运行时不解析 markdown。
+- 类型分布：check 73、playbook 95、workflow 76、advisory 434、reference 58。
 
 registry 条目示例：
 
@@ -906,7 +907,7 @@ registry 条目示例：
 - `tests/test_skills_registry.py`：技能 registry。
 - `tests/test_knowledge_local.py`、`test_knowledge_questions.py`：本地知识库、18 条查询回归。
 - `tests/test_cli.py`：CLI 端到端。
-- 全量 **125 个 pytest 用例通过**。
+- pytest 全量通过（数量随迭代变化）。
 
 ### 17.6 后续（S5）
 
@@ -928,6 +929,90 @@ registry 条目示例：
 - 能力矩阵（模块/平台/Skill 类型/功能/验证状态）：`esp32-agent-capability-matrix.md`。
 - 知识库整合记录（本地索引、auto 回退、RAG 导出）：`esp32-agent-knowledge-integration.md`。
 - 知识验证脚本：`scripts/verify_knowledge.py`（18 条查询回归 + 自动回退）。
+
+---
+
+## 十八、代码生成原理与能力边界（2026-11-22）
+
+### 18.1 生成流程
+
+```text
+spec.json（target/board/framework/pins/devices/params）
+  → load_chip/load_board + validate_pinmap
+  → capability check（framework 允许的 bus/device）
+  → collect_devices（显式 devices + 从 pin 推导 WS2812）
+  → 各 DeviceGenerator 生成 CodeFragment / EsphomeFragment
+  → 框架 emitter（espidf/arduino/micropython/esphome）拼装
+  → GeneratedProject.files + dependencies + references + warnings
+  → CLI 写文件
+```
+
+关键文件：
+- `src/esp32_agent/codegen/__init__.py`：总调度
+- `codegen/espidf.py` / `arduino.py` / `micropython.py` / `esphome.py`
+- `codegen/generators/*.py`
+- `codegen/capabilities.py`
+- `validate/pinmap.py`、`facts/`
+
+### 18.2 是否参考网上的代码
+
+**生成时不联网、不抓取网上的代码框架。**
+
+- 模板是仓库内 Python 类/字符串，不是从 GitHub 下载的工程。
+- `references` 指向本地 skills 文档，不是在线模板。
+- 生成物中的依赖（`espressif/esp32-camera`、`esp-idf-lib/bmp280`、
+  Arduino/PlatformIO 库等）在**编译时**由 IDF/PlatformIO/Arduino 安装。
+- 例外/背景：
+  - MicroPython 的 SSD1306/BME280 驱动是开发时从 MIT 项目 vendor 到
+    `codegen/drivers/`，生成时读本地文件（来源见该目录 README）。
+  - ESPHome 编译验证使用 Docker 镜像/PlatformIO 工具链；运行时天气/股票
+    工程从 API 拉**数据**，不是拉代码。
+
+### 18.3 当前能力范围
+
+| 框架 | 总线 | 器件/功能 | 说明 |
+|---|---|---|---|
+| **ESP-IDF** | GPIO/I2C/SPI/UART/PWM/ADC/1-Wire | WS2812、SSD1306、SH1106、ST7789、ILI9341、BME280、BMP280、MPU6050、BLE GATT、Touch、Camera | Camera 仅 ESP-IDF |
+| **Arduino** | 同上 | 大部分同上；Camera 明确拒绝 | 生成 PlatformIO 工程 |
+| **MicroPython** | 同上 | WS2812、OLED/LCD、BME280/BMP280/MPU6050、Touch | P1/P2；WiFi/BLE 是 curated；无 Camera |
+| **ESPHome** | 同上 | P1 仅 WS2812 + 总线 | P2/P3 未接入；输出 YAML |
+
+其他事实：
+- 4 个框架；11 个 device generator；7 类基础总线。
+- 16 个 batch spec 在 ESP-IDF/Arduino/MicroPython 已生成到 16/16/16
+  （MicroPython P2/P3 后）；ESPHome P1 生成 8 个。
+- 生成物默认写 `examples/generated/<framework>/<name>`，gitignored。
+
+### 18.4 不能生成/不负责的部分
+
+- 应用逻辑：天气、股票、MQTT、HTTP 服务、Webcam 推流、UI/菜单、算法、状态机；
+- 复杂驱动/自定义协议：完整 camera pipeline、厂商私有 RF/传感器协议；
+- 业务级配置：OTA、安全启动、分区/Flash 加密、功耗管理、生产配网；
+- 真实硬件验证：codegen 只保证结构/编译，不保证外设实际工作；
+- 字体/图形/复杂显示内容：目前 OLED/LCD 仅做初始化/最小示例文本；
+- 任意板级组合：依赖已有 chip/board facts；未知板子需先补 `board.json`。
+
+复杂应用按 ADR-0002 走 **recipe/curated 示例**：如 `webcamera`、
+`camera-bringup`、`wifi-softap`、`chipinfo`、`oled-weather`、`oled-stocks`
+都是手写/curated，不由生成器产出完整业务代码。
+
+### 18.5 职责分工
+
+- **生成器**：确定性生成本地模板骨架（总线/器件初始化、构建文件、依赖、
+  README、校验/references），不生成完整业务。
+- **AI 助手**：写业务代码（WiFi、HTTP/API、JSON、UI、状态机、刷新策略），
+  负责把需求落成 recipe/curated 示例。
+- **验收**：AI 写出的代码同样必须经过编译、烧录、真机验证；不能因为
+  “写出来”就标记为已验证。
+
+### 18.6 相关文档
+
+- `ADR-0002`：模板生成器 vs recipe/curated
+- `ADR-0004`：批量编译/烧录/冒烟验证
+- `ADR-0006`：MicroPython P1–P3
+- `ADR-0007`：ESPHome P1
+- `docs/esp32-agent-capability-matrix.md`
+- `docs/esp32-agent-codegen-rules.md`
 
 ---
 
@@ -988,7 +1073,7 @@ esp32-agent/
 │   │   ├── data/registry.json
 │   │   └── corpus/
 │   └── orchestrator/planner.py
-└── tests/                         # 125 个 pytest 用例
+└── tests/                         # pytest 全量用例（数量随迭代变化）
 ```
 
 ## 附录 B：外部依赖
