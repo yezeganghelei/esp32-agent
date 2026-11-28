@@ -22,6 +22,7 @@ managed_components/
 examples/**/build/
 examples/**/managed_components/
 examples/arduino/oled-weather/secrets.h
+examples/arduino/oled-stocks/secrets.h
 
 # Logs and OS files
 *.log
