@@ -93,10 +93,12 @@ void loop() {
             ++g_events;
         }
         Serial.printf("PIR %s (events=%lu)\n", raw ? "MOTION" : "CLEAR", g_events);
+        draw_screen();
+        g_last_draw = millis();
     }
 
     unsigned long now = millis();
-    if (now - g_last_draw >= 500) {
+    if (now - g_last_draw >= 250) {
         g_last_draw = now;
         draw_screen();
     }

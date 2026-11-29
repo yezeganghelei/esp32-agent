@@ -51,11 +51,18 @@ Events: 1
 Uptime: 12s
 ```
 
-`MOTION`/`CLEAR` updates every 0.5 s; `Events` counts LOW→HIGH transitions.
+`MOTION`/`CLEAR` redraws immediately on a level change, with a 250 ms fallback;
+`Events` counts LOW→HIGH transitions.
+
+If the screen still seems slow, reduce the HC-SR501 **Tx delay potentiometer**
+(it holds OUT HIGH after motion), and check warm-up/power/ground. The OLED
+itself updates in tens of milliseconds at 400 kHz I2C.
 
 ## Verified (2026-11-22, COM7)
 
 - `SSD1306 init OK at 0x3C`
 - `PIR ready on GPIO40 (raw=0)`
-- Motion HIGH event still needs a hand-wave confirmation; screen shows `CLEAR`
-  until the PIR output goes HIGH.
+- After 60 s warm-up: repeated `PIR MOTION` / `PIR CLEAR` with events incrementing
+  to 1, 2, 3; OLED `MOTION`/`CLEAR`, raw, events and uptime confirmed.
+- If it fails again after a cold boot, verify 5 V supply, common ground, warm-up,
+  pots, jumper and that no other module shares GPIO40.
