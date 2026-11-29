@@ -1,0 +1,16 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "micropython",
+  "name": "pwm_demo",
+  "pins": [
+    {
+      "gpio": 6,
+      "function": "PWM",
+      "protocol_bus": "pwm",
+      "device": "PWM",
+      "direction": "output",
+      "pull": "none"
+    }
+  ]
+}

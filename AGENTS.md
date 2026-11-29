@@ -9,6 +9,15 @@
 - The installed skill at `~/.config/opencode/skills/esp32` is outside git; leave
   it alone unless explicitly requested.
 
+## Examples layout (strict)
+
+- New or generated projects go directly under `examples/<framework>/<name>/`:
+  `examples/esp-idf/`, `examples/arduino/`, `examples/micropython/`, `examples/esphome/`.
+- ESP-IDF shared components live only in `examples/esp-idf/components/`.
+- Do not use `examples/generated/` as a committed example location.
+- Every committed project needs `README.md` and `project.json`; do not overwrite an
+  existing example without review.
+
 ## Mandatory execution report
 
 For any task that **generates code, validates, builds, flashes, or tests firmware**

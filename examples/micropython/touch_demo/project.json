@@ -1,0 +1,18 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "micropython",
+  "name": "touch_demo",
+  "devices": [
+    {
+      "kind": "touch",
+      "params": {
+        "channels": [
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

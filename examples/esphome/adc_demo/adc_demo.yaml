@@ -1,0 +1,15 @@
+esphome:
+  name: adc_demo
+  friendly_name: adc_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+sensor:
+- platform: adc
+  pin: GPIO1
+  name: ADC GPIO1
+  update_interval: 2s
+  attenuation: 12db

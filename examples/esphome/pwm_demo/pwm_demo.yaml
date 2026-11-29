@@ -1,0 +1,14 @@
+esphome:
+  name: pwm_demo
+  friendly_name: pwm_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+output:
+- platform: ledc
+  pin: GPIO6
+  frequency: 1000Hz
+  id: pwm_6

@@ -1,0 +1,40 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "arduino",
+  "name": "spi_demo",
+  "pins": [
+    {
+      "gpio": 11,
+      "function": "MOSI",
+      "protocol_bus": "spi",
+      "device": "SPI",
+      "direction": "output",
+      "pull": "none"
+    },
+    {
+      "gpio": 13,
+      "function": "MISO",
+      "protocol_bus": "spi",
+      "device": "SPI",
+      "direction": "input",
+      "pull": "none"
+    },
+    {
+      "gpio": 12,
+      "function": "SCLK",
+      "protocol_bus": "spi",
+      "device": "SPI",
+      "direction": "output",
+      "pull": "none"
+    },
+    {
+      "gpio": 10,
+      "function": "CS",
+      "protocol_bus": "spi",
+      "device": "SPI",
+      "direction": "output",
+      "pull": "none"
+    }
+  ]
+}

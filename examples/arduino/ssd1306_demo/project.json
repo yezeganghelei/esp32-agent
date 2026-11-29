@@ -1,0 +1,18 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "arduino",
+  "name": "ssd1306_demo",
+  "devices": [
+    {
+      "kind": "ssd1306",
+      "pins": {
+        "sda": 8,
+        "scl": 9
+      },
+      "params": {
+        "address": 60
+      }
+    }
+  ]
+}

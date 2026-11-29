@@ -1,0 +1,18 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "micropython",
+  "name": "sh1106_demo",
+  "devices": [
+    {
+      "kind": "sh1106",
+      "pins": {
+        "sda": 8,
+        "scl": 9
+      },
+      "params": {
+        "address": 60
+      }
+    }
+  ]
+}

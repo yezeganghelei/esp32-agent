@@ -1,0 +1,24 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "arduino",
+  "name": "gpio_demo",
+  "pins": [
+    {
+      "gpio": 4,
+      "function": "LED",
+      "protocol_bus": "gpio",
+      "device": "LED",
+      "direction": "output",
+      "pull": "none"
+    },
+    {
+      "gpio": 5,
+      "function": "BUTTON",
+      "protocol_bus": "gpio",
+      "device": "BUTTON",
+      "direction": "input",
+      "pull": "external_up"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+esphome:
+  name: i2c_demo
+  friendly_name: i2c_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+i2c:
+  sda: GPIO8
+  scl: GPIO9
+  scan: true

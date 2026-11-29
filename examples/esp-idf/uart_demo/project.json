@@ -1,0 +1,24 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "espidf",
+  "name": "uart_demo",
+  "pins": [
+    {
+      "gpio": 17,
+      "function": "TX",
+      "protocol_bus": "uart",
+      "device": "UART",
+      "direction": "output",
+      "pull": "none"
+    },
+    {
+      "gpio": 18,
+      "function": "RX",
+      "protocol_bus": "uart",
+      "device": "UART",
+      "direction": "input",
+      "pull": "external_up"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # oled-dht11 (ESP-IDF)
 
 DHT11 on **GPIO40** + 0.96" I2C OLED (SDA=GPIO1, SCL=GPIO2, 0x3C) for
-ESP32-S3 16R8N. Uses the shared `examples/components/oled_ssd1306` component.
+ESP32-S3 16R8N. Uses the shared `examples/esp-idf/components/oled_ssd1306` component.
 
 ## Wiring
 

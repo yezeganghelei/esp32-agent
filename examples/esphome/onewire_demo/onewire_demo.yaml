@@ -1,0 +1,12 @@
+esphome:
+  name: onewire_demo
+  friendly_name: onewire_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+one_wire:
+- platform: gpio
+  pin: GPIO7

@@ -981,7 +981,7 @@ spec.json（target/board/framework/pins/devices/params）
 - 4 个框架；11 个 device generator；7 类基础总线。
 - 16 个 batch spec 在 ESP-IDF/Arduino/MicroPython 已生成到 16/16/16
   （MicroPython P2/P3 后）；ESPHome P1 生成 8 个。
-- 生成物默认写 `examples/generated/<framework>/<name>`，gitignored。
+- 新工程/生成工程直接写 `examples/<framework>/<name>`；共享组件在 `examples/esp-idf/components`；`examples/generated` 仅作临时脚手架，不作为正式位置。
 
 ### 18.4 不能生成/不负责的部分
 

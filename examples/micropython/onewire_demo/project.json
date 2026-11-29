@@ -1,0 +1,16 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "micropython",
+  "name": "onewire_demo",
+  "pins": [
+    {
+      "gpio": 7,
+      "function": "ONEWIRE",
+      "protocol_bus": "onewire",
+      "device": "DS18B20",
+      "direction": "inout",
+      "pull": "external_up"
+    }
+  ]
+}

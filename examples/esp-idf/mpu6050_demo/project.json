@@ -1,0 +1,18 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-devkitc-1",
+  "framework": "espidf",
+  "name": "mpu6050_demo",
+  "devices": [
+    {
+      "kind": "mpu6050",
+      "pins": {
+        "sda": 8,
+        "scl": 9
+      },
+      "params": {
+        "address": 104
+      }
+    }
+  ]
+}

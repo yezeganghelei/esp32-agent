@@ -1,0 +1,19 @@
+esphome:
+  name: gpio_demo
+  friendly_name: gpio_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+output:
+- platform: gpio
+  pin: GPIO4
+  id: gpio_out_4
+binary_sensor:
+- platform: gpio
+  pin:
+    number: GPIO5
+    mode: INPUT_PULLUP
+  name: GPIO5
