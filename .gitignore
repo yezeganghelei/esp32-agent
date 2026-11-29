@@ -28,3 +28,6 @@ examples/arduino/oled-stocks/secrets.h
 *.log
 .DS_Store
 Thumbs.db
+
+examples/esp-idf/oled-weather/main/secrets.h
+examples/esp-idf/oled-stocks/main/secrets.h

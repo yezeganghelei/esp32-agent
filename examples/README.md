@@ -1,37 +1,19 @@
-# Examples
+﻿# Examples
 
-统一布局：
+缁熶竴甯冨眬锛?
+- `specs/` 鈥?鍏ュ簱鐨勭敓鎴?spec锛坄project.json` 杈撳叆锛夈€?- `esp-idf/<name>/` 鈥?鍏ュ簱鐨?ESP-IDF 绀轰緥銆?- `arduino/<name>/` 鈥?鍏ュ簱鐨?Arduino 绀轰緥銆?- `generated/<framework>/<name>/` 鈥?鏈湴鐢熸垚鐨勫伐绋嬶紙gitignored锛屽彲鐢?spec 閲嶆柊鐢熸垚锛夈€?- `micropython/` 鈥?MicroPython 宸ョ▼锛圥1 鎬荤嚎/WS2812銆丳2 OLED/LCD/浼犳劅鍣ㄩ┍鍔ㄣ€丳3
+  WiFi/BLE 宸插疄鐜帮紱鐩告満淇濈暀 IDF/Arduino銆侾1/P2 鐢?spec 鐢熸垚锛孭3 涓?curated 绀轰緥锛夈€?- `esphome/` 鈥?ESPHome YAML 绀轰緥锛圥1 鎬荤嚎/GPIO/WS2812 鐢?spec 鐢熸垚锛?/8
+  `esphome config/compile` 閫氳繃锛汷LED/LCD/浼犳劅鍣ㄤ负 P2锛學iFi/BLE/鐩告満涓?P3锛夈€?
+鍚屼竴 `<name>` 鍦ㄤ笁绉嶆鏋朵笅淇濇寔涓€鑷达紱宸紓鍙湪婧愮爜鍏ュ彛涓庢瀯寤烘枃浠讹細
+ESP-IDF 鐢?`CMakeLists.txt` + `sdkconfig.defaults`锛孉rduino 鐢?`.ino`锛?MicroPython 鏈潵鐢?`main.py`銆?
+褰撳墠 `esp-idf/` 涓?`arduino/` 閮藉寘鍚細`ble-gatt`銆乣camera-bringup`銆?`chipinfo`銆乣meminfo`銆乣partition-table`銆乣webcamera`銆乣wifi-softap`銆?`ws2812-orange`銆侫rduino BLE 浣跨敤鏍稿績鑷甫鐨?Bluedroid锛堥潪 NimBLE锛夈€?
+## 璁℃暟涓庝袱绫荤洰褰?
+- `generated/<framework>/<name>/`锛氬悓涓€鎵?**16 涓?batch spec** 鐨勮緭鍑猴紝褰撳墠
+  `espidf` / `arduino` / `micropython` 鍧囦负 **16/16/16**锛坓itignored锛夈€?  - `generated/arduino` 鏄?**PlatformIO** 宸ョ▼锛坄platformio.ini` + `src/main.cpp`锛夛紝
+    涓嶆槸 curated `.ino`锛沗examples/arduino` 鎵嶆槸 Arduino CLI 绀轰緥銆?  - `generated/micropython` 鐨?`touch_demo` 浣跨敤 `machine.TouchPad`銆?- `examples/<framework>/`锛氫汉宸?curated 搴旂敤绀轰緥锛?*涓嶆槸** batch 杈撳嚭锛?  - `esp-idf` 9銆乣arduino` 15銆乣micropython` 2锛坄wifi-softap`銆乣ble-gatt`锛夈€?  - Camera/Webcam 鍙繚鐣?ESP-IDF/Arduino锛汳icroPython 鏍囧噯鍥轰欢鏃犵浉鏈虹粦瀹氥€?- `specs/`锛?9 涓緭鍏?= 16 涓?batch spec + 3 涓?seed
+  锛坄ble-gatt-s3.json`銆乣camera-qvga.json`銆乣ssd1306-s3.json`锛夈€?  seed 鐢ㄤ簬 curated/鎵嬪姩宸ョ▼锛屼笉璁″叆 generated 鐨?16銆?
+鍏ュ簱绀轰緥鏄汉宸ョ淮鎶ょ殑鍙傝€冨疄鐜帮紝codegen **涓嶄細**璇诲彇瀹冧滑锛?鐢熸垚宸ョ▼鐢?`esp32-agent generate <spec> -o examples/generated/<framework>/<name>` 浜у嚭銆?
 
-- `specs/` — 入库的生成 spec（`project.json` 输入）。
-- `esp-idf/<name>/` — 入库的 ESP-IDF 示例。
-- `arduino/<name>/` — 入库的 Arduino 示例。
-- `generated/<framework>/<name>/` — 本地生成的工程（gitignored，可由 spec 重新生成）。
-- `micropython/` — MicroPython 工程（P1 总线/WS2812、P2 OLED/LCD/传感器驱动、P3
-  WiFi/BLE 已实现；相机保留 IDF/Arduino。P1/P2 由 spec 生成，P3 为 curated 示例）。
-- `esphome/` — ESPHome YAML 示例（P1 总线/GPIO/WS2812 由 spec 生成，8/8
-  `esphome config/compile` 通过；OLED/LCD/传感器为 P2，WiFi/BLE/相机为 P3）。
 
-同一 `<name>` 在三种框架下保持一致；差异只在源码入口与构建文件：
-ESP-IDF 用 `CMakeLists.txt` + `sdkconfig.defaults`，Arduino 用 `.ino`，
-MicroPython 未来用 `main.py`。
 
-当前 `esp-idf/` 与 `arduino/` 都包含：`ble-gatt`、`camera-bringup`、
-`chipinfo`、`meminfo`、`partition-table`、`webcamera`、`wifi-softap`、
-`ws2812-orange`。Arduino BLE 使用核心自带的 Bluedroid（非 NimBLE）。
 
-## 计数与两类目录
-
-- `generated/<framework>/<name>/`：同一批 **16 个 batch spec** 的输出，当前
-  `espidf` / `arduino` / `micropython` 均为 **16/16/16**（gitignored）。
-  - `generated/arduino` 是 **PlatformIO** 工程（`platformio.ini` + `src/main.cpp`），
-    不是 curated `.ino`；`examples/arduino` 才是 Arduino CLI 示例。
-  - `generated/micropython` 的 `touch_demo` 使用 `machine.TouchPad`。
-- `examples/<framework>/`：人工 curated 应用示例，**不是** batch 输出：
-  - `esp-idf` 9、`arduino` 15、`micropython` 2（`wifi-softap`、`ble-gatt`）。
-  - Camera/Webcam 只保留 ESP-IDF/Arduino；MicroPython 标准固件无相机绑定。
-- `specs/`：19 个输入 = 16 个 batch spec + 3 个 seed
-  （`ble-gatt-s3.json`、`camera-qvga.json`、`ssd1306-s3.json`）。
-  seed 用于 curated/手动工程，不计入 generated 的 16。
-
-入库示例是人工维护的参考实现，codegen **不会**读取它们；
-生成工程由 `esp32-agent generate <spec> -o examples/generated/<framework>/<name>` 产出。

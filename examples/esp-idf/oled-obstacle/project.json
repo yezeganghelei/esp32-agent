@@ -1,0 +1,22 @@
+{
+  "target": "esp32s3",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "framework": "espidf",
+  "name": "oled_obstacle",
+  "pins": [
+    {
+      "gpio": 40,
+      "function": "OBSTACLE_OUT",
+      "protocol_bus": "gpio",
+      "device": "IR_OBSTACLE",
+      "direction": "input"
+    }
+  ],
+  "devices": [
+    {
+      "kind": "ssd1306",
+      "pins": {"sda": 1, "scl": 2},
+      "params": {"address": 60, "width": 128, "height": 64}
+    }
+  ]
+}

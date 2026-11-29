@@ -1,0 +1,22 @@
+{
+  "target": "esp32s3",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "framework": "espidf",
+  "name": "oled_light",
+  "pins": [
+    {
+      "gpio": 40,
+      "function": "LIGHT_DO",
+      "protocol_bus": "gpio",
+      "device": "LDR_MODULE",
+      "direction": "input"
+    }
+  ],
+  "devices": [
+    {
+      "kind": "ssd1306",
+      "pins": {"sda": 1, "scl": 2},
+      "params": {"address": 60, "width": 128, "height": 64}
+    }
+  ]
+}
