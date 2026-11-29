@@ -31,3 +31,5 @@ Thumbs.db
 
 examples/esp-idf/oled-weather/main/secrets.h
 examples/esp-idf/oled-stocks/main/secrets.h
+
+examples/esp-idf/lvgl-weather/main/secrets.h
