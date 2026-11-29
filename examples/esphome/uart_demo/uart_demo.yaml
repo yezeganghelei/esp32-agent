@@ -6,7 +6,8 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 uart:
   id: uart_bus
   tx_pin: GPIO17

@@ -6,10 +6,17 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 sensor:
 - platform: adc
   pin: GPIO1
+  id: adc_value
   name: ADC GPIO1
   update_interval: 2s
   attenuation: 12db
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: ESP_LOGD("adc_demo", "ADC GPIO1 = %.3f V", id(adc_value).state);

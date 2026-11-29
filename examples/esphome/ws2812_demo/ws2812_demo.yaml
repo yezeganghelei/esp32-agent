@@ -12,7 +12,8 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 light:
 - platform: esp32_rmt_led_strip
   id: ws2812

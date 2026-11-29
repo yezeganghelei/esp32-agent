@@ -6,7 +6,8 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 one_wire:
 - platform: gpio
   pin: GPIO7

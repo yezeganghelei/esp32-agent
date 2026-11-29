@@ -6,7 +6,8 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 output:
 - platform: ledc
   pin: GPIO6

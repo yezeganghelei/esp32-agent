@@ -6,7 +6,8 @@ esp32:
   framework:
     type: esp-idf
 logger:
-  level: INFO
+  level: DEBUG
+  hardware_uart: UART0
 i2c:
   sda: GPIO8
   scl: GPIO9
