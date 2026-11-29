@@ -27,7 +27,7 @@ MicroPython 未来用 `main.py`。
     不是 curated `.ino`；`examples/arduino` 才是 Arduino CLI 示例。
   - `generated/micropython` 的 `touch_demo` 使用 `machine.TouchPad`。
 - `examples/<framework>/`：人工 curated 应用示例，**不是** batch 输出：
-  - `esp-idf` 9、`arduino` 11、`micropython` 2（`wifi-softap`、`ble-gatt`）。
+  - `esp-idf` 9、`arduino` 12、`micropython` 2（`wifi-softap`、`ble-gatt`）。
   - Camera/Webcam 只保留 ESP-IDF/Arduino；MicroPython 标准固件无相机绑定。
 - `specs/`：19 个输入 = 16 个 batch spec + 3 个 seed
   （`ble-gatt-s3.json`、`camera-qvga.json`、`ssd1306-s3.json`）。

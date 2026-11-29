@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T23:34:26+00:00",
+  "generated_at": "2026-11-28T14:02:50+00:00",
   "corpus": "skills/corpus",
-  "count": 736,
+  "count": 737,
   "skills": [
     {
       "id": "esp32-local-build-environment-readiness",
@@ -5654,6 +5654,33 @@
         "reviewing",
         "debugging",
         "validating"
+      ]
+    },
+    {
+      "id": "esp32-hc-sr501-pir-triage",
+      "source": "esp32-agent-skills",
+      "type": "playbook",
+      "description": "Use when an HC-SR501 or generic PIR motion sensor never triggers, the ESP32 GPIO input stays LOW after waving, motion events are missed, or the PIR output/GPIO/board conflict is unclear. Covers 5V supply, common ground, 30-60s warm-up, delay/sensitivity pots, retrigger jumper, OUT voltage, 5V level shifting, GPIO self-test, pull-up/pull-down, SD/JTAG pin conflicts, and event counting.",
+      "path": "skills/corpus/esp32-agent-skills/esp32-hc-sr501-pir-triage/SKILL.md",
+      "stages": [
+        "build",
+        "flash",
+        "boot",
+        "monitor",
+        "debug"
+      ],
+      "triggers": [
+        "sr501",
+        "pir",
+        "triage",
+        "when",
+        "hc-sr501",
+        "generic",
+        "motion",
+        "sensor",
+        "never",
+        "triggers",
+        "gpio"
       ]
     },
     {

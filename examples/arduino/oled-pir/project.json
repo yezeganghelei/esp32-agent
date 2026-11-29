@@ -1,0 +1,29 @@
+{
+  "target": "esp32s3",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "framework": "arduino",
+  "name": "oled_pir",
+  "pins": [
+    {
+      "gpio": 40,
+      "function": "PIR_OUT",
+      "protocol_bus": "gpio",
+      "device": "HC-SR501",
+      "direction": "input"
+    }
+  ],
+  "devices": [
+    {
+      "kind": "ssd1306",
+      "pins": {
+        "sda": 1,
+        "scl": 2
+      },
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ]
+}

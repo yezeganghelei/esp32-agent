@@ -50,6 +50,13 @@ def test_esphome_skills_indexed():
         assert skill_path(entry).exists()
 
 
+def test_hc_sr501_skill_indexed():
+    entry = get_skill("esp32-hc-sr501-pir-triage")
+    assert entry is not None
+    assert entry["source"] == "esp32-agent-skills"
+    assert skill_path(entry).exists()
+
+
 def test_registry_covers_every_corpus_skill():
     package = Path(esp32_agent.__file__).parent
     corpus = package / "skills" / "corpus"

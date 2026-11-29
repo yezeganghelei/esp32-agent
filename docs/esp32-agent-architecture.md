@@ -224,7 +224,7 @@ LEARN           新失败案例写入 casebook → 下次检索/规则增强
 | `validate/` | 引脚/配置/分区/栈检查 | `validate_pinmap(spec, chip)` | 引脚已实现；配置/分区/栈待接 |
 | `build/` | 编译与体积检查 | `compile_project(path, framework, docker)` | 已实现（pio/idf.py/Docker） |
 | `device/` | 设备发现、烧录、串口监视 | `list_ports/probe_chip/flash/monitor` | 已实现 |
-| `skills/` | vendored 技能语料 + 可检索 registry | `list/search/show/explain` | 已实现（736 条） |
+| `skills/` | vendored 技能语料 + 可检索 registry | `list/search/show/explain` | 已实现（737 条） |
 | `hints/` | 结构化排障规则与匹配引擎 | `match_text/match_codes/render` | 已实现（42 条） |
 | `diagnose/` | 端口/驱动/工具链/日志诊断 | `run_doctor/classify_log` | 已实现 |
 | `hil/` | 真机测试与回归 | `run_suite/regression` | 待做 |
@@ -338,7 +338,7 @@ esp32-agent/
 │   ├── hints/{catalog,engine,model}.py + data/hints.json
 │   ├── skills/
 │   │   ├── registry.py
-│   │   ├── data/registry.json     # 736 条（含参考与 skill）
+│   │   ├── data/registry.json     # 737 条（含参考与 skill）
 │   │   └── corpus/                # vendored + 自研 skill
 │   └── orchestrator/planner.py
 └── tests/                         # pytest 全量用例（数量随迭代变化）
@@ -524,7 +524,7 @@ Host (CI / 本地)
 | **P3 真机回归** | 可重复回归 | 回归套件 + 证据库 + 趋势 | 20 次回归稳定 | 未开始 |
 | **P4 学习闭环** | 越用越准 | 案例入库 + 规则增强 + CI | 新案例可命中；无退化 | 未开始 |
 
-**Skill 整合进度**：S1（registry + hints + doctor）、S2（引脚 hard gate）、S3（736 条可检索）、S4（troubleshoot + 失败自动提示）已落地；S5（MCP + CI drift）待做。
+**Skill 整合进度**：S1（registry + hints + doctor）、S2（引脚 hard gate）、S3（737 条可检索）、S4（troubleshoot + 失败自动提示）已落地；S5（MCP + CI drift）待做。
 
 **MVP 建议**：先做 P0+P1（1 块 S3 板 + I2C/GPIO），验证"NL → 代码 → 编译"闭环，再加入 P2 真机。
 
@@ -798,7 +798,7 @@ monitor           串口观察
 ### 16.9 当前边界
 
 - 已实现：9 芯片事实、引脚校验、四框架生成（ESP-IDF/Arduino/MicroPython/ESPHome）、编译封装、设备检测、烧录、串口监视、esp-rag 适配。
-- 已实现：736 条 registry、42 条 hints、`doctor`、`troubleshoot`、`explain`、失败自动提示、自研 triage skill。
+- 已实现：737 条 registry、42 条 hints、`doctor`、`troubleshoot`、`explain`、失败自动提示、自研 triage skill。
 - 已实现：本地知识库 17 篇、`knowledge search --source local|auto|rag`、RAG 导出脚本。
 - 未实现：ESPHome P2/P3、MicroPython 相机、HIL、真机回归、Evidence Store、MCP 服务、LLM planner、sdkconfig/分区/栈的完整合并。
 - ESP-IDF 生成代码使用 legacy `driver/i2c.h`，在 IDF 5.x 有弃用警告。
@@ -835,9 +835,9 @@ monitor           串口观察
 
 ### 17.1 语料与 registry
 
-- vendored：`esp32-agent-skills` 664 个技能（含 4 个 ESPHome skill）、`esp32-claude-workbench` 11 个技能、`ESP32-AI-Agent-Skill` 参考文档、`esp32-agent` 自研 triage skill。
-- registry：**736 条**，由 `scripts/build_skill_registry.py` 生成，运行时不解析 markdown。
-- 类型分布：check 73、playbook 95、workflow 76、advisory 434、reference 58。
+- vendored：`esp32-agent-skills` 665 个技能（含 4 个 ESPHome skill + 1 个 HC-SR501 PIR skill）、`esp32-claude-workbench` 11 个技能、`ESP32-AI-Agent-Skill` 参考文档、`esp32-agent` 自研 triage skill。
+- registry：**737 条**，由 `scripts/build_skill_registry.py` 生成，运行时不解析 markdown。
+- 类型分布：check 73、playbook 96、workflow 76、advisory 434、reference 58。
 
 registry 条目示例：
 
