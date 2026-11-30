@@ -1,0 +1,73 @@
+# Light sensor (LM393 photoresistor module, digital DO) + 0.96" SSD1306 I2C OLED
+# Board: YD-ESP32-S3-COREBOARD V1.4 (ESP32-S3-WROOM-1 N16R8)
+# Reference: examples/arduino/oled-light
+#   - LIGHT DO -> GPIO40 (active-low: DO LOW = BRIGHT), internal pull-up
+#   - OLED SDA -> GPIO1, SCL -> GPIO2, address 0x3C, 128x64
+esphome:
+  name: oled_light
+  friendly_name: oled_light
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  hardware_uart: UART0
+
+globals:
+  - id: light_events
+    type: int
+    restore_value: false
+    initial_value: "0"
+
+font:
+  - file: "gfonts://Roboto"
+    id: font_small
+    size: 9
+  - file: "gfonts://Roboto"
+    id: font_big
+    size: 18
+
+i2c:
+  id: bus_a
+  sda: GPIO1
+  scl: GPIO2
+  frequency: 400kHz
+  scan: true
+
+binary_sensor:
+  - platform: gpio
+    id: light_sensor
+    name: "Light"
+    device_class: light
+    pin:
+      number: GPIO40
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 10ms
+      - delayed_off: 10ms
+    on_press:
+      - lambda: |-
+          id(light_events) += 1;
+          ESP_LOGI("light", "Light BRIGHT (raw=LOW, events=%d)", id(light_events));
+    on_release:
+      - lambda: |-
+          ESP_LOGI("light", "Light DARK (raw=HIGH)");
+
+display:
+  - platform: ssd1306_i2c
+    model: "SSD1306 128x64"
+    address: 0x3C
+    i2c_id: bus_a
+    update_interval: 500ms
+    lambda: |-
+      it.fill(COLOR_OFF);
+      it.printf(0, 0, id(font_small), COLOR_ON, "LIGHT SENSOR  GPIO40");
+      it.printf(0, 10, id(font_big), COLOR_ON, "%s", id(light_sensor).state ? "BRIGHT" : "DARK");
+      it.printf(0, 30, id(font_small), COLOR_ON, "Raw: %s", id(light_sensor).state ? "LOW" : "HIGH");
+      it.printf(0, 40, id(font_small), COLOR_ON, "Events: %d", id(light_events));
+      it.printf(0, 50, id(font_small), COLOR_ON, "Uptime: %us", (unsigned) (millis() / 1000));
