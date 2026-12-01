@@ -1,0 +1,50 @@
+# WS2812 LED for Home Assistant.
+# Board: YD-ESP32-S3-COREBOARD V1.4 (ESP32-S3-WROOM-1 N16R8)
+# On-board WS2812 (XL-5050RGBC-WS2812B) data line on GPIO48.
+# HA can control color / brightness / effects (via native API).
+# Credentials live in secrets.yaml (git-ignored); never commit them.
+esphome:
+  name: ws2812-homeassistant
+  friendly_name: WS2812_HomeAssistant
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+  hardware_uart: UART0
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "WS2812_HomeAssistant fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: ws2812_led
+    name: "WS2812 LED"
+    pin: GPIO48
+    num_leds: 1
+    chipset: WS2812
+    rgb_order: GRB
+    restore_mode: RESTORE_DEFAULT_OFF
+    effects:
+      - addressable_rainbow:
+          name: Rainbow
+      - addressable_scan:
+          name: Scan
