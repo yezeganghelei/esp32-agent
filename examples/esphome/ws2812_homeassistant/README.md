@@ -56,7 +56,7 @@ Use the board's USB-C port silkscreened **COM** (CH343, UART0) for flashing/logs
 - Wi-Fi: connected to `HUAWEI-C402`; IP **192.168.3.231**; mDNS
   `ws2812-homeassistant.local` resolves; API `:6053` (Noise encryption) ready.
 - This firmware replaced the previous firmware on the same board.
-- HA color control: 未验证（需在 HA 添加集成后在面板实际调色）。
+- HA color control: **已验证**（在 HA 面板调色/亮度/特效正常）。
 
 ## Notes
 
