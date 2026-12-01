@@ -1,0 +1,31 @@
+{
+  "target": "esp32s3",
+  "board": "yd-esp32s3-coreboard-v1.4",
+  "framework": "esphome",
+  "name": "ws2812_ha",
+  "pins": [
+    {
+      "gpio": 48,
+      "function": "WS2812_DATA",
+      "protocol_bus": "ws2812",
+      "device": "WS2812",
+      "direction": "output",
+      "pull": "none"
+    }
+  ],
+  "devices": [
+    {
+      "kind": "ws2812",
+      "pins": {
+        "data": 48
+      },
+      "params": {
+        "color": [
+          0,
+          255,
+          0
+        ]
+      }
+    }
+  ]
+}
