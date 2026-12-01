@@ -3,9 +3,11 @@
 # Reference: examples/arduino/oled-light
 #   - LIGHT DO -> GPIO40 (active-low: DO LOW = BRIGHT), internal pull-up
 #   - OLED SDA -> GPIO1, SCL -> GPIO2, address 0x3C, 128x64
+# Home Assistant: wifi + native API (encryption) + OTA. Secrets live in
+# secrets.yaml (git-ignored) so credentials are never committed.
 esphome:
-  name: oled_light
-  friendly_name: oled_light
+  name: oled-light
+  friendly_name: OLED Light
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -16,6 +18,23 @@ esp32:
 logger:
   level: DEBUG
   hardware_uart: UART0
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "oled-light fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
 
 globals:
   - id: light_events
