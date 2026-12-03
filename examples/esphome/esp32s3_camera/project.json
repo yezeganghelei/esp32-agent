@@ -1,0 +1,15 @@
+{
+  "target": "esp32s3",
+  "board": "esp32s3-camera-coreboard-v1.0",
+  "framework": "esphome",
+  "name": "esp32s3_camera",
+  "devices": [
+    {
+      "kind": "camera",
+      "params": {
+        "frame_size": "VGA",
+        "pixel_format": "JPEG"
+      }
+    }
+  ]
+}

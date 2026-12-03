@@ -1,0 +1,65 @@
+# ESP32-S3-Camera N16R8 (OV2640, DVP) -> Home Assistant camera entity.
+# Board: ESP32-S3-Camera Core Board v1.0 (ESP32-S3-WROOM-1-N16R8, 16MB flash / 8MB octal PSRAM)
+# Camera pin mapping from the board profile (ESP32-S3-EYE / CAMERA_MODEL_ESP32S3_EYE).
+# PWDN/RESET are not wired (-1). Credentials live in secrets.yaml (git-ignored).
+esphome:
+  name: esp32s3-camera
+  friendly_name: ESP32-S3 Camera
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: INFO
+  hardware_uart: UART0
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "ESP32-S3-Camera fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+esp32_camera:
+  name: Camera
+  external_clock:
+    pin: GPIO15
+    frequency: 20MHz
+  i2c_pins:
+    sda: GPIO4
+    scl: GPIO5
+  data_pins:
+    - GPIO11  # D0 / Y2
+    - GPIO9   # D1 / Y3
+    - GPIO8   # D2 / Y4
+    - GPIO10  # D3 / Y5
+    - GPIO12  # D4 / Y6
+    - GPIO18  # D5 / Y7
+    - GPIO17  # D6 / Y8
+    - GPIO16  # D7 / Y9
+  vsync_pin: GPIO6
+  href_pin: GPIO7
+  pixel_clock_pin: GPIO13
+  resolution: 640x480
+  jpeg_quality: 12
+  vertical_flip: true
+  horizontal_mirror: false
+  frame_buffer_count: 2
+  max_framerate: 10 fps
