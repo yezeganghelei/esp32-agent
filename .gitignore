@@ -33,3 +33,6 @@ examples/esp-idf/oled-weather/main/secrets.h
 examples/esp-idf/oled-stocks/main/secrets.h
 
 examples/esp-idf/lvgl-weather/main/secrets.h
+
+# Docs are maintained in a separate git repository
+docs/
