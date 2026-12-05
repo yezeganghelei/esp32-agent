@@ -15,7 +15,7 @@ Validate ESPHome YAML at three separate levels:
 2. **Build validity** — `esphome compile` produces a firmware image.
 3. **Hardware behavior** — the image boots and the peripheral works on the target.
 
-A passing `config` or `compile` is not hardware evidence. Do not report `已验证` from host-side YAML checks.
+A passing `config` or `compile` is not hardware evidence. Do not report `Verified` from host-side YAML checks.
 
 ## Required inputs
 

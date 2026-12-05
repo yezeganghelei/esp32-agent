@@ -29,9 +29,9 @@ _DEVICES = [
 _PROTOCOL_KEYWORDS = {
     "i2c": ("i2c",),
     "spi": ("spi",),
-    "uart": ("uart", "串口"),
+    "uart": ("uart", "serial"),
     "pwm": ("pwm",),
-    "adc": ("adc", "模拟"),
+    "adc": ("adc", "analog"),
     "onewire": ("onewire", "1-wire", "1wire"),
 }
 
@@ -103,7 +103,7 @@ def plan_from_text(text: str) -> Dict[str, Any]:
         notes.append("No explicit target found; defaulting to esp32.")
 
     framework = "espidf" if ("esp-idf" in lower or "espidf" in lower or "idf" in lower) else "arduino"
-    wifi = any(word in lower for word in ("wifi", "wi-fi", "无线", "wlan"))
+    wifi = any(word in lower for word in ("wifi", "wi-fi", "wireless", "wlan"))
 
     spec = ProjectSpec(target=target, framework=framework, wifi=wifi)
 

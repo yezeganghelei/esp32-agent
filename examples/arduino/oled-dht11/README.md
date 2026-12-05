@@ -6,7 +6,7 @@ DHT11 temperature/humidity + 0.96" I2C OLED (ESP32-S3 16R8N).
 
 | DHT11 | ESP32-S3 |
 |---|---|
-| VCC | 3V3 (3.3鈥?V) |
+| VCC | 3V3 (3.3-5V) |
 | GND | GND |
 | DATA | GPIO40 |
 
@@ -18,7 +18,7 @@ DHT11 temperature/humidity + 0.96" I2C OLED (ESP32-S3 16R8N).
 | SCL | GPIO2 |
 
 - DHT11 modules usually include the 10k pull-up on DATA. A bare sensor needs
-  a 4.7k鈥?0k pull-up to 3.3V.
+  a 4.7k-10k pull-up to 3.3V.
 - GPIO40 must not be shared with the PIR example; it may also be an SD/JTAG pin on some boards. It avoids the OLED (1/2), RGB LED (48), USB (19/20) and
   UART0 (43/44).
 
@@ -62,8 +62,6 @@ DHT11 is read every 2.5 s; the display redraws every 0.5 s.
 The firmware expects **DATA on GPIO40**. If your DHT11 is wired to another GPIO,
 change `DHT_PIN` and rebuild. Also verify:
 - VCC 3.3 V (or 5 V) and common GND;
-- DATA has a 4.7k鈥?0k pull-up (modules usually include it);
+- DATA has a 4.7k-10k pull-up (modules usually include it);
 - the DHT11 pin order is correct (bare sensor: VCC/DATA/NC/GND);
 - GPIO40 is not used by another peripheral.
-
-

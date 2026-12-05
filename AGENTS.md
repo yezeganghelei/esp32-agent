@@ -26,22 +26,22 @@ in this repo, end the response with the execution report defined in
 
 Rules:
 
-- Keep the fixed 9-section order: 工程/变更 → 生成结果 → 静态校验 → 编译 →
-  烧录/下载 → 测试/证据 → 复现命令 → 限制/未验证 → Git 状态。
-- Use the status words exactly: `已验证` / `编译通过` / `烧录成功` / `未验证` /
-  `不适用`. Never report `编译通过` as `已验证`.
+- Keep the fixed 9-section order: Project/Changes → Generated Result → Static Validation → Build →
+  Flash/Download → Test/Evidence → Repro Commands → Limitations/Unverified → Git Status.
+- Use the status words exactly: `Verified` / `Compile passed` / `Flash succeeded` / `Unverified` /
+  `Not applicable`. Never report `Compile passed` as `Verified`.
 - Only include commands, sizes, ports, MACs and logs that were actually executed
-  or observed. Mark everything else `未执行` / `未验证`.
-- Do not fabricate hardware evidence. "已广播" is not "已连接".
+  or observed. Mark everything else `Not executed` / `Unverified`.
+- Do not fabricate hardware evidence. "broadcasted" is not "connected".
 - Always state the **board model** in section 1 and in the top summary line of
   the report (board name + id from `spec.board` /
-  `facts/boards/<id>/board.json`). If the board is unknown, write `未指定`.
+  `facts/boards/<id>/board.json`). If the board is unknown, write `unspecified`.
   The `validate` output and generated `README.md` also show a `Board:` line.
 
 ## Section 5 — flash/download interaction (required)
 
 If flashing is **not executed, not verified, failed, or the chip/port is not
-detected**, section 5 must not stop at `未验证`. It must:
+detected**, section 5 must not stop at `Unverified`. It must:
 
 1. State what is missing (port busy / not in download mode / no device).
 2. Give concrete download-mode steps for the board (default ESP32-S3 DevKitC-1):
@@ -52,7 +52,7 @@ detected**, section 5 must not stop at `未验证`. It must:
 4. **Pause and ask the user to confirm** the board is in download mode before
    retrying. Do not retry in a loop on your own.
 
-If the port is held (`access denied` / `拒绝访问`), first tell the user to close
+If the port is held (`access denied`), first tell the user to close
 the process occupying `COMx` (e.g. a leftover `*-agent monitor`), then retry.
 
 ## Device acceptance gate (required)
@@ -62,7 +62,7 @@ A device/feature is **not done** until it passes
 
 - G1 compile, G2 flash/boot, **G3 hardware functional evidence**, G4 failure modes,
   G5 docs.
-- `编译通过` is not `已验证`; no hardware evidence => `未验证`, not done.
+- `Compile passed` is not `Verified`; no hardware evidence => `Unverified`, not done.
 - Use [`docs/hardware-verification-checklist.md`](docs/hardware-verification-checklist.md)
   for power / XCLK / PWDN-RESET / bus scan.
 - Record the acceptance template in the device README or

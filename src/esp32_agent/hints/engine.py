@@ -67,5 +67,5 @@ def render_hints(hints: List[Hint]) -> str:
         for command in hint.commands:
             lines.append(f"  $ {command}")
         if hint.reference:
-            lines.append(f"  参考: {hint.reference}")
+            lines.append(f"  Reference: {hint.reference}")
     return "\n".join(lines)

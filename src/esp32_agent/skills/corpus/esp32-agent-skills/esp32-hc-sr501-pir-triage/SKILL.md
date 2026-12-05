@@ -31,7 +31,7 @@ Record:
 - firmware read interval/event logic and serial log;
 - whether an SD card, camera, JTAG, or strapping pin shares the GPIO.
 
-Mark missing measurements **unknown**. Do not claim `已验证` from a raw=0 log.
+Mark missing measurements **unknown**. Do not claim `Verified` from a raw=0 log.
 
 ## Engineering model
 

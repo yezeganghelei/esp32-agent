@@ -32,7 +32,7 @@ pins are left untouched.
 
 ## Home Assistant
 
-Add in HA: **设置 → 设备与服务 → 添加集成 → ESPHome → `<device-ip>`**, then enter
+Add in HA: **Settings → Devices & Services → Add Integration → ESPHome → `<device-ip>`**, then enter
 the API encryption key from `secrets.yaml`. HA exposes a **Camera** entity
 (live stills / stream) plus diagnostics.
 
@@ -59,7 +59,7 @@ hold **BOOT (GPIO0)** → tap **RST/EN** → release **BOOT**, then retry.
 ## Current test (2026-12-02, COM6)
 
 - `esp32-agent validate` → VALID (ESP32-S3-Camera N16R8).
-- `esphome config` → Configuration is valid!; `esphome compile` → 编译通过
+- `esphome config` → Configuration is valid!; `esphome compile` → Compile passed
   (app 924,399 B; Flash 11.4%, RAM 34.8%).
 - Upload COM6 (CH343): OK, hash verified. Chip ESP32-S3 rev0.2,
   MAC `80:b5:4e:c6:36:48`, 16MB flash.
@@ -70,7 +70,7 @@ hold **BOOT (GPIO0)** → tap **RST/EN** → release **BOOT**, then retry.
   (magic FFD8) captured** — sensor init + capture verified.
 - Image is rotated ~90° (camera module mounted sideways); ESPHome supports
   `vertical_flip`/`horizontal_mirror` only, not 90° rotation.
-- HA UI camera entity: 未验证（需在 HA 添加集成后查看）；API 层面已确认 Camera 实体。
+- HA UI camera entity: Unverified (check after adding the integration in HA); Camera entity confirmed at the API level.
 
 ## Notes
 

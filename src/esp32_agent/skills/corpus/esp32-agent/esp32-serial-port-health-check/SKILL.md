@@ -21,7 +21,7 @@ It does not replace:
 
 Use it when:
 
-- the user asks "检查串口" / "check the current port";
+- the user asks "check the serial port" / "check the current port";
 - a COM port exists but cannot be opened;
 - there is no serial output;
 - the log shows `boot:0x0 (DOWNLOAD(USB/UART0))` or `waiting for download`;

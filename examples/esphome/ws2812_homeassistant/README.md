@@ -17,7 +17,7 @@ no external wiring needed.
 
 ## Home Assistant
 
-Add in HA: **设置 → 设备与服务 → 添加集成 → ESPHome → `<device-ip>`**, then enter
+Add in HA: **Settings → Devices & Services → Add Integration → ESPHome → `<device-ip>`**, then enter
 the API encryption key from `secrets.yaml`. HA exposes a **Light** entity with a
 color picker, brightness and the two effects.
 
@@ -50,13 +50,13 @@ Use the board's USB-C port silkscreened **COM** (CH343, UART0) for flashing/logs
 ## Current test (2026-12-01, COM7)
 
 - `esp32-agent validate` → VALID (10.0 mA).
-- `esphome config` → Configuration is valid!; `esphome compile` → 编译通过
+- `esphome config` → Configuration is valid!; `esphome compile` → Compile passed
   (app 863,519 B; Flash 10.6%, RAM 30.5%).
 - Upload COM7 (CH343): OK, hash verified (ESP32-S3 rev0.2, 16MB).
 - Wi-Fi: connected to `HUAWEI-C402`; IP **192.168.3.231**; mDNS
   `ws2812-homeassistant.local` resolves; API `:6053` (Noise encryption) ready.
 - This firmware replaced the previous firmware on the same board.
-- HA color control: **已验证**（在 HA 面板调色/亮度/特效正常）。
+- HA color control: **Verified** (color, brightness and effects work from the HA panel).
 
 ## Notes
 

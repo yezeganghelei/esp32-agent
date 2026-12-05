@@ -229,7 +229,7 @@ def _cmd_build(args: argparse.Namespace) -> int:
                 f"{result.error or ''}\n{result.output or ''}", stage="build"
             )
             if hints:
-                print("\n建议:")
+                print("\nSuggestions:")
                 _show_hints(hints)
     return 0 if result.ok else 1
 
@@ -386,7 +386,7 @@ def _cmd_flash(args: argparse.Namespace) -> int:
                 f"{result.error or ''}\n{result.output or ''}", stage="flash", codes=codes
             )
             if hints:
-                print("\n建议:")
+                print("\nSuggestions:")
                 _show_hints(hints)
     return 0 if result.ok else 1
 
@@ -401,7 +401,7 @@ def _cmd_monitor(args: argparse.Namespace) -> int:
         codes = [] if list_ports() else ["FLASH_NO_PRESENT_PORT"]
         hints = classify_log(str(exc), stage="monitor", codes=codes)
         if hints:
-            print("\n建议:", file=sys.stderr)
+            print("\nSuggestions:", file=sys.stderr)
             print(render_hints(hints), file=sys.stderr)
         return 2
 
@@ -533,7 +533,7 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
             for evidence in check["evidence"]:
                 print(f"  {evidence}")
         if hints:
-            print("\n建议:")
+            print("\nSuggestions:")
             _show_hints(hints)
         else:
             print("\nNo issues detected.")

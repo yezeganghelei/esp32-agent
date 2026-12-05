@@ -28,5 +28,5 @@ If the camera is unavailable, the sketch still starts AP/HTTP and returns
 
 On the current test board (2026-11-22), the camera did not respond on SCCB
 (`ESP_ERR_NOT_SUPPORTED`); the ESP-IDF webcamera/camera-bringup fail the same
-way. AP/HTTP starts normally; camera stream is `未验证` until the camera module
+way. AP/HTTP starts normally; camera stream is `Unverified` until the camera module
 is reseated/checked.

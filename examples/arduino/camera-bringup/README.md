@@ -30,5 +30,5 @@ I camera: camera bring-up OK
 On the current test board (2026-11-22), the camera did **not** respond on SCCB:
 both this Arduino port and `examples/esp-idf/camera-bringup` fail with
 `ESP_ERR_NOT_SUPPORTED` / `Detected camera not supported`. Compile and flash
-pass; the camera path is `未验证` until the camera FPC/connector and 3.3 V /
+pass; the camera path is `Unverified` until the camera FPC/connector and 3.3 V /
 1.2 V rails are checked. Reseat the camera module and retry.

@@ -44,7 +44,7 @@ Configured with `wifi:` + native `api:` (Noise encryption) + `ota:`:
 - API: port 6053, encryption key in `secrets.yaml`
 - Fallback AP + captive portal if Wi-Fi fails
 
-Add in HA: **设置 → 设备与服务 → 添加集成 → ESPHome → `192.168.3.231`**
+Add in HA: **Settings → Devices & Services → Add Integration → ESPHome → `192.168.3.231`**
 (or `oled-light.local`), then enter the API encryption key from `secrets.yaml`.
 HA Container in Docker may not auto-discover via mDNS, so add by IP.
 

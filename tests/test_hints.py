@@ -83,4 +83,4 @@ def test_get_hint_and_render():
     assert hint is not None
     text = render_hints([hint])
     assert "FLASH_NO_PRESENT_PORT" in text
-    assert "参考:" in text
+    assert "Reference:" in text

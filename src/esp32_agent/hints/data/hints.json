@@ -6,13 +6,13 @@
       "severity": "error",
       "skill": "usb-cdc-uart0-flashing-path-audit",
       "reference": "skills/corpus/esp32-agent-skills/usb-cdc-uart0-flashing-path-audit/SKILL.md",
-      "match": {"any": ["no serial port detected", "no serial port", "no present port", "未检测到串口"]},
-      "title": "未检测到在线串口",
-      "message": "板子未枚举为串口。常见原因：未连接、充电线、接错 USB 口、驱动缺失或板子未进入下载模式。",
+      "match": {"any": ["no serial port detected", "no serial port", "no present port", "no serial port found"]},
+      "title": "No online serial port detected",
+      "message": "The board is not enumerated as a serial port. Common causes: not connected, charge-only cable, wrong USB port, missing driver, or the board is not in download mode.",
       "actions": [
-        "换一根确认可传数据的 USB 线",
-        "确认接的是开发板的 USB 口（原生 USB）或 UART 口（需 CP210x/CH340 驱动）",
-        "原生 USB 板：按住 BOOT，点一下 RESET，松开 BOOT 后重试"
+        "Try a USB cable confirmed to carry data",
+        "Confirm you use the board's USB port (native USB) or UART port (CP210x/CH340 driver required)",
+        "Native USB boards: hold BOOT, tap RESET, release BOOT, then retry"
       ],
       "commands": ["esp32-agent device detect", "esp32-agent device detect --probe --port COM7"]
     },
@@ -22,13 +22,13 @@
       "severity": "error",
       "skill": "esp32-no-serial-port-enumeration-triage",
       "reference": "skills/corpus/esp32-agent/esp32-no-serial-port-enumeration-triage/SKILL.md",
-      "match": {"any": ["no new usb device detected", "no present port", "present=false", "ghost", "no vid_303a", "完全没有枚举"]},
-      "title": "板子没有被电脑枚举",
-      "message": "拔插时 Windows 没有新增 USB 设备。优先检查数据线、直连主机、UART/USB 口选择与下载模式，而不是 COM 号或烧录命令。",
+      "match": {"any": ["no new usb device detected", "no present port", "present=false", "ghost", "no vid_303a", "not enumerated"]},
+      "title": "Board is not enumerated by the computer",
+      "message": "Plugging/unplugging does not add a USB device in Windows. Check the data cable, direct host connection, UART/USB port choice and download mode before blaming the COM number or flash command.",
       "actions": [
-        "换一根确定能传数据的 USB 线，直连电脑（不要经扩展坞/Hub）",
-        "先试 UART/COM 口（需 CP210x/CH340 驱动），再试 USB 口（原生 USB-Serial/JTAG）",
-        "按住 BOOT → 点 RESET → 松开 BOOT，然后重新插拔"
+        "Use a USB cable confirmed to carry data, connected directly to the PC (no dock/hub)",
+        "Try the UART/COM port first (CP210x/CH340 driver required), then the USB port (native USB-Serial/JTAG)",
+        "Hold BOOT, tap RESET, release BOOT, then replug"
       ],
       "commands": ["esp32-agent device detect", "esp32-agent doctor --json"]
     },
@@ -38,12 +38,12 @@
       "severity": "warning",
       "skill": "usb-cdc-uart0-flashing-path-audit",
       "reference": "skills/corpus/esp32-agent-skills/usb-cdc-uart0-flashing-path-audit/SKILL.md",
-      "match": {"any": ["present=false", "present: false", "ghost", "残留", "unknown usb"]},
-      "title": "检测到残留串口记录",
-      "message": "这些 COM 口是历史设备记录（Present=False），不能用于烧录。",
+      "match": {"any": ["present=false", "present: false", "ghost", "stale", "unknown usb"]},
+      "title": "Stale serial port record detected",
+      "message": "These COM ports are historical device records (Present=False) and cannot be used for flashing.",
       "actions": [
-        "在设备管理器中显示隐藏设备，卸载残留 COM 口",
-        "重新插拔开发板，确认出现 Present=True 的 COMx"
+        "Show hidden devices in Device Manager and uninstall the stale COM ports",
+        "Replug the board and confirm a COMx with Present=True appears"
       ],
       "commands": ["esp32-agent device detect"]
     },
@@ -53,10 +53,10 @@
       "severity": "warning",
       "skill": "usb-cdc-uart0-flashing-path-audit",
       "reference": "skills/corpus/esp32-agent-skills/usb-cdc-uart0-flashing-path-audit/SKILL.md",
-      "match": {"any": ["multiple serial ports", "多个串口"]},
-      "title": "检测到多个串口",
-      "message": "工具无法确定目标板，请显式指定端口。",
-      "actions": ["拔掉其他串口设备，或用 --port 指定"],
+      "match": {"any": ["multiple serial ports", "multiple com ports"]},
+      "title": "Multiple serial ports detected",
+      "message": "The tool cannot determine the target board; specify the port explicitly.",
+      "actions": ["Disconnect other serial devices, or specify with --port"],
       "commands": ["esp32-agent device detect", "esp32-agent flash out --port COM7 --yes"]
     },
     {
@@ -65,13 +65,13 @@
       "severity": "error",
       "skill": "serial-log-capture-and-baud-forensics",
       "reference": "skills/corpus/esp32-agent-skills/serial-log-capture-and-baud-forensics/SKILL.md",
-      "match": {"any": ["could not open port", "access is denied", "permission denied", "port is busy", "端口占用"]},
-      "title": "串口无法打开、被占用或不存在",
-      "message": "端口号可能不存在（板子未连接/换了口），或被其他监视器/IDE 占用，或当前用户无权限。",
+      "match": {"any": ["could not open port", "access is denied", "permission denied", "port is busy", "port in use"]},
+      "title": "Serial port cannot be opened, is busy, or does not exist",
+      "message": "The port number may not exist (board not connected / port changed), may be held by another monitor/IDE, or the current user lacks permission.",
       "actions": [
-        "用 device detect 确认当前端口号",
-        "关闭其他串口工具（Arduino IDE、PuTTY、monitor 等）",
-        "确认驱动与权限"
+        "Use device detect to confirm the current port number",
+        "Close other serial tools (Arduino IDE, PuTTY, monitor, etc.)",
+        "Confirm driver and permissions"
       ],
       "commands": ["esp32-agent device detect", "esp32-agent monitor --port COM7"]
     },
@@ -82,12 +82,12 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["idf.py not found", "idf.py: command not found", "idf_path", "idf.py not available"]},
-      "title": "未找到 ESP-IDF 工具链",
-      "message": "需要先加载 ESP-IDF 的 export 脚本，或安装 ESP-IDF 5.x；没有本地 IDF 时可显式用 Docker。",
+      "title": "ESP-IDF toolchain not found",
+      "message": "Load the ESP-IDF export script first, or install ESP-IDF 5.x; when no local IDF exists you can explicitly use Docker.",
       "actions": [
-        "在 ESP-IDF 安装目录执行 export.ps1 / export.bat",
-        "确认 idf.py --version 可用",
-        "没有本地 IDF：esp32-agent build <path> --framework espidf --docker"
+        "Run export.ps1 / export.bat in the ESP-IDF install directory",
+        "Confirm idf.py --version works",
+        "No local IDF: esp32-agent build <path> --framework espidf --docker"
       ],
       "commands": [
         ". C:\\Espressif\\frameworks\\esp-idf-v5.x\\export.ps1",
@@ -100,13 +100,13 @@
       "severity": "error",
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
-      "match": {"any": ["docker not found", "docker: command not found", "docker: 无法将"]},
-      "title": "未找到 Docker",
-      "message": "使用 --docker 编译需要 Docker Desktop（Windows 需 WSL2）或 Linux docker。",
+      "match": {"any": ["docker not found", "docker: command not found", "docker: the term"]},
+      "title": "Docker not found",
+      "message": "Building with --docker requires Docker Desktop (WSL2 on Windows) or Linux docker.",
       "actions": [
-        "安装并启动 Docker Desktop，确认 docker --version 可用",
-        "或改用本机 ESP-IDF：export.ps1 后执行 esp32-agent build",
-        "Docker 只负责编译；烧录仍走本机串口"
+        "Install and start Docker Desktop, confirm docker --version works",
+        "Or use a local ESP-IDF: after export.ps1 run esp32-agent build",
+        "Docker only handles compilation; flashing still uses the local serial port"
       ],
       "commands": ["docker --version", "esp32-agent tools"]
     },
@@ -117,11 +117,11 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["docker build currently supports espidf only"]},
-      "title": "Docker 编译仅支持 ESP-IDF",
-      "message": "Arduino 工程请使用本机 PlatformIO；--docker 仅用于 ESP-IDF。",
+      "title": "Docker build supports ESP-IDF only",
+      "message": "For Arduino projects use a local PlatformIO; --docker is for ESP-IDF only.",
       "actions": [
-        "Arduino：python -m pip install platformio，然后 esp32-agent build <path> --framework arduino",
-        "ESP-IDF：esp32-agent build <path> --framework espidf --docker"
+        "Arduino: python -m pip install platformio, then esp32-agent build <path> --framework arduino",
+        "ESP-IDF: esp32-agent build <path> --framework espidf --docker"
       ],
       "commands": [
         "esp32-agent build out --framework arduino",
@@ -135,9 +135,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["idf.py --version failed", "cannot determine idf version", "idf version"]},
-      "title": "无法确认 ESP-IDF 版本",
-      "message": "idf.py 存在但版本查询失败，可能是环境未加载或安装不完整。",
-      "actions": ["重新执行 ESP-IDF 的 export 脚本", "确认 idf.py --version 可运行", "确认 PATH 中是预期的 IDF"],
+      "title": "Cannot determine ESP-IDF version",
+      "message": "idf.py exists but the version query failed; the environment may not be loaded or the install is incomplete.",
+      "actions": ["Re-run the ESP-IDF export script", "Confirm idf.py --version runs", "Confirm PATH points to the expected IDF"],
       "commands": ["idf.py --version", "where.exe idf.py"]
     },
     {
@@ -147,9 +147,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["idf_path is empty", "idf.py found but idf_path"]},
-      "title": "idf.py 与 IDF_PATH 不匹配",
-      "message": "idf.py 在 PATH 上，但 IDF_PATH 为空，可能导致找不到工具链或组件。",
-      "actions": ["在当前 shell 执行 export.ps1 / export.bat", "确认新开的 shell 继承环境变量"],
+      "title": "idf.py and IDF_PATH do not match",
+      "message": "idf.py is on PATH but IDF_PATH is empty, which can make the toolchain or components unfindable.",
+      "actions": ["Run export.ps1 / export.bat in the current shell", "Confirm a newly opened shell inherits the environment variables"],
       "commands": ["$env:IDF_PATH", "idf.py --version"]
     },
     {
@@ -159,9 +159,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["xtensa-esp32", "riscv32-esp-elf-gcc", "idf_toolchain", "toolchain not found"]},
-      "title": "目标工具链未找到",
-      "message": "本地 IDF 存在，但目标对应的交叉编译器不在 PATH 上。",
-      "actions": ["重新执行 ESP-IDF export 脚本", "确认 idf.py --list-targets 包含该目标", "或用 Docker 编译"],
+      "title": "Target toolchain not found",
+      "message": "A local IDF exists, but the target cross-compiler is not on PATH.",
+      "actions": ["Re-run the ESP-IDF export script", "Confirm idf.py --list-targets includes the target", "Or build with Docker"],
       "commands": ["idf.py --list-targets", "esp32-agent build <project> --framework espidf --docker"]
     },
     {
@@ -171,9 +171,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["idf.py --list-targets does not include", "unsupported target"]},
-      "title": "当前 IDF 不支持该 target",
-      "message": "idf.py --list-targets 中没有期望的芯片目标，可能是 IDF 版本过旧。",
-      "actions": ["确认实际芯片型号", "升级 ESP-IDF 到支持该目标的版本", "或用 Docker 镜像"],
+      "title": "Current IDF does not support this target",
+      "message": "idf.py --list-targets does not include the expected chip target; the IDF version may be too old.",
+      "actions": ["Confirm the actual chip model", "Upgrade ESP-IDF to a version that supports the target", "Or use a Docker image"],
       "commands": ["idf.py --list-targets", "idf.py --version"]
     },
     {
@@ -183,9 +183,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["platformio core", "pio --version failed", "platformio version"]},
-      "title": "PlatformIO 版本异常",
-      "message": "pio 存在但版本查询失败，可能是安装损坏或环境冲突。",
-      "actions": ["升级/重装 PlatformIO", "确认 pio --version 可用"],
+      "title": "PlatformIO version abnormal",
+      "message": "pio exists but the version query failed; the install may be corrupted or the environment conflicted.",
+      "actions": ["Upgrade/reinstall PlatformIO", "Confirm pio --version works"],
       "commands": ["pio --version", "python -m pip install -U platformio"]
     },
     {
@@ -195,9 +195,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["espressif32 platform not installed", "cannot list platformio platforms"]},
-      "title": "缺少 espressif32 平台",
-      "message": "PlatformIO 可用，但没有安装 ESP32 的 espressif32 平台。",
-      "actions": ["安装 espressif32 平台", "在项目目录执行 pio run"],
+      "title": "espressif32 platform missing",
+      "message": "PlatformIO is available but the ESP32 espressif32 platform is not installed.",
+      "actions": ["Install the espressif32 platform", "Run pio run in the project directory"],
       "commands": ["pio pkg install --platform espressif32", "pio platform list"]
     },
     {
@@ -207,9 +207,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["arduino-cli not found", "arduino-cli version", "arduino cli"]},
-      "title": "arduino-cli 不可用",
-      "message": "未找到 arduino-cli；如果使用 PlatformIO，可以忽略。",
-      "actions": ["安装 arduino-cli，或改用 PlatformIO", "确认 arduino-cli version 可用"],
+      "title": "arduino-cli unavailable",
+      "message": "arduino-cli not found; if you use PlatformIO you can ignore this.",
+      "actions": ["Install arduino-cli, or switch to PlatformIO", "Confirm arduino-cli version works"],
       "commands": ["arduino-cli version", "esp32-agent build <project> --framework arduino"]
     },
     {
@@ -219,9 +219,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["esp32 core not installed", "cannot list arduino cores"]},
-      "title": "缺少 Arduino ESP32 core",
-      "message": "arduino-cli 可用，但没有安装 esp32:esp32 core。",
-      "actions": ["安装 esp32 core", "确认 arduino-cli core list 中出现 esp32:esp32"],
+      "title": "Arduino ESP32 core missing",
+      "message": "arduino-cli is available but the esp32:esp32 core is not installed.",
+      "actions": ["Install the esp32 core", "Confirm esp32:esp32 appears in arduino-cli core list"],
       "commands": ["arduino-cli core install esp32:esp32", "arduino-cli core list"]
     },
     {
@@ -231,9 +231,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["python version too old", "python 3.6", "python 3.7"]},
-      "title": "Python 版本可能过旧",
-      "message": "ESP-IDF 5.x 工具链对 Python 版本有要求，过旧会导致脚本失败。",
-      "actions": ["使用 ESP-IDF 安装器自带的 Python 环境", "或在项目 venv 中使用受支持的 Python"],
+      "title": "Python version may be too old",
+      "message": "The ESP-IDF 5.x toolchain requires a certain Python version; an older one will make scripts fail.",
+      "actions": ["Use the Python environment bundled with the ESP-IDF installer", "Or use a supported Python in a project venv"],
       "commands": ["python --version", "esp32-agent tools"]
     },
     {
@@ -243,9 +243,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["cmake not found", "ninja not found", "tool version"]},
-      "title": "CMake/Ninja 不可用或版本异常",
-      "message": "ESP-IDF 通常自带 CMake/Ninja；若未找到，可能是环境未加载或 PATH 不完整。",
-      "actions": ["重新执行 ESP-IDF export 脚本", "确认 cmake/ninja 版本可用"],
+      "title": "CMake/Ninja unavailable or version abnormal",
+      "message": "ESP-IDF normally bundles CMake/Ninja; if not found, the environment may not be loaded or PATH is incomplete.",
+      "actions": ["Re-run the ESP-IDF export script", "Confirm cmake/ninja versions work"],
       "commands": ["cmake --version", "ninja --version"]
     },
     {
@@ -255,9 +255,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["expected esp32", "sdkconfig says", "no config_idf_target"]},
-      "title": "目标芯片与 sdkconfig 不一致",
-      "message": "期望 target、sdkconfig 与构建目标不一致，会导致缺符号或 Kconfig 错误。",
-      "actions": ["确认板子型号", "备份 sdkconfig 后重新 set-target", "检查 sdkconfig.defaults"],
+      "title": "Target chip and sdkconfig disagree",
+      "message": "The expected target, sdkconfig and build target disagree, causing missing symbols or Kconfig errors.",
+      "actions": ["Confirm the board model", "Back up sdkconfig then re-run set-target", "Check sdkconfig.defaults"],
       "commands": ["idf.py -C <project> set-target esp32s3", "idf.py -C <project> build"]
     },
     {
@@ -267,9 +267,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["build cache target", "cmakecache", "stale build cache"]},
-      "title": "构建缓存来自另一个 target",
-      "message": "build/CMakeCache.txt 的 IDF_TARGET 与 sdkconfig 不一致。",
-      "actions": ["删除 build/ 或执行 idf.py fullclean", "重新按当前 target 构建"],
+      "title": "Build cache comes from another target",
+      "message": "The IDF_TARGET in build/CMakeCache.txt disagrees with sdkconfig.",
+      "actions": ["Delete build/ or run idf.py fullclean", "Rebuild for the current target"],
       "commands": ["idf.py -C <project> fullclean", "idf.py -C <project> build"]
     },
     {
@@ -279,9 +279,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["gib free", "disk", "no space"]},
-      "title": "磁盘空间不足",
-      "message": "完整构建会占用数 GB；空间不足会导致截断或链接失败。",
-      "actions": ["清理 build/ 或旧 artifacts", "释放项目所在磁盘空间"],
+      "title": "Insufficient disk space",
+      "message": "A full build needs several GB; insufficient space causes truncation or link failures.",
+      "actions": ["Clean build/ or old artifacts", "Free up space on the project's disk"],
       "commands": ["esp32-agent doctor --build --project <project>"]
     },
     {
@@ -291,9 +291,9 @@
       "skill": "esp32-local-build-environment-readiness",
       "reference": "skills/corpus/esp32-agent/esp32-local-build-environment-readiness/SKILL.md",
       "match": {"any": ["path contains", "non-ascii", "long path"]},
-      "title": "项目路径可能有问题",
-      "message": "空格、非 ASCII 或超长路径可能导致工具链/脚本处理异常。",
-      "actions": ["把项目放到短路径、纯 ASCII、无空格的位置", "避免过深的目录层级"],
+      "title": "Project path may be problematic",
+      "message": "Spaces, non-ASCII characters or very long paths can make the toolchain/scripts misbehave.",
+      "actions": ["Put the project on a short, pure-ASCII, space-free path", "Avoid overly deep directory levels"],
       "commands": ["esp32-agent doctor --build --project <project>"]
     },
     {
@@ -303,9 +303,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["platformio (pio", "pio not found", "platformio not found", "pio/platformio"]},
-      "title": "未找到 PlatformIO",
-      "message": "Arduino 工程的编译/烧录需要 PlatformIO。",
-      "actions": ["安装 PlatformIO 后重试"],
+      "title": "PlatformIO not found",
+      "message": "Compiling/flashing Arduino projects requires PlatformIO.",
+      "actions": ["Install PlatformIO and retry"],
       "commands": ["python -m pip install platformio", "pio --version"]
     },
     {
@@ -315,9 +315,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/references/flash_failures.md",
       "match": {"any": ["esptool not installed", "esptool not found"]},
-      "title": "未找到 esptool",
-      "message": "esptool 用于芯片探测和 ESP-IDF 回退烧录。",
-      "actions": ["安装 esptool"],
+      "title": "esptool not found",
+      "message": "esptool is used for chip probing and ESP-IDF fallback flashing.",
+      "actions": ["Install esptool"],
       "commands": ["python -m pip install esptool", "python -m esptool version"]
     },
     {
@@ -326,10 +326,10 @@
       "severity": "warning",
       "skill": "esp32-usb-serial-jtag-debug",
       "reference": "skills/corpus/esp32-agent-skills/esp32-usb-serial-jtag-debug/SKILL.md",
-      "match": {"any": ["vid_303a", "pid_1001", "usb jtag/serial", "native usb", "原生 usb"]},
-      "title": "使用原生 USB Serial/JTAG",
-      "message": "S3/C3/C6 等原生 USB 口在复位/烧录时会重新枚举，端口号可能变化。",
-      "actions": ["烧录后等待端口重新出现", "若端口消失，手动进入下载模式"],
+      "match": {"any": ["vid_303a", "pid_1001", "usb jtag/serial", "native usb", "native usb serial"]},
+      "title": "Using native USB Serial/JTAG",
+      "message": "Native USB ports on S3/C3/C6 re-enumerate on reset/flash, so the port number may change.",
+      "actions": ["After flashing, wait for the port to reappear", "If the port disappears, enter download mode manually"],
       "commands": ["esp32-agent device detect", "esp32-agent flash out --port COM7 --yes"]
     },
     {
@@ -339,9 +339,9 @@
       "skill": "usb-cdc-uart0-flashing-path-audit",
       "reference": "skills/corpus/esp32-agent-skills/usb-cdc-uart0-flashing-path-audit/SKILL.md",
       "match": {"any": ["cp210", "ch340", "ch9102", "ftdi", "silicon labs"]},
-      "title": "USB-UART 桥需要驱动",
-      "message": "板载 UART 桥（CP210x/CH340/CH9102）需要安装对应驱动后才能出现串口。",
-      "actions": ["安装厂商驱动后重新插拔", "确认设备管理器中出现 COMx"],
+      "title": "USB-UART bridge needs a driver",
+      "message": "The onboard UART bridge (CP210x/CH340/CH9102) needs its driver installed before a serial port appears.",
+      "actions": ["Install the vendor driver and replug", "Confirm a COMx appears in Device Manager"],
       "commands": ["esp32-agent device detect"]
     },
     {
@@ -351,12 +351,12 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/references/flash_failures.md",
       "match": {"any": ["failed to connect", "no serial data received", "no data received"]},
-      "title": "芯片未连接或未进入下载模式",
-      "message": "常见于 BOOT 未拉低、错误端口、充电线、驱动缺失或波特率过高。",
+      "title": "Chip not connected or not in download mode",
+      "message": "Common with BOOT not pulled low, wrong port, charge-only cable, missing driver, or too high a baud rate.",
       "actions": [
-        "按住 BOOT + 点 RESET 进入下载模式",
-        "关闭其他串口工具，降低波特率到 115200",
-        "更换数据线/端口，确认驱动"
+        "Hold BOOT + tap RESET to enter download mode",
+        "Close other serial tools, lower the baud rate to 115200",
+        "Change the data cable/port and confirm the driver"
       ],
       "commands": ["esp32-agent flash out --port COM7 --yes --baud 115200"]
     },
@@ -367,9 +367,9 @@
       "skill": "esp32-boot-mode-qualification",
       "reference": "skills/corpus/esp32-agent-skills/esp32-boot-mode-qualification/SKILL.md",
       "match": {"any": ["wrong boot mode"]},
-      "title": "启动模式错误",
-      "message": "自动复位电路未拉低 boot strapping 引脚，需要手动进入下载模式。",
-      "actions": ["按住 BOOT + 点 RESET", "检查 strapping 引脚外部电路"],
+      "title": "Wrong boot mode",
+      "message": "The auto-reset circuit did not pull the boot strapping pin low; enter download mode manually.",
+      "actions": ["Hold BOOT + tap RESET", "Check the external strapping-pin circuit"],
       "commands": ["esp32-agent flash out --port COM7 --yes"]
     },
     {
@@ -379,9 +379,9 @@
       "skill": "flash-mode-size-frequency-compatibility",
       "reference": "skills/corpus/esp32-agent-skills/flash-mode-size-frequency-compatibility/SKILL.md",
       "match": {"any": ["invalid header", "0xffffffff"]},
-      "title": "启动头无效",
-      "message": "烧录偏移错误、写入不完整或 Flash 被擦除，导致启动地址没有有效镜像。",
-      "actions": ["确认 bootloader/partition/app 偏移", "重新完整烧录", "检查 Flash 模式/频率"],
+      "title": "Invalid boot header",
+      "message": "Wrong flash offset, incomplete write, or an erased flash left no valid image at the boot address.",
+      "actions": ["Confirm bootloader/partition/app offsets", "Re-flash completely", "Check flash mode/frequency"],
       "commands": ["idf.py -p COM7 flash", "python -m esptool --port COM7 flash_id"]
     },
     {
@@ -391,9 +391,9 @@
       "skill": "esp32-flash-psram-capacity",
       "reference": "skills/corpus/esp32-agent-skills/esp32-flash-psram-capacity/SKILL.md",
       "match": {"any": ["flash size", "detected flash size", "config_esptoolpy_flashsize"]},
-      "title": "Flash 容量可能不匹配",
-      "message": "配置的 Flash 容量与模块实际容量不一致，可能导致启动失败或分区越界。",
-      "actions": ["确认模块 Flash 容量", "修改 sdkconfig / board 配置后重编"],
+      "title": "Flash capacity may not match",
+      "message": "The configured flash capacity disagrees with the module's actual capacity and can cause boot failure or partition overflow.",
+      "actions": ["Confirm the module flash capacity", "Edit sdkconfig / board config and rebuild"],
       "commands": ["python -m esptool --port COM7 flash_id"]
     },
     {
@@ -403,9 +403,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/references/flash_failures.md",
       "match": {"any": ["invalid head of packet", "packet content transfer stopped", "timed out waiting for packet"]},
-      "title": "烧录传输不稳定",
-      "message": "USB 噪声、波特率过高、线材过长或供电不足。",
-      "actions": ["降低波特率到 115200", "换短数据线/有源 Hub", "确保供电充足"],
+      "title": "Unstable flash transfer",
+      "message": "USB noise, too high a baud rate, a long cable, or insufficient power.",
+      "actions": ["Lower the baud rate to 115200", "Use a shorter cable / powered hub", "Ensure adequate power"],
       "commands": ["esp32-agent flash out --port COM7 --yes --baud 115200"]
     },
     {
@@ -415,9 +415,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/references/flash_failures.md",
       "match": {"any": ["wrong --chip", "this chip is esp32", "chip-id mismatch"]},
-      "title": "芯片型号与构建目标不一致",
-      "message": "工程按另一个 target 构建，烧录到当前芯片会失败或无法启动。",
-      "actions": ["确认实际芯片型号", "set-target 后重新编译"],
+      "title": "Chip model and build target disagree",
+      "message": "The project is built for another target; flashing it to the current chip will fail or not boot.",
+      "actions": ["Confirm the actual chip model", "Re-run set-target and rebuild"],
       "commands": ["idf.py -C out set-target esp32s3", "idf.py -C out build"]
     },
     {
@@ -427,9 +427,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["no such file or directory", "fatal error:", ".h: no such"]},
-      "title": "缺少头文件",
-      "message": "组件依赖未声明，或 IDF 版本中驱动被拆分到 esp_driver_* 组件。",
-      "actions": ["把所属组件加入 REQUIRES/PRIV_REQUIRES", "检查 idf_component.yml"],
+      "title": "Missing header file",
+      "message": "A component dependency is not declared, or the driver was split into esp_driver_* components in this IDF version.",
+      "actions": ["Add the owning component to REQUIRES/PRIV_REQUIRES", "Check idf_component.yml"],
       "commands": ["idf.py -C out build"]
     },
     {
@@ -439,9 +439,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["undefined reference to", "multiple definition of"]},
-      "title": "链接错误",
-      "message": "源文件未加入 SRCS、缺少组件依赖，或 C/C++ 名称修饰不一致。",
-      "actions": ["检查 SRCS/REQUIRES", "C++ 接口加 extern \"C\""],
+      "title": "Link error",
+      "message": "A source file is missing from SRCS, a component dependency is missing, or C/C++ name mangling disagrees.",
+      "actions": ["Check SRCS/REQUIRES", "Add extern \"C\" to C++ interfaces"],
       "commands": ["idf.py -C out build"]
     },
     {
@@ -451,9 +451,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["overflowed", "iram0_0_seg", "dram0_0_seg"]},
-      "title": "IRAM/DRAM 溢出",
-      "message": "静态内存或 IRAM 代码超出容量。",
-      "actions": ["减少静态缓冲", "把大缓冲移到 PSRAM", "调整 IRAM 放置"],
+      "title": "IRAM/DRAM overflow",
+      "message": "Static memory or IRAM code exceeds capacity.",
+      "actions": ["Reduce static buffers", "Move large buffers to PSRAM", "Adjust IRAM placement"],
       "commands": ["idf.py -C out size"]
     },
     {
@@ -463,9 +463,9 @@
       "skill": "esp32-partitions-and-ota",
       "reference": "skills/corpus/esp32-agent-skills/esp32-partitions-and-ota/SKILL.md",
       "match": {"any": ["app partition is too small", "partition table", "app too big"]},
-      "title": "App 分区不足",
-      "message": "固件超过 app 分区容量，或分区表不匹配。",
-      "actions": ["调整 partitions.csv", "开启 -Os", "裁剪未使用组件"],
+      "title": "App partition too small",
+      "message": "The firmware exceeds the app partition size, or the partition table does not match.",
+      "actions": ["Adjust partitions.csv", "Enable -Os", "Trim unused components"],
       "commands": ["idf.py -C out partition-table", "idf.py -C out size"]
     },
     {
@@ -475,9 +475,9 @@
       "skill": "esp32-build-fix",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-build-fix/SKILL.md",
       "match": {"any": ["set-target", "target mismatch", "config_idf_target"]},
-      "title": "构建目标可能不匹配",
-      "message": "sdkconfig 可能来自另一个 target，导致缺符号或配置异常。",
-      "actions": ["确认芯片型号", "备份 sdkconfig 后重新 set-target"],
+      "title": "Build target may not match",
+      "message": "sdkconfig may come from another target, causing missing symbols or configuration errors.",
+      "actions": ["Confirm the chip model", "Back up sdkconfig then re-run set-target"],
       "commands": ["idf.py -C out set-target esp32s3", "idf.py -C out build"]
     },
     {
@@ -487,9 +487,9 @@
       "skill": "esp32-power-and-boot",
       "reference": "skills/corpus/esp32-agent-skills/esp32-power-and-boot/SKILL.md",
       "match": {"any": ["brownout", "brown out"]},
-      "title": "Brownout 复位",
-      "message": "电源/线材无法承受射频启动电流，或供电不足。",
-      "actions": ["换更粗的 USB 线/有源 Hub", "检查 3.3V 供电与去耦", "不要关闭 brownout 检测"],
+      "title": "Brownout reset",
+      "message": "The power/cable cannot handle the RF startup current, or power is insufficient.",
+      "actions": ["Use a thicker USB cable / powered hub", "Check 3.3V supply and decoupling", "Do not disable brownout detection"],
       "commands": ["esp32-agent monitor --port COM7"]
     },
     {
@@ -499,12 +499,12 @@
       "skill": "esp32-serial-port-health-check",
       "reference": "skills/corpus/esp32-agent/esp32-serial-port-health-check/SKILL.md",
       "match": {"any": ["boot:0x0", "download(usb", "download(uart", "waiting for download"]},
-      "title": "芯片处于下载模式",
-      "message": "复位时 GPIO0 为低，芯片停在 ROM 下载模式，不会运行应用。",
+      "title": "Chip is in download mode",
+      "message": "GPIO0 was low at reset, so the chip stays in ROM download mode and does not run the app.",
       "actions": [
-        "松开 BOOT 按键",
-        "按一下 RST/EN（不要按住 BOOT）",
-        "检查 GPIO0 是否被外部拉低"
+        "Release the BOOT button",
+        "Tap RST/EN (do not hold BOOT)",
+        "Check whether GPIO0 is pulled low externally"
       ],
       "commands": ["esp32-agent device info --port COM4", "esp32-agent monitor --port COM4"]
     },
@@ -515,9 +515,9 @@
       "skill": "esp32-log-triage",
       "reference": "skills/corpus/esp32-claude-workbench/esp32-log-triage/SKILL.md",
       "match": {"any": ["boot loop", "repeated reset"]},
-      "title": "启动循环或反复进入下载模式",
-      "message": "镜像无效、分区/偏移错误，或 strapping 引脚被外部电路拉低。",
-      "actions": ["检查复位原因与偏移", "确认 strapping 电路", "重新烧录并观察首行日志"],
+      "title": "Boot loop or repeated download mode",
+      "message": "Invalid image, wrong partition/offset, or a strapping pin pulled low by external circuitry.",
+      "actions": ["Check the reset reason and offsets", "Confirm the strapping circuit", "Re-flash and watch the first log lines"],
       "commands": ["esp32-agent monitor --port COM7", "idf.py -p COM7 flash monitor"]
     },
     {
@@ -526,10 +526,10 @@
       "severity": "warning",
       "skill": "serial-log-capture-and-baud-forensics",
       "reference": "skills/corpus/esp32-agent-skills/serial-log-capture-and-baud-forensics/SKILL.md",
-      "match": {"any": ["no serial output", "no log", "blank", "garbage", "乱码", "无输出"]},
-      "title": "串口无输出或乱码",
-      "message": "控制台可能路由到另一路（USB Serial/JTAG vs UART0），或波特率不匹配。",
-      "actions": ["确认 CONFIG_ESP_CONSOLE_*", "尝试 115200，必要时换 USB 口", "确认 TX/RX 接线"],
+      "match": {"any": ["no serial output", "no log", "blank", "garbage", "garbled output", "no output"]},
+      "title": "No serial output or garbled output",
+      "message": "The console may be routed to another path (USB Serial/JTAG vs UART0), or the baud rate does not match.",
+      "actions": ["Confirm CONFIG_ESP_CONSOLE_*", "Try 115200, switch USB port if needed", "Confirm TX/RX wiring"],
       "commands": ["esp32-agent monitor --port COM7 --baud 115200"]
     },
     {
@@ -539,9 +539,9 @@
       "skill": "esp32-pin-safety",
       "reference": "skills/corpus/esp32-agent-skills/esp32-pin-safety/SKILL.md",
       "match": {"any": ["flash_pin", "input_only", "adc2_wifi", "strapping_pin"]},
-      "title": "引脚触发硬红线",
-      "message": "引脚命中了 Flash/input-only/ADC2+WiFi 等约束，生成或烧录会被阻止。",
-      "actions": ["按报告替换引脚", "重新 validate", "确认 board profile"],
+      "title": "Pin triggers a hard red line",
+      "message": "The pin hits a Flash/input-only/ADC2+WiFi constraint; generation or flashing will be blocked.",
+      "actions": ["Replace the pin per the report", "Re-run validate", "Confirm the board profile"],
       "commands": ["esp32-agent validate spec.json --json"]
     },
     {
@@ -551,9 +551,9 @@
       "skill": "esp32-i2c-bus",
       "reference": "skills/corpus/esp32-agent-skills/esp32-i2c-bus/SKILL.md",
       "match": {"any": ["bme280 not found", "mpu6050 not found", "sensor not found", "i2c device not found", "i2c nack", "no ack from sensor"]},
-      "title": "I2C 传感器未检测到",
-      "message": "传感器无应答：检查 SDA/SCL 接线与上拉、供电、I2C 地址（BME280 0x76/0x77，MPU6050 0x68/0x69）、总线速度。",
-      "actions": ["确认 SDA/SCL 与 3V3/GND", "确认外部上拉（4.7k）", "扫描 I2C 地址并核对 address 参数", "降低 I2C 速度到 100kHz", "检查多设备地址冲突"],
+      "title": "I2C sensor not detected",
+      "message": "Sensor not responding: check SDA/SCL wiring and pull-ups, power, I2C address (BME280 0x76/0x77, MPU6050 0x68/0x69), and bus speed.",
+      "actions": ["Confirm SDA/SCL and 3V3/GND", "Confirm external pull-ups (4.7k)", "Scan I2C addresses and verify the address parameter", "Lower I2C speed to 100kHz", "Check for address conflicts between multiple devices"],
       "commands": ["esp32-agent skills show esp32-i2c-bus --full"]
     },
     {
@@ -563,9 +563,9 @@
       "skill": "esp32-touch-and-input",
       "reference": "skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md",
       "match": {"any": ["touch_pad", "touch read failed", "touch not detected", "touch element", "touch channel"]},
-      "title": "电容触摸无响应/误触发",
-      "message": "触摸通道未响应或误触发：通道与 GPIO 映射、基线校准、灵敏度/阈值、湿气与地平面、Wi-Fi 干扰。",
-      "actions": ["核对触摸通道与 GPIO 映射", "读取 raw/benchmark 基线", "调整阈值/灵敏度", "检查地平面与湿气", "确认 target 支持 touch"],
+      "title": "Capacitive touch unresponsive / false triggers",
+      "message": "Touch channel not responding or misfiring: channel-to-GPIO mapping, baseline calibration, sensitivity/threshold, moisture and ground plane, Wi-Fi interference.",
+      "actions": ["Verify touch channel to GPIO mapping", "Read the raw/benchmark baseline", "Adjust threshold/sensitivity", "Check ground plane and moisture", "Confirm the target supports touch"],
       "commands": ["esp32-agent skills show esp32-touch-and-input --full"]
     },
     {
@@ -575,9 +575,9 @@
       "skill": "esp32-lvgl-and-displays",
       "reference": "skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md",
       "match": {"any": ["esp_lcd_panel_init", "esp_lcd_new_panel", "lcd init failed", "display init failed", "panel_io"]},
-      "title": "LCD 初始化失败/不显示",
-      "message": "esp_lcd 面板初始化失败或黑屏：SPI 接线（MOSI/SCLK/CS/DC/RST）、背光、供电、pclk 或面板型号/初始化序列不正确。",
-      "actions": ["核对 MOSI/SCLK/CS/DC/RST/BL 与板卡", "确认背光使能与 3V3 供电", "降低 SPI pclk 再试", "确认面板型号与初始化序列", "检查 RESET 时序"],
+      "title": "LCD init failed / no display",
+      "message": "esp_lcd panel init failed or blank screen: SPI wiring (MOSI/SCLK/CS/DC/RST), backlight, power, pclk, or wrong panel model/init sequence.",
+      "actions": ["Verify MOSI/SCLK/CS/DC/RST/BL against the board", "Confirm backlight enable and 3V3 supply", "Lower SPI pclk and retry", "Confirm panel model and init sequence", "Check RESET timing"],
       "commands": ["esp32-agent skills show esp32-lvgl-and-displays --full", "esp32-agent troubleshoot --text \"esp_lcd_panel_init failed\" --stage boot"]
     },
     {
@@ -587,9 +587,9 @@
       "skill": "esp32-camera-sccb-probe-failure",
       "reference": "skills/corpus/esp32-agent-skills/esp32-camera-sccb-probe-failure/SKILL.md",
       "match": {"any": ["detected camera not supported", "camera probe failed", "esp_err_not_supported", "esp_camera_init failed", "sccb probe", "camera not detected", "no i2c ack"]},
-      "title": "摄像头初始化/探测失败",
-      "message": "esp_camera_init 失败或 SCCB 无 ACK：摄像头未连接、排线方向/接触、供电（2.8V/1.2V）、XCLK 未输出，或 PWDN/RESET 状态不对；也可能是引脚映射不匹配。",
-      "actions": ["确认 24P 排线方向与锁扣", "量 3V3/2V8(AVDD,DOVDD)/1V2(DVDD) 供电", "确认 PWDN 低、RESET 高", "示波器测 XCLK（20-24MHz）", "核对 SIOD/SIOC/XCLK/D0-D7 与原理图", "扫描 SCCB 地址 0x21/0x30/0x3C"],
+      "title": "Camera init/probe failed",
+      "message": "esp_camera_init failed or no SCCB ACK: camera not connected, ribbon direction/contact, power (2.8V/1.2V), XCLK not output, or wrong PWDN/RESET state; the pin mapping may also mismatch.",
+      "actions": ["Confirm 24P ribbon direction and latch", "Measure 3V3/2V8(AVDD,DOVDD)/1V2(DVDD) supply", "Confirm PWDN low, RESET high", "Measure XCLK with a scope (20-24MHz)", "Verify SIOD/SIOC/XCLK/D0-D7 against the schematic", "Scan SCCB addresses 0x21/0x30/0x3C"],
       "commands": ["esp32-agent skills show esp32-camera-sccb-probe-failure --full", "esp32-agent troubleshoot --text \"Detected camera not supported\" --stage boot"]
     }
   ]

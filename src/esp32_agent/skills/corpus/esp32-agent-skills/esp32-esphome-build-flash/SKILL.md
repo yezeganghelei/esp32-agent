@@ -16,7 +16,7 @@ Separate four stages:
 3. serial flashing/upload (`esphome run`/`upload`);
 4. boot and functional evidence (serial/HTTP/BLE/GPIO).
 
-Do not report `烧录成功` from a compile, and do not report `运行通过` from a flash alone.
+Do not report `Flash succeeded` from a compile, and do not report `Run passed` from a flash alone.
 
 ## Required inputs
 
