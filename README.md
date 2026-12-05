@@ -6,6 +6,70 @@ corpus with executable diagnostics.
 
 This is the P0/P1/P2-flash slice of `docs/esp32-agent-architecture.md`.
 
+## Capabilities
+
+Describe the feature you want in natural language; the agent plans the project,
+generates code, builds it, flashes the board, and reports test/diagnostic results.
+You do not write code or remember toolchain commands.
+
+### Natural language in, working firmware out
+
+| You say | What happens |
+|---|---|
+| "Using an ESP32-S3 board, generate an ESPHome camera project, then build, flash and debug it." | ESPHome project + `esphome config/compile/upload` + boot/log triage |
+| "Using an ESP32-S3 board, light up the LCD." | Display project (pins, driver, init) + build/flash + display checks |
+| "Using an ESP32-S3 board, generate a light-sensor project." | Sensor project (ADC/GPIO/I2C) + build/flash + read-back verification |
+| "Generate a temperature/humidity sensor feature and show the readings on the screen, GPIO4." | Temp/humidity sensor driver + display on GPIO4 + build/flash + read-back verification |
+| "Fetch local weather and show it on a 0.96-inch screen; ESP32-S3, GPIO5/GPIO6." | Wi-Fi HTTP client + 0.96-inch I2C OLED on GPIO5/6 + build/flash + display checks |
+| "Fetch current stock quotes and show them on the screen." | Wi-Fi stock API client + display + build/flash + display checks |
+| "Show a button and some text with LVGL." | LVGL UI project (display, optional touch) + build/flash |
+| "Generate a project that reads a motion sensor and shows it on the screen; ESP32-S3, GPIO6." | Motion/IMU sensor driver + GPIO6 wiring + display + build/flash + read-back |
+| "Generate an ESPHome project to light a WS2812 LED on GPIO6 and connect it to Home Assistant." | ESPHome YAML + WS2812 + native API/OTA + upload + HA integration |
+| "Add a webcam feature so I can view the camera stream on my phone; ESP32-Camera board." | Camera project + SoftAP/HTTP MJPEG server + build/flash + stream check |
+
+Internally this is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose`.
+
+### Multiple frameworks
+
+One shared spec generates projects for all four targets:
+
+- **ESP-IDF** - native ESP32 project (`CMakeLists.txt` + `sdkconfig.defaults`)
+- **Arduino** - Arduino CLI / PlatformIO
+- **ESPHome** - YAML
+- **MicroPython** - `main.py` (+ `lib/`)
+
+### Hardware knowledge built in
+
+Board profiles, chip facts, reserved/strapping pins and interface capabilities
+(I2C / SPI / UART / PWM / ADC / I2S, etc.) are internalized in the repo. The agent
+already knows each board's usable pins and constraints, so you do **not** need to
+read the hardware manual - just describe the functional requirement.
+
+### Ready-made examples
+
+**94** standalone example projects ship in `examples/`, each buildable on its own:
+
+| Framework | Examples |
+|---|---:|
+| ESP-IDF | 33 |
+| Arduino | 31 |
+| MicroPython | 18 |
+| ESPHome | 12 |
+| **Total** | **94** |
+
+### Built-in diagnostics (self-debugging, no external debugger)
+
+- **737** indexed skills in total: **73** board/pin checks, **96** build/flash/boot/debug
+  playbooks, **76** test/release workflows, **435** advisory topics, **57** reference docs.
+- **46** curated troubleshooting hints, each with concrete actions and commands.
+- `doctor`, `troubleshoot`, `explain`, plus automatic hints printed when `build` /
+  `flash` / `monitor` fail.
+
+### End-to-end automation
+
+Code generation, compilation, download and debug/diagnosis are automated; the user
+only supplies the functional requirement in natural language.
+
 ## Install (editable)
 
 ```bash
@@ -108,8 +172,11 @@ esp32-agent flash out --framework espidf --port COM4 --yes
 
 ## Skills and diagnostics
 
-The vendored corpus contains 674 `SKILL.md` files plus 57 reference docs, indexed into
-`731` registry entries. The tool never parses free-form markdown at runtime; a build
+The vendored corpus contains 680 `SKILL.md` files plus 57 reference docs, indexed into
+`737` registry entries. Skills from the upstream `esp32-agent-skills`,
+`ESP32-AI-Agent-Skill` and `esp32-claude-workbench` projects are consolidated under
+`skills/corpus/esp32-agent/`; each retains its upstream `LICENSE.txt`. The tool never
+parses free-form markdown at runtime; a build
 script compiles metadata into `skills/data/registry.json`.
 
 - `skills list/search/show` - browse the whole corpus.
@@ -163,7 +230,7 @@ python scripts/build_skill_registry.py
 - Device: serial-port discovery, optional esptool probe, flashing and serial monitor.
 - Flash safety: requires `--yes`, supports `--dry-run`, resolves `--port auto`.
 - Knowledge: local index (17 docs) + esp-rag HTTP `/api/search`; `--source local|auto|rag` (`auto` falls back to local).
-- Skills: 674 skill files + 57 reference docs vendored, 731 registry entries, 42 curated hints.
+- Skills: 680 skill files + 57 reference docs, 737 registry entries, 46 curated hints; upstream corpora consolidated under `skills/corpus/esp32-agent/` with per-skill `LICENSE.txt` preserved.
 - Diagnostics: `doctor` / `doctor --build`, `troubleshoot`, `explain`, automatic hints on failures.
 - HIL / regression / evidence store: not implemented yet.
 
@@ -174,4 +241,5 @@ Execution report spec (required after generate/build/flash/test): `docs/esp32-ag
 
 ## Attribution
 
-See `UPSTREAM.md`.
+Upstream attribution is retained in each skill's `LICENSE.txt` under
+`skills/corpus/esp32-agent/`.

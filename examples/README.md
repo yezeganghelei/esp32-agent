@@ -20,7 +20,7 @@ No example requires a generated directory in order to build.
 | ESP-IDF | 33 |
 | Arduino | 31 |
 | MicroPython | 18 |
-| ESPHome | 8 |
+| ESPHome | 12 |
 
 `lvgl-oled` and `lvgl-weather` under `esp-idf` are IDF-only examples with no Arduino
 counterpart; all other same-named IDF examples have an Arduino version.
