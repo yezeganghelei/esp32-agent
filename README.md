@@ -45,10 +45,7 @@ already knows each board's usable pins and constraints, so you do **not** need t
 read the hardware manual - just describe the functional requirement.
 
 Supported board profiles live in `src/esp32_agent/facts/boards/` (each folder has a
-`board.json` with pins, reserved/strapping pins and interfaces). Current profiles:
-
-- `yd-esp32s3-coreboard-v1.4`
-- `esp32s3-camera-coreboard-v1.0`
+`board.json` with pins, reserved/strapping pins and interfaces). 
 
 Chip facts live in `src/esp32_agent/facts/chips/`.
 
