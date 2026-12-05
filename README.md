@@ -79,9 +79,15 @@ python -m pip install -e ".[dev]"
 Without installing:
 
 ```powershell
-$env:PYTHONPATH="D:\09.WorkSpace\esp-skills\esp32-agent\src"
+$env:PYTHONPATH="$PWD\src"
 python -m esp32_agent.cli --version
 ```
+
+## Using with Claude
+
+Use **Claude Code** to drive the agent end to end (plan, generate, build, flash,
+diagnose). See [`CLAUDE.md`](CLAUDE.md) for account registration, installation, and
+how to expose the 737-skill corpus to Claude.
 
 ## Commands
 
