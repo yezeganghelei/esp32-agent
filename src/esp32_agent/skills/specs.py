@@ -9,7 +9,7 @@ from ..models import normalize_target
 _CORPUS_REFERENCES = (
     Path(__file__).resolve().parent
     / "corpus"
-    / "esp32-ai-agent-skill"
+    / "esp32-agent"
     / "references"
 )
 
@@ -30,7 +30,7 @@ def spec_skill_id(target: str) -> str:
 def spec_reference_path(target: str) -> str:
     """Package-relative path used in generated project references."""
     return (
-        "skills/corpus/esp32-ai-agent-skill/references/"
+        "skills/corpus/esp32-agent/references/"
         f"{variant_of(target)}/specs.md"
     )
 

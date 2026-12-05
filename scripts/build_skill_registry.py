@@ -110,8 +110,6 @@ def classify(identifier: str, description: str, source: str) -> str:
     # Classify on the identifier first: descriptions mention many unrelated
     # words (e.g. "app partition" inside a build-fix playbook).
     text = identifier.lower()
-    if source == "esp32-ai-agent-skill":
-        return "reference"
     if any(term in text for term in CHECK_TERMS):
         return "check"
     if any(term in text for term in PLAYBOOK_TERMS):
@@ -169,7 +167,7 @@ def build() -> Dict:
         )
 
     # Top-level reference documents (e.g. ESP32-AI-Agent-Skill/references).
-    ai_refs = CORPUS / "esp32-ai-agent-skill" / "references"
+    ai_refs = CORPUS / "esp32-agent" / "references"
     if ai_refs.exists():
         for doc in sorted(ai_refs.rglob("*.md")):
             rel = doc.relative_to(ai_refs).with_suffix("").as_posix()
@@ -178,7 +176,7 @@ def build() -> Dict:
             entries.append(
                 {
                     "id": f"ref:{rel}",
-                    "source": "esp32-ai-agent-skill",
+                    "source": "esp32-agent",
                     "type": "reference",
                     "description": heading,
                     "path": relative(doc),

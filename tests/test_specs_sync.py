@@ -54,7 +54,7 @@ def test_compare_references_same_and_diff(tmp_path):
         PKG
         / "skills"
         / "corpus"
-        / "esp32-ai-agent-skill"
+        / "esp32-agent"
         / "references"
         / "esp32-s3"
         / "specs.md"

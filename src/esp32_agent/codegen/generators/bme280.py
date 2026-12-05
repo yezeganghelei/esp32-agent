@@ -35,7 +35,7 @@ class Bme280Generator(DeviceGenerator):
         frag.platformio_libs.extend(
             ["adafruit/Adafruit BME280 Library", "adafruit/Adafruit Unified Sensor"]
         )
-        frag.references.append("skills/corpus/esp32-agent-skills/esp32-i2c-sensors/SKILL.md")
+        frag.references.append("skills/corpus/esp32-agent/esp32-i2c-sensors/SKILL.md")
         return frag
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:

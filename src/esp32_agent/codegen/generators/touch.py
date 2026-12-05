@@ -86,7 +86,7 @@ static void touch_read_test(void) {{
         )
         frag.setup.extend(["touch_init();", "touch_read_test();"])
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-touch-and-input/SKILL.md"
         )
         return frag
 
@@ -103,9 +103,9 @@ static void touch_read_test(void) {{
             )
         frag.loop.append("delay(500);")
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-touch-and-input/SKILL.md"
         )
         return frag
 
     def references(self) -> List[str]:
-        return ["skills/corpus/esp32-agent-skills/esp32-touch-and-input/SKILL.md"]
+        return ["skills/corpus/esp32-agent/esp32-touch-and-input/SKILL.md"]

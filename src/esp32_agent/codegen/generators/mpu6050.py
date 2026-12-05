@@ -43,7 +43,7 @@ class Mpu6050Generator(DeviceGenerator):
         frag.platformio_libs.extend(
             ["adafruit/Adafruit MPU6050", "adafruit/Adafruit Unified Sensor"]
         )
-        frag.references.append("skills/corpus/esp32-agent-skills/esp32-imu-sensors/SKILL.md")
+        frag.references.append("skills/corpus/esp32-agent/esp32-imu-sensors/SKILL.md")
         return frag
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:

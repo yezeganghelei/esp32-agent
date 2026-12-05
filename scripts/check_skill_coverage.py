@@ -81,6 +81,7 @@ def main(argv=None) -> int:
         print("  ", ref)
 
     upstream_missing = 0
+    local_all = _skill_ids(CORPUS)
     root = Path(args.upstream_root)
     print("upstream skills not vendored:")
     for source, repo, sub in UPSTREAM:
@@ -89,11 +90,10 @@ def main(argv=None) -> int:
             print(f"   {source}: (upstream missing)")
             continue
         upstream = _skill_ids(base)
-        local = {entry["id"] for entry in entries if entry.get("source") == source}
-        absent = sorted(upstream - local)
+        absent = sorted(upstream - local_all)
         upstream_missing += len(absent)
         print(
-            f"   {source}: upstream={len(upstream)} vendored={len(local)} "
+            f"   {source}: upstream={len(upstream)} vendored={len(local_all)} "
             f"missing={len(absent)}"
         )
         for item in absent[:10]:

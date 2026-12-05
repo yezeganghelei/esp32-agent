@@ -115,7 +115,7 @@ class BleCharCallbacks : public BLECharacteristicCallbacks {
             ]
         )
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-ble-gatt/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-ble-gatt/SKILL.md"
         )
         return frag
 
@@ -343,6 +343,6 @@ static void ble_gatt_init(void)
             ]
         )
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-ble-gatt/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-ble-gatt/SKILL.md"
         )
         return frag

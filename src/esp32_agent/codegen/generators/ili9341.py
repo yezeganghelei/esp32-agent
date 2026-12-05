@@ -9,7 +9,7 @@ from ._util import add_symbol, resolve_pin
 from ..fragment import CodeFragment, GenerationContext
 from ...models import DeviceSpec
 
-_SKILL = "skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md"
+_SKILL = "skills/corpus/esp32-agent/esp32-lvgl-and-displays/SKILL.md"
 
 
 def _flag(device: DeviceSpec, key: str, default: bool = False) -> int:

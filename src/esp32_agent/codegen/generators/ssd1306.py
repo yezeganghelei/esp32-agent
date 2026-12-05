@@ -41,7 +41,7 @@ class Ssd1306Generator(DeviceGenerator):
         frag.platformio_libs.extend(
             ["adafruit/Adafruit SSD1306", "adafruit/Adafruit GFX Library"]
         )
-        frag.references.append("skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md")
+        frag.references.append("skills/corpus/esp32-agent/esp32-lvgl-and-displays/SKILL.md")
         return frag
 
     def espidf(self, ctx: GenerationContext) -> CodeFragment:
@@ -106,5 +106,5 @@ class Ssd1306Generator(DeviceGenerator):
 }}"""
         )
         frag.setup.append("ssd1306_init();")
-        frag.references.append("skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md")
+        frag.references.append("skills/corpus/esp32-agent/esp32-lvgl-and-displays/SKILL.md")
         return frag

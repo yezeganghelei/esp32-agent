@@ -44,7 +44,7 @@ class Ws2812Generator(DeviceGenerator):
         frag.setup.append(f"neopixelWrite({symbol}, {r}, {g}, {b});")
         frag.setup.append(f'Serial.println("WS2812 orange RGB({r},{g},{b})");')
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-addressable-leds/SKILL.md"
         )
         return frag
 
@@ -81,7 +81,7 @@ class Ws2812Generator(DeviceGenerator):
         frag.setup.append("ws2812_init();")
         frag.idf_components.append("espressif/led_strip: ^2.5.0")
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-addressable-leds/SKILL.md"
         )
         return frag
 
@@ -116,7 +116,7 @@ class Ws2812Generator(DeviceGenerator):
             }
         )
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-addressable-leds/SKILL.md"
         )
         return frag
 
@@ -131,9 +131,9 @@ class Ws2812Generator(DeviceGenerator):
         frag.setup.append(f'print("WS2812 RGB({r},{g},{b})")')
         frag.loop.extend(["time.sleep(2)", 'print("LED=on")'])
         frag.references.append(
-            "skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"
+            "skills/corpus/esp32-agent/esp32-addressable-leds/SKILL.md"
         )
         return frag
 
     def references(self) -> List[str]:
-        return ["skills/corpus/esp32-agent-skills/esp32-addressable-leds/SKILL.md"]
+        return ["skills/corpus/esp32-agent/esp32-addressable-leds/SKILL.md"]

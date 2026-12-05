@@ -19,7 +19,7 @@ def test_search_finds_usb_skill():
 def test_get_known_skill_and_path():
     entry = get_skill("esp32-build-fix")
     assert entry is not None
-    assert entry["source"] == "esp32-claude-workbench"
+    assert entry["source"] == "esp32-agent"
     assert skill_path(entry).exists()
 
 
@@ -33,7 +33,7 @@ def test_own_triage_skill_is_indexed():
 def test_camera_sccb_skill_is_indexed():
     entry = get_skill("esp32-camera-sccb-probe-failure")
     assert entry is not None
-    assert entry["source"] == "esp32-agent-skills"
+    assert entry["source"] == "esp32-agent"
     assert skill_path(entry).exists()
 
 
@@ -46,14 +46,14 @@ def test_esphome_skills_indexed():
     ):
         entry = get_skill(identifier)
         assert entry is not None, identifier
-        assert entry["source"] == "esp32-agent-skills"
+        assert entry["source"] == "esp32-agent"
         assert skill_path(entry).exists()
 
 
 def test_hc_sr501_skill_indexed():
     entry = get_skill("esp32-hc-sr501-pir-triage")
     assert entry is not None
-    assert entry["source"] == "esp32-agent-skills"
+    assert entry["source"] == "esp32-agent"
     assert skill_path(entry).exists()
 
 

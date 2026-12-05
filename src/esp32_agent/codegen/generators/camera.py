@@ -200,8 +200,8 @@ class CameraGenerator(DeviceGenerator):
         frag.idf_components.append("espressif/esp32-camera: ^2.0.0")
         frag.references.extend(
             [
-                "skills/corpus/esp32-agent-skills/esp32-camera-pipeline/SKILL.md",
-                "skills/corpus/esp32-agent-skills/esp32-camera-sccb-probe-failure/SKILL.md",
+                "skills/corpus/esp32-agent/esp32-camera-pipeline/SKILL.md",
+                "skills/corpus/esp32-agent/esp32-camera-sccb-probe-failure/SKILL.md",
             ]
         )
         if not (board and (board.get("onboard") or {}).get("camera")):
@@ -218,6 +218,6 @@ class CameraGenerator(DeviceGenerator):
 
     def references(self) -> List[str]:
         return [
-            "skills/corpus/esp32-agent-skills/esp32-camera-pipeline/SKILL.md",
-            "skills/corpus/esp32-agent-skills/esp32-camera-sccb-probe-failure/SKILL.md",
+            "skills/corpus/esp32-agent/esp32-camera-pipeline/SKILL.md",
+            "skills/corpus/esp32-agent/esp32-camera-sccb-probe-failure/SKILL.md",
         ]

@@ -8,7 +8,7 @@ from .base import DeviceGenerator
 from ._util import add_symbol, format_address, resolve_pin
 from ..fragment import CodeFragment, GenerationContext
 
-_SKILL = "skills/corpus/esp32-agent-skills/esp32-i2c-sensors/SKILL.md"
+_SKILL = "skills/corpus/esp32-agent/esp32-i2c-sensors/SKILL.md"
 
 
 class Bmp280Generator(DeviceGenerator):

@@ -7,8 +7,8 @@ from typing import Dict, Optional
 from .micropython_drivers import driver_files
 from .fragment import CodeFragment, GenerationContext
 
-_I2C_SKILL = "skills/corpus/esp32-agent-skills/esp32-i2c-sensors/SKILL.md"
-_DISPLAY_SKILL = "skills/corpus/esp32-agent-skills/esp32-lvgl-and-displays/SKILL.md"
+_I2C_SKILL = "skills/corpus/esp32-agent/esp32-i2c-sensors/SKILL.md"
+_DISPLAY_SKILL = "skills/corpus/esp32-agent/esp32-lvgl-and-displays/SKILL.md"
 
 
 def _pin(ctx: GenerationContext, role: str, default: int) -> int:
