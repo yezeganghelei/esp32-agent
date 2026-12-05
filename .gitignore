@@ -1,38 +1,102 @@
+# =========================================================
+# Secrets / local config — NEVER commit
+# =========================================================
+secrets.h
+secrets.yaml
+wifi_config.h
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+id_rsa*
+
+# =========================================================
+# Docs — maintained in a separate, local-only git repo
+# =========================================================
+docs/
+
+# =========================================================
 # Python
+# =========================================================
 __pycache__/
 *.py[cod]
+*.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 *.egg-info/
 .venv/
 venv/
+pip-wheel-metadata/
+*.whl
+.ipynb_checkpoints/
 
+# =========================================================
 # Build output
+# =========================================================
 build/
 dist/
-.pio/
-.esphome/
+.cache/
+tmp/
+temp/
+*.zip
 
-# Generated firmware projects / local config
-examples/generated/
+# =========================================================
+# ESP-IDF
+# =========================================================
 sdkconfig
 sdkconfig.old
 managed_components/
 examples/**/build/
 examples/**/managed_components/
-examples/arduino/oled-weather/secrets.h
-examples/arduino/oled-stocks/secrets.h
+*.elf
+*.map
+*.bin
+*.hex
+*.img
+coredump*
+.espressif/
 
+# =========================================================
+# PlatformIO
+# =========================================================
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# =========================================================
+# ESPHome
+# =========================================================
+.esphome/
+
+# =========================================================
+# Generated firmware projects
+# =========================================================
+examples/generated/
+
+# =========================================================
+# IDE / editor
+# =========================================================
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+.settings/
+
+# =========================================================
 # Logs and OS files
+# =========================================================
 *.log
 .DS_Store
 Thumbs.db
-
-examples/esp-idf/oled-weather/main/secrets.h
-examples/esp-idf/oled-stocks/main/secrets.h
-
-examples/esp-idf/lvgl-weather/main/secrets.h
-
-# Docs are maintained in a separate git repository
-docs/
+desktop.ini
+._*
