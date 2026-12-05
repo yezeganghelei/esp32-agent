@@ -4,7 +4,6 @@ Natural-language ESP32 agent MVP: unified chip facts, pin validation, Arduino / 
 code generation, build/flash/monitor, a knowledge (RAG) adapter, and a searchable skill
 corpus with executable diagnostics.
 
-This is the P0/P1/P2-flash slice of `docs/esp32-agent-architecture.md`.
 
 ## Capabilities
 
@@ -44,6 +43,14 @@ Board profiles, chip facts, reserved/strapping pins and interface capabilities
 (I2C / SPI / UART / PWM / ADC / I2S, etc.) are internalized in the repo. The agent
 already knows each board's usable pins and constraints, so you do **not** need to
 read the hardware manual - just describe the functional requirement.
+
+Supported board profiles live in `src/esp32_agent/facts/boards/` (each folder has a
+`board.json` with pins, reserved/strapping pins and interfaces). Current profiles:
+
+- `yd-esp32s3-coreboard-v1.4`
+- `esp32s3-camera-coreboard-v1.0`
+
+Chip facts live in `src/esp32_agent/facts/chips/`.
 
 ### Ready-made examples
 
