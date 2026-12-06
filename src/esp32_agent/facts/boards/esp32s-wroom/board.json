@@ -1,0 +1,175 @@
+{
+  "board": "esp32s-wroom",
+  "name": "DOIT ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "target": "esp32",
+  "module": "ESP32-WROOM-32",
+  "flash_size_mb": 4,
+  "flash_mode": "dio",
+  "flash_freq": "40m",
+  "reserved": {
+    "0": {
+      "reason": "the BOOT button and GPIO0 boot strapping",
+      "match_function": [
+        "BOOT",
+        "BUTTON",
+        "KEY"
+      ]
+    },
+    "2": {
+      "reason": "the on-board LED (if fitted) and GPIO2 boot strapping",
+      "match_function": [
+        "LED",
+        "STRAP"
+      ]
+    },
+    "5": {
+      "reason": "GPIO5 boot strapping (SDIO timing / VSPI CS)",
+      "match_function": [
+        "STRAP",
+        "VSPI",
+        "CS"
+      ]
+    },
+    "12": {
+      "reason": "GPIO12 (MTDI) flash-voltage strapping - DANGER: must be LOW at boot or the 3.3V flash fails to boot",
+      "match_function": [
+        "STRAP",
+        "MTDI",
+        "FLASH"
+      ]
+    },
+    "15": {
+      "reason": "GPIO15 (MTDO) boot strapping / boot log control",
+      "match_function": [
+        "STRAP",
+        "MTDO",
+        "LOG"
+      ]
+    },
+    "1": {
+      "reason": "UART0 TX to the CP2102 USB-UART bridge",
+      "match_function": [
+        "TX",
+        "TXD",
+        "UART_TX"
+      ]
+    },
+    "3": {
+      "reason": "UART0 RX from the CP2102 USB-UART bridge",
+      "match_function": [
+        "RX",
+        "RXD",
+        "UART_RX"
+      ]
+    }
+  },
+  "onboard": {
+    "led": {
+      "gpio": 2,
+      "note": "on-board LED on GPIO2 on most DOIT DevKit V1 boards; verify on your unit (the product photo does not clearly show it)"
+    },
+    "boot_button": {
+      "gpio": 0,
+      "note": "download/boot button"
+    },
+    "reset": {
+      "signal": "EN",
+      "note": "RST button with 10k pull-up (R8)"
+    },
+    "uart_bridge": {
+      "part": "CP2102",
+      "uart": 0,
+      "tx": 1,
+      "rx": 3,
+      "port_label": "UART"
+    },
+    "regulator": {
+      "part": "AMS1117",
+      "output": "3V3"
+    },
+    "usb_connector": {
+      "type": "USB-C",
+      "note": "USB-C receptacle wired to the CP2102 USB-UART bridge (not native USB)"
+    }
+  },
+  "headers": {
+    "J1": {
+      "1": "VIN",
+      "2": "GND",
+      "3": 13,
+      "4": 12,
+      "5": 14,
+      "6": 27,
+      "7": 26,
+      "8": 25,
+      "9": 33,
+      "10": 32,
+      "11": 35,
+      "12": 34,
+      "13": 39,
+      "14": 36,
+      "15": "EN"
+    },
+    "J2": {
+      "1": "3V3",
+      "2": "GND",
+      "3": 15,
+      "4": 2,
+      "5": 4,
+      "6": 16,
+      "7": 17,
+      "8": 5,
+      "9": 18,
+      "10": 19,
+      "11": 21,
+      "12": 3,
+      "13": 1,
+      "14": 22,
+      "15": 23
+    }
+  },
+  "pin_functions": {
+    "0": ["BOOT", "STRAP", "ADC2_CH1", "TOUCH1", "RTC_GPIO11"],
+    "1": ["U0TXD", "CLK_OUT3"],
+    "2": ["ADC2_CH2", "TOUCH2", "RTC_GPIO12", "LED", "STRAP"],
+    "3": ["U0RXD", "CLK_OUT2"],
+    "4": ["ADC2_CH0", "TOUCH0", "RTC_GPIO10"],
+    "5": ["VSPI_CS", "STRAP", "EMAC_RX_CLK"],
+    "12": ["ADC2_CH5", "TOUCH5", "RTC_GPIO15", "MTDI", "STRAP"],
+    "13": ["ADC2_CH4", "TOUCH4", "RTC_GPIO14", "MTCK"],
+    "14": ["ADC2_CH6", "TOUCH6", "RTC_GPIO16", "MTMS", "HSPI_CLK"],
+    "15": ["ADC2_CH3", "TOUCH3", "RTC_GPIO13", "MTDO", "STRAP"],
+    "16": ["U2_RXD", "HS1_DATA4"],
+    "17": ["U2_TXD", "HS1_DATA5"],
+    "18": ["VSPI_CLK", "HS1_DATA7"],
+    "19": ["VSPI_MISO", "U0CTS"],
+    "21": ["I2C_SDA", "EMAC_TX_EN"],
+    "22": ["I2C_SCL", "U0RTS", "EMAC_TXD1"],
+    "23": ["VSPI_MOSI", "HS1_STROBE"],
+    "25": ["DAC1", "ADC2_CH8", "RTC_GPIO7", "EMAC_RXD0"],
+    "26": ["DAC2", "ADC2_CH9", "RTC_GPIO6", "EMAC_RXD1"],
+    "27": ["ADC2_CH7", "TOUCH7", "RTC_GPIO17", "EMAC_RX_DV"],
+    "32": ["ADC1_CH4", "TOUCH9", "RTC_GPIO9", "XTAL_32K_P"],
+    "33": ["ADC1_CH5", "TOUCH8", "RTC_GPIO8", "XTAL_32K_N"],
+    "34": ["ADC1_CH6", "RTC_GPIO4", "INPUT_ONLY"],
+    "35": ["ADC1_CH7", "RTC_GPIO5", "INPUT_ONLY"],
+    "36": ["ADC1_CH0", "RTC_GPIO0", "SENSOR_VP", "INPUT_ONLY"],
+    "39": ["ADC1_CH3", "RTC_GPIO3", "SENSOR_VN", "INPUT_ONLY"]
+  },
+  "notes": [
+    "Pinout source: ESP32S_Wroom_Pinout.png (DOIT ESP32 DEVKIT V1, 15 pins per side; pin 1 is at the USB end).",
+    "Product photo ESP32S-Wroom.jpg matches the 30-pin pinout: left EN/VP/VN/D34/D35/D32/D33/D25/D26/D27/D14/D12/D13/GND/VIN, right D23/D22/TX0/RX0/D21/D19/D18/D5/TX2/RX2/D4/D2/D15/GND/3V3; on-board USB-C, CP2102 and AMS1117.",
+    "Authoritative reference: ESP32_DevKit_V1_30Pin_Schematic_and_Pinout.pdf - confirms a 30-pin DOIT DevKit V1 (J1/J2 = 1x15, pin 1 at the bottom), CP2102 and AMS1117-3.3. It documents a Micro-USB variant; the actual product photo shows USB-C (same CP2102 wiring).",
+    "Module is ESP32-WROOM-32 compatible (marked 'ESP-32'; Xtensa LX6, original ESP32). Assumed 4 MB flash, DIO 40 MHz, no PSRAM - verify the module marking.",
+    "GPIO6-11 are SPI flash and are not exposed on the DOIT DevKit V1 headers.",
+    "GPIO34-39 are input-only and have no internal pull resistors.",
+    "GPIO12 (MTDI) is the flash-voltage strapping pin: keep it LOW at boot (do not drive it high).",
+    "BOOT on GPIO0; USB-UART bridge is CP2102 on UART0 (GPIO1 TX / GPIO3 RX); USB-C connector.",
+    "ADC2 channels are unavailable while Wi-Fi is active; use ADC1 (GPIO32-39) for analog input with Wi-Fi."
+  ],
+  "sources": [
+    "ESP32S-Wroom.jpg",
+    "ESP32S_Wroom_Pinout.png",
+    "ESP32_DevKit_V1_30Pin_Schematic_and_Pinout.pdf"
+  ]
+}
