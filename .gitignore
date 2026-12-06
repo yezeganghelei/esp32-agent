@@ -13,9 +13,10 @@ credentials*.json
 id_rsa*
 
 # =========================================================
-# Docs — maintained in a separate, local-only git repo
+# Local-only nested repos (each has its own git repo)
 # =========================================================
 docs/
+packaging/
 
 # =========================================================
 # Python
