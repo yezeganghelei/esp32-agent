@@ -26,6 +26,8 @@ You do not write code or remember toolchain commands.
 | "Generate an ESPHome project to light a WS2812 LED on GPIO6 and connect it to Home Assistant." | ESPHome YAML + WS2812 + native API/OTA + upload + HA integration |
 | "Add a webcam feature so I can view the camera stream on my phone; ESP32-Camera board." | Camera project + SoftAP/HTTP MJPEG server + build/flash + stream check |
 
+For more examples, see [`examples/PROMPTS.md`](examples/PROMPTS.md).
+
 Internally this is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose`.
 
 ### Multiple frameworks
